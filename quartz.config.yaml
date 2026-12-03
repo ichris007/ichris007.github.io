@@ -378,6 +378,75 @@ plugins:
       priority: 28
   # 本地插件：图谱库本地化——把 graph 插件动态加载的 jsdelivr d3/pixi
   # 重定向到站内副本（quartz/static/vendor-libs/），国内网络也能渲染图谱
+  # ── 页面元素配置（纯 YAML，增删改都不用改 JS）──────────────────────
+  # 所有要显示的文字 / 链接 / 图片 / 分隔线，都写在下面这份 blocks 列表里：
+  #   加一条 = 页面多一个元素；删一条 = 去掉；改内容 = 改字段。
+  # slot 决定位置：header 顶栏 / left 左栏 / beforeBody 标题上方 /
+  #                afterBody 正文下方 / right 右栏底部 / footer 页面最底部
+  # type 决定类型：link 文字链接 / image 图片(可带链接和说明) /
+  #                text 纯文字 / divider 分隔线
+  # href、src 可写站内相对路径（自动按页面深度补 ../）、/ 开头的绝对路径，
+  # 或完整 https:// 外链（自动新窗口打开）。
+  # class 用来复用已有样式（footer-reward / sidebar-reward），不写则用默认外观；
+  # enabled: false 可临时隐藏某一条，不必删掉。
+  # 下面 6 个 entry 只是把同一份 blocks 分发到各个位置，平时不用动。
+  - source: ./custom-blocks
+    enabled: true
+    options: &customBlocks
+      blocks:
+        - slot: afterBody
+          type: link
+          text: 打赏作者
+          href: /general/打赏作者
+          class: footer-reward
+        - slot: right
+          type: image
+          src: attachments/wechat_donate_qrcode0.jpg
+          href: /general/打赏作者
+          title: 打赏作者 · 微信扫码
+          alt: 打赏作者 · 微信收款二维码
+          caption: 打赏作者
+          width: 200
+          class: sidebar-reward
+    order: 96
+    layout:
+      position: afterBody
+      priority: 90
+  - source: ./custom-blocks
+    enabled: true
+    options: *customBlocks
+    order: 96
+    layout:
+      position: right
+      priority: 90
+  - source: ./custom-blocks
+    enabled: true
+    options: *customBlocks
+    order: 96
+    layout:
+      position: left
+      priority: 90
+  - source: ./custom-blocks
+    enabled: true
+    options: *customBlocks
+    order: 96
+    layout:
+      position: header
+      priority: 90
+  - source: ./custom-blocks
+    enabled: true
+    options: *customBlocks
+    order: 96
+    layout:
+      position: beforeBody
+      priority: 90
+  - source: ./custom-blocks
+    enabled: true
+    options: *customBlocks
+    order: 96
+    layout:
+      position: footer
+      priority: 90
   - source: ./graph-libs
     enabled: true
     options: {}

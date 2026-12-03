@@ -1,0 +1,32 @@
+{
+  "name": "custom-blocks",
+  "version": "1.0.0",
+  "description": "YAML-driven page blocks (link / image / text / divider) for any layout slot",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./components": "./dist/components/index.js"
+  },
+  "quartz": {
+    "name": "custom-blocks",
+    "displayName": "Custom Blocks",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "dependencies": [],
+    "defaultOrder": 96,
+    "defaultEnabled": true,
+    "defaultOptions": {
+      "blocks": []
+    },
+    "components": {
+      "CustomBlocks": {
+        "displayName": "Custom Blocks",
+        "defaultPosition": "afterBody",
+        "defaultPriority": 90
+      }
+    }
+  }
+}

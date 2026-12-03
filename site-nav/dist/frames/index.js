@@ -24,12 +24,16 @@ const TopNavFrame = {
         header.length > 0
           ? h("div", {
               class: "top-nav-bar",
-              children: header.map((HeaderComponent) => h(HeaderComponent, { ...componentData })),
+              children: header.map((HeaderComponent) =>
+            h(HeaderComponent, { ...componentData, blockSlot: "header" }),
+          ),
             })
           : null,
         h("div", {
           class: "left sidebar",
-          children: left.map((BodyComponent) => h(BodyComponent, { ...componentData })),
+          children: left.map((BodyComponent) =>
+          h(BodyComponent, { ...componentData, blockSlot: "left" }),
+        ),
         }),
         h("div", {
           class: "center",
@@ -49,7 +53,9 @@ const TopNavFrame = {
               class: "page-header",
               children: h("div", {
                 class: "popover-hint",
-                children: beforeBody.map((BodyComponent) => h(BodyComponent, { ...componentData })),
+                children: beforeBody.map((BodyComponent) =>
+            h(BodyComponent, { ...componentData, blockSlot: "beforeBody" }),
+          ),
               }),
             }),
             h(Content, { ...componentData }),
@@ -57,52 +63,22 @@ const TopNavFrame = {
             h("div", {
               class: "page-footer",
               children: [
-                afterBody.map((BodyComponent) => h(BodyComponent, { ...componentData })),
-                h("div", {
-                  class: "footer-reward",
-                  children: h(
-                    "a",
-                    {
-                      href: "/general/打赏作者",
-                      class: "internal",
-                    },
-                    "打赏作者",
-                  ),
-                }),
+                afterBody.map((BodyComponent) =>
+                  h(BodyComponent, { ...componentData, blockSlot: "afterBody" }),
+                ),
               ],
             }),
           ],
         }),
         h("div", {
           class: "right sidebar",
-          children: [
-            ...right.map((BodyComponent) => h(BodyComponent, { ...componentData })),
-            // 打赏作者二维码：永远在右侧栏最底部，点击跳转打赏页
-            h("div", {
-              class: "sidebar-reward",
-              children: [
-                h(
-                  "a",
-                  {
-                    href: "/general/打赏作者",
-                    title: "打赏作者 · 微信扫码",
-                  },
-                  h("img", {
-                    src: resolveRelative(
-                      componentData.fileData.slug,
-                      "attachments/wechat_donate_qrcode0.jpg",
-                    ),
-                    alt: "打赏作者 · 微信收款二维码",
-                    loading: "lazy",
-                    width: 200,
-                  }),
-                ),
-                h("div", { class: "sidebar-reward-caption" }, "打赏作者"),
-              ],
-            }),
-          ],
+          children: right.map((BodyComponent) =>
+            h(BodyComponent, { ...componentData, blockSlot: "right" }),
+          ),
         }),
-        ...footer.map((FooterComponent) => h(FooterComponent, { ...componentData })),
+        ...footer.map((FooterComponent) =>
+          h(FooterComponent, { ...componentData, blockSlot: "footer" }),
+        ),
       ],
     })
   },
@@ -212,7 +188,7 @@ const TopNavFrame = {
   }
 }
 /* 右栏独立滚动（仅桌面三栏布局 >=1200px）：核心 .sidebar 是 height:100vh +
-   sticky + 无 overflow 的 flex column。长文时排在最后的打赏二维码会溢出容器
+   sticky + 无 overflow 的 flex column。长文时排在最后的自定义块会溢出容器
    底部、落到视口下方，而 sticky 容器滚动时不动，那部分永远滚不到 —— 表现为
    「显示不全、底部被遮挡」。修法：限高 + 右栏独立滚动 + 所有布局子项禁止收缩，
    让各组件按自然高度依次排开，超出部分统一由右栏滚。
@@ -276,42 +252,6 @@ const TopNavFrame = {
 .page[data-frame="top-nav"] .sidebar::-webkit-scrollbar-thumb:hover,
 .page[data-frame="top-nav"] .sidebar *::-webkit-scrollbar-thumb:hover {
   background-color: color-mix(in srgb, var(--secondary) 55%, transparent);
-}
-/* 页脚「打赏作者」链接：与上方 afterBody 内容（如反链）分隔，居中、弱化，
-   看起来像页脚元素而非正文。颜色跟随主题 --secondary。 */
-.page[data-frame="top-nav"] .page-footer .footer-reward {
-  margin-top: 1.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--lightgray);
-  text-align: center;
-  font-size: 0.9rem;
-}
-.page[data-frame="top-nav"] .page-footer .footer-reward a {
-  color: var(--secondary);
-}
-/* 右侧栏底部「打赏作者」二维码：与上方组件（反链）分隔，居中，
-   看起来像侧栏尾部元素。图片宽度自适应、圆角；外层 <a> 行内块以免
-   核心 internal 链接样式给图片加下划线/图标。caption 弱化、跟随主题色。 */
-.page[data-frame="top-nav"] .right.sidebar .sidebar-reward {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--lightgray);
-  text-align: center;
-}
-.page[data-frame="top-nav"] .right.sidebar .sidebar-reward a {
-  display: inline-block;
-}
-.page[data-frame="top-nav"] .right.sidebar .sidebar-reward img {
-  max-width: 200px;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-  display: inline-block;
-}
-.page[data-frame="top-nav"] .right.sidebar .sidebar-reward-caption {
-  margin-top: 0.4rem;
-  font-size: 0.85rem;
-  color: var(--secondary);
 }
 `,
 }
