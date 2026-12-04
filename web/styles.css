@@ -65,7 +65,7 @@ section { margin-bottom:83px }
 .section-head p { color:var(--muted);font-size:12px;margin:0 }
 .featured { display:grid;grid-template-columns:1fr 1.4fr;background:#fcf7ee;border:1px solid #eee2cf;border-radius:10px;overflow:hidden;margin-bottom:22px }
 .product-art { padding:38px;display:flex;align-items:center;justify-content:center;position:relative;background:#f8efdf;min-height:290px }
-.book { width:155px;min-height:212px;background:#fffaf0;box-shadow:8px 9px 0 #dec7a7,15px 17px 22px #8c67351c;border-radius:2px;padding:22px 19px;border-left:6px solid #e4c09a;position:relative;transform:rotate(-6deg) scale(.9) }
+.book { width:155px;min-height:212px;background:#fffaf0;box-shadow:8px 9px 0 #dec7a7,15px 17px 22px #8c67351c;border-radius:2px;padding:22px 18px;border-left:6px solid #e4c09a;position:relative;transform:rotate(-6deg) scale(.9) }
 .book .book-label { font-size:8px;letter-spacing:2px;color:#a48560 }
 .book h3 { font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.5;margin:20px 0 5px }
 .book p { font-size:9px;color:#a38566 }
