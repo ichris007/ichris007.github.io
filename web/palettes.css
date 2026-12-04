@@ -1,0 +1,261 @@
+/* ============================================================
+   配色系统 palettes.css
+   4 套方案 × 明暗双模式。原版 styles.css 不改动。
+   原理：所有原版硬编码颜色统一映射到下方语义变量，
+        切换 data-palette / data-theme 即整套换色。
+   ============================================================ */
+
+/* ---------- 方案一：暖赭（参考站原版）· 温润沉淀 ---------- */
+:root{
+  --p-bg:#fffcf6;        --p-header:#fffcf6f2;
+  --p-ink:#433c34;       --p-muted:#82796d;
+  --p-line:#e9e1d4;      --p-strong-line:#c59b75;
+  --p-accent:#bd623d;    --p-accent-deep:#a75732;   --p-accent-soft:#ead2b566;
+  --p-hover:#f5eee4;     --p-panel:#fffdf8;
+  --p-surface:#fffefa;   --p-surface-2:#f7f3ea;
+  --p-art:#f8efdf;       --p-book:#fffaf0;          --p-book-shadow:#dec7a7;
+  --p-btn-bg:#f1dfca;    --p-btn-line:#e6cdb0;      --p-btn-ink:#704b32;   --p-btn-hover:#ecd2b3;
+  --p-cover-1:#e4edf1;   --p-cover-1-ink:#607984;
+  --p-cover-2:#eaf0e5;   --p-cover-2-ink:#63765a;
+  --p-cover-3:#faebe3;   --p-cover-3-ink:#a36c57;
+  --p-portrait:#eee1cd;  --p-quote:#d5b994;        --p-bullet:#b99771;
+  --p-tag:#f6eee1;       --p-tag-ink:#93603d;
+  --p-backdrop:#433c3455;
+  --p-shadow:#00000026;
+}
+:root[data-palette="amber"][data-theme="dark"]{
+  --p-bg:#1a1816;        --p-header:#1a1816ee;
+  --p-ink:#ece5da;       --p-muted:#a99c8b;
+  --p-line:#3a332c;      --p-strong-line:#5a4330;
+  --p-accent:#e08b5f;    --p-accent-deep:#e8a074;   --p-accent-soft:#e08b5f22;
+  --p-hover:#332a22;     --p-panel:#241f1b;
+  --p-surface:#241f1b;   --p-surface-2:#221e1a;
+  --p-art:#2b2520;       --p-book:#332b23;          --p-book-shadow:#4a3b2e;
+  --p-btn-bg:#3a2d22;    --p-btn-line:#5a4330;      --p-btn-ink:#f0d4b8;   --p-btn-hover:#4a3829;
+  --p-cover-1:#2b3b4a;   --p-cover-1-ink:#b9d0e3;
+  --p-cover-2:#2c3b32;   --p-cover-2-ink:#b9d0bc;
+  --p-cover-3:#3d2f2b;   --p-cover-3-ink:#e0bdb1;
+  --p-portrait:#4a3b2e;  --p-quote:#6b5642;        --p-bullet:#6b5642;
+  --p-tag:#3a2b22;       --p-tag-ink:#e0b08c;
+  --p-backdrop:#000000a8;
+  --p-shadow:#00000055;
+}
+
+/* ---------- 方案二：墨蓝 · 专业可信（适合企业招聘 / 职业咨询） ---------- */
+:root[data-palette="blue"]{
+  --p-bg:#f7f9fc;        --p-header:#f7f9fcf2;
+  --p-ink:#1b2a41;       --p-muted:#64748b;
+  --p-line:#dce5ef;      --p-strong-line:#9db8d4;
+  --p-accent:#1d4e89;    --p-accent-deep:#1e4d80;   --p-accent-soft:#1d4e891a;
+  --p-hover:#e8f0f9;     --p-panel:#ffffff;
+  --p-surface:#ffffff;   --p-surface-2:#eef3f9;
+  --p-art:#e7eff8;       --p-book:#ffffff;          --p-book-shadow:#c4d6e8;
+  --p-btn-bg:#e7eff8;    --p-btn-line:#b9cde3;      --p-btn-ink:#1d4e89;   --p-btn-hover:#d5e6f7;
+  --p-cover-1:#dfeaf5;   --p-cover-1-ink:#3d6188;
+  --p-cover-2:#e4f0ea;   --p-cover-2-ink:#3f7560;
+  --p-cover-3:#f6ebe4;   --p-cover-3-ink:#a0694e;
+  --p-portrait:#d7e5f2;  --p-quote:#c2d4e6;        --p-bullet:#9db8d4;
+  --p-tag:#e7eff8;       --p-tag-ink:#1d4e89;
+  --p-backdrop:#1b2a4155;
+  --p-shadow:#00000026;
+}
+:root[data-palette="blue"][data-theme="dark"]{
+  --p-bg:#0f1620;        --p-header:#0f1620ee;
+  --p-ink:#e8eef6;       --p-muted:#94a6bd;
+  --p-line:#26364a;      --p-strong-line:#3d5f85;
+  --p-accent:#7db3ea;    --p-accent-deep:#93c2f0;   --p-accent-soft:#7db3ea22;
+  --p-hover:#1d3046;     --p-panel:#16202d;
+  --p-surface:#16202d;   --p-surface-2:#131c27;
+  --p-art:#1b2838;       --p-book:#223145;          --p-book-shadow:#2d4561;
+  --p-btn-bg:#1e3a56;    --p-btn-line:#34577a;      --p-btn-ink:#d6e8fb;   --p-btn-hover:#28486a;
+  --p-cover-1:#22384e;   --p-cover-1-ink:#b9d4ee;
+  --p-cover-2:#203a2e;   --p-cover-2-ink:#a9d6bd;
+  --p-cover-3:#3d2e28;   --p-cover-3-ink:#edc4ad;
+  --p-portrait:#2b3d52;  --p-quote:#2f4a67;        --p-bullet:#3d5f85;
+  --p-tag:#1e3a56;       --p-tag-ink:#bcd8f5;
+  --p-backdrop:#000000aa;
+  --p-shadow:#00000055;
+}
+
+/* ---------- 方案三：松绿 · 沉静专注（适合知识管理 / 系统搭建） ---------- */
+:root[data-palette="pine"]{
+  --p-bg:#f8faf6;        --p-header:#f8faf6f2;
+  --p-ink:#25352d;       --p-muted:#6b7d70;
+  --p-line:#dce7dc;      --p-strong-line:#a9c7ae;
+  --p-accent:#2f6b50;    --p-accent-deep:#2e6549;   --p-accent-soft:#2f6b501a;
+  --p-hover:#eaf3e9;     --p-panel:#ffffff;
+  --p-surface:#ffffff;   --p-surface-2:#eef4ec;
+  --p-art:#e7f0e6;       --p-book:#fbfdf9;          --p-book-shadow:#c9dcc6;
+  --p-btn-bg:#e2efe4;    --p-btn-line:#b6d4bd;      --p-btn-ink:#2f6b50;   --p-btn-hover:#d0e6d5;
+  --p-cover-1:#e3eef1;   --p-cover-1-ink:#4a7481;
+  --p-cover-2:#e6f0e2;   --p-cover-2-ink:#486f4a;
+  --p-cover-3:#f7e9e2;   --p-cover-3-ink:#a06b52;
+  --p-portrait:#d8e9d7;  --p-quote:#c9dcc6;        --p-bullet:#a9c7ae;
+  --p-tag:#e2efe4;       --p-tag-ink:#2f6b50;
+  --p-backdrop:#25352d55;
+  --p-shadow:#00000026;
+}
+:root[data-palette="pine"][data-theme="dark"]{
+  --p-bg:#131c17;        --p-header:#131c17ee;
+  --p-ink:#e6efe8;       --p-muted:#96a99b;
+  --p-line:#2a3b31;      --p-strong-line:#44705a;
+  --p-accent:#7fc49b;    --p-accent-deep:#95d2ac;   --p-accent-soft:#7fc49b22;
+  --p-hover:#21372b;     --p-panel:#1a2720;
+  --p-surface:#1a2720;   --p-surface-2:#17231c;
+  --p-art:#213429;       --p-book:#263c2e;          --p-book-shadow:#345240;
+  --p-btn-bg:#234535;    --p-btn-line:#3a6550;      --p-btn-ink:#d6f0de;   --p-btn-hover:#2c5542;
+  --p-cover-1:#223b3e;   --p-cover-1-ink:#a9d4d9;
+  --p-cover-2:#203a2a;   --p-cover-2-ink:#a9d9b8;
+  --p-cover-3:#3d2e27;   --p-cover-3-ink:#edc3aa;
+  --p-portrait:#2c4335;  --p-quote:#2f4d3b;        --p-bullet:#44705a;
+  --p-tag:#234535;       --p-tag-ink:#c9ecd6;
+  --p-backdrop:#000000aa;
+  --p-shadow:#00000055;
+}
+
+/* ---------- 方案四：石墨 · 极简克制（中性灰 + 古铜点缀） ---------- */
+:root[data-palette="graphite"]{
+  --p-bg:#fafaf8;        --p-header:#fafaf8f2;
+  --p-ink:#26282a;       --p-muted:#6e7276;
+  --p-line:#e2e1dd;      --p-strong-line:#b5b2aa;
+  --p-accent:#9a6b3e;    --p-accent-deep:#8a5f35;   --p-accent-soft:#9a6b3e1a;
+  --p-hover:#f0eee8;     --p-panel:#ffffff;
+  --p-surface:#ffffff;   --p-surface-2:#f2f1ed;
+  --p-art:#eeece5;       --p-book:#fdfcf9;          --p-book-shadow:#d6d2c7;
+  --p-btn-bg:#efe9df;    --p-btn-line:#d9cdbc;      --p-btn-ink:#6f522f;   --p-btn-hover:#e5dccd;
+  --p-cover-1:#e9eaec;   --p-cover-1-ink:#5b6570;
+  --p-cover-2:#e9eee9;   --p-cover-2-ink:#5c6b5c;
+  --p-cover-3:#f2e9e4;   --p-cover-3-ink:#966a53;
+  --p-portrait:#e3e0d7;  --p-quote:#d6d2c7;        --p-bullet:#b5b2aa;
+  --p-tag:#efe9df;       --p-tag-ink:#6f522f;
+  --p-backdrop:#26282a55;
+  --p-shadow:#00000026;
+}
+:root[data-palette="graphite"][data-theme="dark"]{
+  --p-bg:#161719;        --p-header:#161719ee;
+  --p-ink:#ececeb;       --p-muted:#9a9da0;
+  --p-line:#303236;      --p-strong-line:#5a574f;
+  --p-accent:#d0a276;    --p-accent-deep:#dcb18a;   --p-accent-soft:#d0a27622;
+  --p-hover:#292b2d;     --p-panel:#1e2022;
+  --p-surface:#1e2022;   --p-surface-2:#1a1c1e;
+  --p-art:#26282a;       --p-book:#2b2d2f;          --p-book-shadow:#3a3c3e;
+  --p-btn-bg:#33302a;    --p-btn-line:#514838;      --p-btn-ink:#f0dcc4;   --p-btn-hover:#403a30;
+  --p-cover-1:#242b33;   --p-cover-1-ink:#b8c6d4;
+  --p-cover-2:#242e28;   --p-cover-2-ink:#b4d0bc;
+  --p-cover-3:#332923;   --p-cover-3-ink:#e8c5b0;
+  --p-portrait:#3a3c3e;  --p-quote:#3a3c3e;        --p-bullet:#5a574f;
+  --p-tag:#33302a;       --p-tag-ink:#f0dcc4;
+  --p-backdrop:#000000aa;
+  --p-shadow:#00000055;
+}
+
+/* ============================================================
+   统一映射：把原版写死的颜色接到语义变量上（只写一次）
+   ============================================================ */
+:root{
+  --bg:var(--p-bg);
+  --ink:var(--p-ink);
+  --muted:var(--p-muted);
+  --orange:var(--p-accent);
+  --line:var(--p-line);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{color-scheme:dark}
+
+body{background:var(--p-bg);color:var(--p-ink)}
+header{background:var(--p-header);border-bottom-color:var(--p-line)}
+a:focus-visible,button:focus-visible{outline-color:var(--p-accent)}
+h1 em:after{border-top-color:var(--p-accent)}
+.stat p{color:var(--p-muted)}
+
+/* 按钮 */
+.primary,.buy,.copy{
+  background:var(--p-btn-bg);border-color:var(--p-btn-line);color:var(--p-btn-ink);
+}
+.primary:hover,.buy:hover{background:var(--p-btn-hover)}
+.copy:hover{color:var(--p-accent-deep)}
+.contact-link{border-color:var(--p-strong-line);color:var(--p-btn-ink)}
+.contact-link:hover{background:var(--p-hover)}
+
+/* 头像与首屏 */
+.portrait,.profile .portrait{border-color:var(--p-portrait);background:var(--p-portrait)}
+.positioning,.hero-story .positioning{color:var(--p-accent-deep)}
+.text-link{border-bottom-color:var(--p-strong-line)}
+.service-row span{color:var(--p-accent-deep)}
+
+/* 特色产品区 */
+.featured{background:var(--p-surface-2);border-color:var(--p-line)}
+.product-art{background:var(--p-art)}
+.book{background:var(--p-book);border-left-color:var(--p-book-shadow);
+  box-shadow:8px 9px 0 var(--p-book-shadow),15px 17px 22px #0000001c;
+}
+.book .book-label,.book p{color:var(--p-muted)}
+.book-line{background:var(--p-book-shadow)}
+.badge{color:var(--p-accent-deep);background:var(--p-accent-soft)}
+.product-body p,.card p{color:var(--p-muted)}
+.product-position{color:var(--p-accent-deep)!important}
+.price{color:var(--p-accent-deep)}
+.price small,.price del{color:var(--p-muted)}
+.inclusions{color:var(--p-muted)!important}
+
+/* 三张产品卡 */
+.card,.service-option,.article-card{background:var(--p-surface)}
+.cover{background:var(--p-cover-1);color:var(--p-cover-1-ink)}
+.cover.mint{background:var(--p-cover-2);color:var(--p-cover-2-ink)}
+.cover.pink{background:var(--p-cover-3);color:var(--p-cover-3-ink)}
+.flomo-logo{color:var(--p-cover-2-ink)}
+.cover-xhs{color:var(--p-cover-3-ink)}
+
+/* 用户反馈区 */
+.reviews{background:var(--p-surface-2)}
+.review{background:var(--p-surface);border-color:var(--p-line)}
+.quote-mark{color:var(--p-quote)}
+.review blockquote{color:var(--p-muted)}
+.review blockquote strong{color:var(--p-ink)}
+.review-summary,.review-source,.review-product-name{color:var(--p-muted)}
+.review-tab{color:var(--p-muted)}
+.review-tab.active{color:var(--p-ink);border-bottom-color:var(--p-accent)}
+.review-track{scrollbar-color:var(--p-strong-line) transparent}
+.review-track:focus-visible,.review-dots button:focus-visible{outline-color:var(--p-accent)}
+.review-dot:before{background:var(--p-line)}
+.review-dot.active:before{background:var(--p-accent)}
+.service-types p{border-left-color:var(--p-line)}
+
+/* 服务区 */
+.service-option li:before{background:var(--p-bullet)}
+.service-option .service-price,.service-price{color:var(--p-accent-deep)}
+.service-price small{color:var(--p-tag-ink);background:var(--p-tag)}
+
+/* 近期更新 */
+.article-image-wrap{background:var(--p-surface-2)}
+.article-image-wrap .article-category{background:var(--p-bg);color:var(--p-muted)}
+.article-read{color:var(--p-accent-deep)}
+.article-card:hover{border-color:var(--p-strong-line)}
+.article-card:hover h3{color:var(--p-accent-deep)}
+.article-photo-2{background:var(--p-surface-2)}
+
+/* 页脚与弹窗 */
+.site-footer{border-color:var(--p-line);color:var(--p-muted)}
+dialog{background:var(--p-panel);color:var(--p-ink);border-color:var(--p-line)}
+dialog::backdrop{background:var(--p-backdrop)}
+dialog .close,.contact-dialog .close{background:var(--p-btn-bg);border-color:var(--p-line);color:var(--p-btn-ink)}
+.preview{background:var(--p-panel);color:var(--p-muted);border-color:var(--p-line)}
+
+/* 社交图标：品牌色保留，深色下略提亮 */
+.profile-social .wx-logo{color:#5b925a}
+.profile-social .xhs-logo{color:#d65550}
+.profile-social .jike-logo{color:#c98a12}
+.profile-social .linkedin-logo{color:#0a66c2}
+.profile-social .x-logo{color:var(--ink)}
+:root[data-theme="dark"] .profile-social .wx-logo{color:#7fc47e}
+:root[data-theme="dark"] .profile-social .xhs-logo{color:#ef8b83}
+:root[data-theme="dark"] .profile-social .jike-logo{color:#f0bd52}
+:root[data-theme="dark"] .profile-social .linkedin-logo{color:#6bb2f5}
+
+/* 深色下标题统一提亮（原版写死了深色文字） */
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4{color:var(--p-ink)}
+:root[data-theme="dark"] .palette-name small,
+:root[data-theme="dark"] .appearance-label{color:var(--p-muted)}

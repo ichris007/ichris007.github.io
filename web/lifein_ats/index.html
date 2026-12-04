@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifein ATS — 完全本地化的知识驱动型招聘管理系统</title>
+<meta name="description" content="Lifein ATS 基于 Obsidian 构建，完全本地化、零服务器依赖。将企业、职位、人才、流程整合为统一关系网络，帮助猎头与招聘 HR 沉淀可复利的人才资产。">
+<link rel="icon" href="assets/lifein-logo.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('lifein-ats-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+
+<div class="toolbar" role="group" aria-label="页面设置">
+  <a class="toolbar-link" href="https://lifein.vip/" target="_blank" rel="noopener">lifein.vip ↗</a>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换深色或浅色模式" title="切换深浅模式">☾</button>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="brand">
+        <img src="assets/lifein-logo.png" alt="Lifein 标志" width="44" height="44">
+        <span>Lifein <b>ATS</b><small>让招聘数据，成为可复利的人才资产</small></span>
+      </div>
+      <span class="eyebrow">基于 Obsidian · 完全本地化 · 知识驱动</span>
+      <h1>你不缺候选人。<br><em>你缺一套会沉淀的<br>人才资产系统。</em></h1>
+      <p class="lede">
+        Lifein ATS 是一套构建于 Obsidian、完全本地化的知识驱动型候选人管理系统。
+        它把「企业—职位—人才—流程」整合为统一的数据结构与关系网络，让信息可关联、可追溯、可扩展。
+      </p>
+      <p class="hero-note">不同于传统 ATS 的线性流程逻辑，招聘不再是流程执行，而是人才资产的长期经营。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/ichris007/Obsidian_Lifein_ATS" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+        <a class="btn btn-ghost" href="#founding">了解创始用户计划</a>
+      </div>
+      <div class="stats" aria-label="系统概览">
+        <div class="stat"><b>0</b><span>服务器依赖</span></div>
+        <div class="stat"><b>16</b><span>招聘流程阶段</span></div>
+        <div class="stat"><b>7</b><span>核心功能模块</span></div>
+        <div class="stat"><b>100</b><span>创始用户名额</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <figure class="shotimg feature demo">
+        <img src="assets/dashboard.jpg" alt="Lifein ATS 中央仪表盘界面" width="1400" height="870" fetchpriority="high">
+        <figcaption class="shot-cap">
+          <span>系统首页 · 中央仪表盘</span>
+          <a class="demo-link" href="demo/0_Dashboard_card.gif" target="_blank" rel="noopener">查看完整演示 ↗</a>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="页面目录">
+  <div class="wrap">
+    <ol>
+      <li><a href="#why">01 为什么是 ATS</a></li>
+      <li><a href="#features">02 核心特点</a></li>
+      <li><a href="#system">03 系统全景</a></li>
+      <li><a href="#flow">04 招聘流程</a></li>
+      <li><a href="#stack">05 架构与插件</a></li>
+      <li><a href="#founding">06 创始用户</a></li>
+      <li><a href="#about">07 关于作者</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">01</span><h2>从流程执行，<br>到人才资产经营</h2></div>
+      <p class="sec-lede">
+        传统 ATS 解决的是「把候选人放进流程」；Lifein ATS 想解决的是「让每一次接触都留下来、连起来、用得上」。
+        它依托 Lifein 人生管理架构，把招聘流程与知识管理理念深度融合，打破信息孤岛。
+      </p>
+      <div class="grid2">
+        <div>
+          <ul class="points">
+            <li><b>统一的数据结构</b>：企业、职位、人才、流程不再分散于表格与聊天记录，而是同一张关系网络。</li>
+            <li><b>可追溯的每一步</b>：双向链接与自动反向引用，让推荐、面试、Offer 的来龙去脉都能回看。</li>
+            <li><b>长期复利</b>：候选人资产与关系网络持续沉淀，越用越懂你的领域与人脉。</li>
+            <li><b>高度可定制</b>：基于 Markdown 与模块化配置，模板、字段、工作流都可以按自己的习惯改。</li>
+          </ul>
+          <p class="sub">它适合这样的人</p>
+          <div class="audience">
+            <span>独立猎头与小型猎头团队</span>
+            <span>企业招聘 HR</span>
+            <span>重视候选人资产沉淀的人</span>
+            <span>关注数据隐私与本地存储</span>
+            <span>希望用 Obsidian 管理招聘全流程</span>
+          </div>
+        </div>
+        <div class="compare-card">
+          <div class="compare-row compare-head"><span>维度</span><span>传统在线 ATS</span><span>Lifein ATS</span></div>
+          <div class="compare-row"><span>数据位置</span><span>云端服务器</span><span class="hi">完全本地存储</span></div>
+          <div class="compare-row"><span>组织逻辑</span><span>线性流程驱动</span><span class="hi">关系网络驱动</span></div>
+          <div class="compare-row"><span>信息形态</span><span>字段与附件</span><span class="hi">Markdown 笔记</span></div>
+          <div class="compare-row"><span>长期价值</span><span>项目结束即归档</span><span class="hi">持续沉淀的资产</span></div>
+          <div class="compare-row"><span>定制方式</span><span>受限于产品功能</span><span class="hi">模板与字段自由改</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">02</span><h2>五个核心特点</h2></div>
+      <p class="sec-lede">一套真正属于你自己的招聘操作系统：不依赖服务器、数据不上云、界面与流程都能按需要长出来。</p>
+      <div class="feature-grid">
+        <article class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+          <h3>零服务器依赖</h3>
+          <p>基于 Obsidian 本地文件系统，无需搭建与维护服务器。</p>
+        </article>
+        <article class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <h3>隐私安全</h3>
+          <p>敏感招聘信息完全本地存储，不上云端。</p>
+        </article>
+        <article class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+          <h3>高度灵活</h3>
+          <p>基于 Markdown，自由定制模板、字段与工作流。</p>
+        </article>
+        <article class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <h3>可视化强</h3>
+          <p>内置 React 组件，图表、交互看板、动态筛选。</p>
+        </article>
+        <article class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          <h3>自动化高</h3>
+          <p>一键创建文件，自动重命名、分类与关联。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="system">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>一套系统，<br>覆盖招聘全周期</h2></div>
+      <p class="sec-lede">七大功能模块围绕候选人、职位与客户展开：从人才库检索到面试追踪，从数据看板到 AI 助手，所有信息彼此相连。</p>
+      <div class="module-grid">
+        <article class="module-card">
+          <span class="module-no">01 / TALENTS</span><h3>候选人管理</h3>
+          <p>完整资料库涵盖个人信息、工作经历、教育背景与联系方式；支持按公司、职位、地区、学校、学历、行业、专长多维检索。</p>
+          <div class="module-extra">状态分类与标记 · 重要程度星级评级</div>
+        </article>
+        <article class="module-card">
+          <span class="module-no">02 / PROJECTS</span><h3>职位 / 项目管理</h3>
+          <p>猎头项目全生命周期管理：预搜索 → 进行中 → 已暂停 → 已停止 → 已完成，进度可视化。</p>
+          <div class="module-extra">截止日期提醒 · 优先级排序</div>
+        </article>
+        <article class="module-card">
+          <span class="module-no">03 / CLIENTS</span><h3>客户与联系人管理</h3>
+          <p>企业客户资料库、客户开发状态追踪、客户联系人独立管理，自动关联项目与会议记录。</p>
+        </article>
+        <article class="module-card">
+          <span class="module-no">04 / APPLICATIONS</span><h3>候选人跟进追踪</h3>
+          <p>16 阶段招聘流程，匹配度与意愿度评估，Offer 状态追踪与节点记录。</p>
+          <div class="module-extra">从潜在人选到已入职的完整链路</div>
+        </article>
+        <article class="module-card">
+          <span class="module-no">05 / DASHBOARD</span><h3>可视化仪表板</h3>
+          <p>招聘阶段统计图支持周 / 月 / 季 / 年多维统计，招聘趋势图与 Pipeline 看板，实时数据悬停显示。</p>
+        </article>
+        <article class="module-card">
+          <span class="module-no">06 / GRAPH</span><h3>智能数据关联</h3>
+          <p>项目 ↔ 候选人追踪 ↔ 人才 ↔ 客户 ↔ 联系人全链路关联，自动生成反向链接与引用，任务与日记自动关联。</p>
+        </article>
+        <article class="module-card">
+          <span class="module-no">07 / AI</span><h3>AI 智能助手</h3>
+          <p>把 Claude 嵌入系统，用 AI 找人、总结、写草稿；也可接入 DeepSeek、豆包、千问等免费大模型。</p>
+        </article>
+      </div>
+
+      <div class="shots-row">
+        <figure class="shotimg demo crop"><img src="assets/talent.jpg" alt="人才管理界面" loading="lazy"><figcaption class="shot-cap"><span>人才管理 · 候选人资料一屏掌控</span><a class="demo-link" href="demo/3_Talent.gif" target="_blank" rel="noopener">演示 ↗</a></figcaption></figure>
+        <figure class="shotimg demo crop"><img src="assets/talents-pool.jpg" alt="人才库检索界面" loading="lazy"><figcaption class="shot-cap"><span>人才库检索 · 多维度找到对的人</span><a class="demo-link" href="demo/Lifein_ATS_Talents_pool.gif" target="_blank" rel="noopener">演示 ↗</a></figcaption></figure>
+      </div>
+      <div class="shots-row two">
+        <figure class="shotimg demo"><img src="assets/company.jpg" alt="客户与企业管理界面" loading="lazy"><figcaption class="shot-cap"><span>客户 / 企业管理</span><a class="demo-link" href="demo/1_Company.gif" target="_blank" rel="noopener">演示 ↗</a></figcaption></figure>
+        <figure class="shotimg demo"><img src="assets/contacts.jpg" alt="企业联系人管理界面" loading="lazy"><figcaption class="shot-cap"><span>企业联系人管理</span><a class="demo-link" href="demo/5_contact.gif" target="_blank" rel="noopener">演示 ↗</a></figcaption></figure>
+      </div>
+      <div class="shots-row two">
+        <figure class="shotimg demo"><img src="assets/pipeline.jpg" alt="候选人追踪面板" loading="lazy"><figcaption class="shot-cap"><span>候选人追踪面板</span><a class="demo-link" href="demo/Lifein_ATS_Applications_1.gif" target="_blank" rel="noopener">演示 ↗</a></figcaption></figure>
+        <figure class="shotimg demo"><img src="assets/applications.jpg" alt="候选人追踪详情" loading="lazy"><figcaption class="shot-cap"><span>候选人追踪详情</span><a class="demo-link" href="demo/4_Applications.gif" target="_blank" rel="noopener">演示 ↗</a></figcaption></figure>
+      </div>
+      <div class="shots-row two">
+        <figure class="shotimg demo"><img src="assets/stats-1.jpg" alt="招聘阶段统计图" loading="lazy"><figcaption class="shot-cap"><span>招聘阶段统计图</span><a class="demo-link" href="demo/Lifein_ATS_Process_stats_1.gif" target="_blank" rel="noopener">演示 ↗</a></figcaption></figure>
+        <figure class="shotimg demo"><img src="assets/stats-2.jpg" alt="招聘趋势分析图" loading="lazy"><figcaption class="shot-cap"><span>招聘趋势分析</span><a class="demo-link" href="demo/Lifein_ATS_Process_stats_2.gif" target="_blank" rel="noopener">演示 ↗</a></figcaption></figure>
+      </div>
+      <figure class="shotimg demo narrow"><img src="assets/graph.jpg" alt="关系网络图谱" loading="lazy"><figcaption class="shot-cap"><span>关系网络 · 让信息可关联、可追溯</span><a class="demo-link" href="demo/Lifein_ATS_tupu.gif" target="_blank" rel="noopener">演示 ↗</a></figcaption></figure>
+      <figure class="shotimg demo narrow"><img src="assets/ai.jpg" alt="AI 助手嵌入招聘系统" loading="lazy"><figcaption class="shot-cap"><span>AI 助手 · 用 Claude 找人、写评语</span><a class="demo-link" href="demo/7_AI_claude.gif" target="_blank" rel="noopener">演示 ↗</a></figcaption></figure>
+      <div class="note-card" style="margin-top:24px">
+        <b>关于演示</b>
+        <p>以上为仓库演示动图的静帧预览，点击「演示」可打开原始 GIF 查看完整交互过程。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">04</span><h2>16 个阶段，<br>把招聘过程看得清清楚楚</h2></div>
+      <p class="sec-lede">从潜在人选到已入职，从匹配度到意愿度，每一个节点都有记录、有状态、有去处。</p>
+      <div class="flow-groups">
+        <div class="flow-group">
+          <span class="flow-tag">BEFORE / 推荐前</span><h3>建立联系与评估</h3>
+          <div class="chips"><span>潜在人选</span><span>初步沟通</span><span>顾问评估</span></div>
+        </div>
+        <div class="flow-group">
+          <span class="flow-tag">DURING / 招聘中</span><h3>推进与转化</h3>
+          <div class="chips"><span>推荐简历</span><span>简历初筛</span><span>一面</span><span>二面</span><span>三面</span><span>HR 面</span><span>谈 Offer</span><span>待入职</span><span>已入职</span></div>
+        </div>
+        <div class="flow-group negative">
+          <span class="flow-tag">FEEDBACK / 负反馈</span><h3>结果也要沉淀</h3>
+          <div class="chips"><span>简历淘汰</span><span>面试淘汰</span><span>人选放弃</span><span>客户放弃</span></div>
+        </div>
+      </div>
+      <div class="chain">
+        <b>核心链路 · Context → Choice → Action</b>
+        <p>项目 ↔ 候选人追踪 ↔ 人才 ↔ 客户 ↔ 联系人 全链路关联；自动反向链接与引用，任务与日记自动关联。</p>
+        <div class="nodes"><span>项目</span><i>↔</i><span>候选人追踪</span><i>↔</i><span>人才</span><i>↔</i><span>客户</span><i>↔</i><span>联系人</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">05</span><h2>清晰的目录结构，<br>透明的插件依赖</h2></div>
+      <p class="sec-lede">系统建立在 Obsidian 的本地文件夹之上，结构一眼可读；插件分层明确，必需与可选一目了然。</p>
+      <div class="grid2">
+        <div class="code-card">
+          <div class="code-head">Lifein_ATS / 系统架构</div>
+          <pre>Lifein_ATS/
+├── <b>01Projects/</b>猎头/      # 企业资料、职位/项目
+├── <b>07People/</b>
+│   ├── Talents/              # 人才库
+│   ├── Client_Contacts/      # 客户联系人
+│   └── Applications/         # 候选人追踪
+├── <b>08Bases/</b>ATS.base       # 数据库配置
+├── <b>Settings/</b>ATS_modules/  # 功能模块
+└── <b>Templates/</b>              # 模板文件</pre>
+        </div>
+        <div>
+          <div class="plugin-group">
+            <h3>核心功能依赖 <span>必须安装</span></h3>
+            <div class="plugin-tags"><span class="must">Datacore</span><span class="must">Dataview</span><span class="must">Meta Edit</span><span class="must">QuickAdd</span><span class="must">Templater</span><span class="must">Tasks</span><span class="must">Update modified date</span></div>
+          </div>
+          <div class="plugin-group">
+            <h3>重要依赖 <span>非必须</span></h3>
+            <div class="plugin-tags"><span>Pretty Properties</span><span>Various Complements</span></div>
+          </div>
+          <div class="plugin-group">
+            <h3>其它建议</h3>
+            <div class="plugin-tags"><span>Number Headings</span><span>Omnisearch</span><span>Editing Toolbar</span><span>Floating Headings</span><span>Force note view mode</span><span>Reminder</span><span>中文分词优化</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="founding" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">06</span><h2>创始用户计划<br>开放 100 个名额</h2></div>
+      <p class="sec-lede">这是一个仍在持续进化的系统，我更希望它从一开始，就由真正理解招聘的人共同打磨。创始共建期定价 199 / 299 元，后续版本定价将逐步上调，创始用户核心权益长期保留。</p>
+      <div class="pricing-grid">
+        <div class="price-card featured">
+          <span class="ribbon">前 30 位</span>
+          <h3>最早一批共建者</h3>
+          <div class="price"><span class="currency">¥</span>199</div>
+          <p>不到一顿饭的价格，换取一套可永久复用的底层系统，以及一个共同进化的圈子。</p>
+        </div>
+        <div class="price-card">
+          <h3>第 31 – 100 位</h3>
+          <div class="price"><span class="currency">¥</span>299</div>
+          <p>同样享有完整的创始用户权益，与系统一起持续进化。</p>
+        </div>
+      </div>
+      <div class="founding-bottom">
+        <div class="benefits">
+          <h3>成为创始用户，你将获得</h3>
+          <ul>
+            <li>系统永久更新权益</li>
+            <li>创始用户专属交流群</li>
+            <li>使用问题优先答疑</li>
+            <li>个性化系统定制、搭建指导</li>
+            <li>后续功能优先体验</li>
+            <li>专属折扣与推荐激励</li>
+          </ul>
+        </div>
+        <div class="qr-card">
+          <img src="assets/chris-wechat.jpg" alt="科叔微信二维码" width="138" height="138" loading="lazy">
+          <b>微信扫码联系科叔</b>
+          <span>获取安装与详细说明</span>
+        </div>
+      </div>
+      <div class="note-card">
+        <b>写在最后</b>
+        <p>Lifein ATS 不是一个标准化的工具，而是一套让招聘数据持续增值、让认知不断进化、并伴随职业成长的工作系统。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-wrap">
+      <img class="portrait" src="assets/chris-portrait.webp" alt="科叔头像" width="132" height="143" loading="lazy">
+      <div>
+        <span class="sec-num">07 / 关于作者</span>
+        <h2 style="margin-top:14px">猎人科叔 · Chris</h2>
+        <p>科技行业人才专家，15 年老猎头，互联网 / AI / 机器人方向，面试超万人；生产力系统专家，专注 16 年+，打造高效工作和成长体系。自媒体全网同名：猎人科叔。</p>
+        <div class="about-links">
+          <a href="https://lifein.vip/" target="_blank" rel="noopener">Lifein 实践与文章 ↗</a>
+          <a href="https://github.com/ichris007" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="../lifein_os/index.html" target="_blank" rel="noopener">Lifein 人生管理系统 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Lifein ATS · 让招聘数据，成为可复利的人才资产</span>
+    <span>基于 Obsidian · 完全本地化 · 知识驱动</span>
+    <a href="#top">回到顶部 ↑</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-label="图片预览">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭图片预览">×</button>
+  <img id="lightbox-img" alt="">
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  function sync(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    toggle.textContent = dark ? '☀' : '☾';
+    toggle.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+  }
+  toggle.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('lifein-ats-theme', next); }catch(e){}
+    sync();
+  });
+  sync();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, {rootMargin:'-30% 0px -60% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  var closeBtn = document.getElementById('lightbox-close');
+  Array.prototype.forEach.call(document.querySelectorAll('.shotimg.demo img'), function(img){
+    img.addEventListener('click', function(){
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.hidden = false;
+    });
+  });
+  function close(){ lb.hidden = true; lbImg.src = ''; }
+  closeBtn.addEventListener('click', close);
+  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) close(); });
+})();
+</script>
+</body>
+</html>

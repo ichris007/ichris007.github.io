@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>猎人科叔 · 栖身 · 精进</title>
+<meta name="description" content="认识科叔（Chris），15 年猎头顾问，Obsidian 深度使用者。了解 Lifein 人生管理系统、ATS、插件脚本与更新笔记，以及系统咨询与搭建陪跑服务。">
+<meta name="author" content="科叔">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://lifein.vip/">
+<meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161719" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="palettes.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Lifein">
+<meta property="og:title" content="猎人科叔 · 栖身 · 精进">
+<meta property="og:description" content="15 年猎头顾问，Obsidian 深度使用者。把经验、关系与数据沉淀成可复用的人生管理系统。">
+<meta property="og:url" content="https://lifein.vip/">
+<meta property="og:image" content="https://lifein.vip/assets/og-cover.png">
+<meta property="og:image:secure_url" content="https://lifein.vip/assets/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lifein · 栖身 精进 —— 猎人科叔，15 年科技行业高端猎头、Obsidian 深度玩家">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="猎人科叔 · 栖身 · 精进">
+<meta name="twitter:description" content="15 年猎头顾问，Obsidian 深度使用者。把经验、关系与数据沉淀成可复用的人生管理系统。">
+<meta name="twitter:image" content="https://lifein.vip/assets/og-cover.png">
+<meta name="twitter:image:alt" content="Lifein · 栖身 精进 —— 猎人科叔">
+<script>
+/* 默认外观配置（唯一配置点）
+   改 palette / mode 两处即可更换「新访客」看到的默认配色与模式。
+   可选 palette：amber 暖赭 / blue 墨蓝 / pine 松绿 / graphite 石墨
+   可选 mode：light / dark
+   用户在本页手动改过的选择存在 localStorage，优先级高于这里，
+   且不会回写本配置；清掉浏览器站点数据后才会重新采用默认值。 */
+window.LIFEIN_DEFAULT_APPEARANCE = { palette: "graphite", mode: "light" };
+(function(){
+  var def = window.LIFEIN_DEFAULT_APPEARANCE;
+  try{
+    var a = JSON.parse(localStorage.getItem('lifein-appearance') || '{}');
+    var p = a.palette || def.palette;
+    var m = a.mode || localStorage.getItem('lifein-theme') || def.mode;
+    var r = document.documentElement;
+    r.setAttribute('data-palette', p);
+    r.setAttribute('data-theme', m);
+  }catch(e){
+    document.documentElement.setAttribute('data-palette', def.palette);
+    document.documentElement.setAttribute('data-theme', def.mode);
+  }
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://lifein.vip/#person","name":"猎人科叔","alternateName":["Chris","科叔","Chris Pei"],"url":"https://lifein.vip/","image":"https://lifein.vip/assets/chris-portrait.webp","jobTitle":"猎头顾问 / 个人成长系统构建者","description":"15 年科技行业高端猎头，Obsidian 深度使用者，Lifein 人生管理系统作者。","knowsAbout":["高端人才寻访","职业咨询","Obsidian","个人知识管理","生产力系统"],"sameAs":["https://github.com/ichris007","https://www.linkedin.com/in/chris-pei/","https://x.com/007_chris","https://www.xiaohongshu.com/user/profile/64b7b0830000000014038c79","https://okjk.co/DMj1aG"]},{"@type":"WebSite","@id":"https://lifein.vip/#website","url":"https://lifein.vip/","name":"Lifein · 栖身 精进","description":"猎人科叔的个人站：Lifein 人生管理系统、ATS 人才系统、Obsidian 插件与脚本，以及系统咨询与搭建陪跑。","inLanguage":"zh-CN","publisher":{"@id":"https://lifein.vip/#person"}}]}</script>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="主导航">
+<a class="brand" href="#about">Lifein<span>栖身 · 精进</span>
+</a>
+<div class="navlinks">
+<a href="#about">关于</a>
+<a href="#products">系统</a>
+<a href="#services">服务</a>
+<div class="articles-wrap">
+<button type="button" class="articles-toggle" id="articles-toggle" aria-label="文章导航：展开媒体采访与近期更新" aria-haspopup="true" aria-expanded="false">文章 <span class="articles-caret" aria-hidden="true">⌄</span>
+</button>
+<div class="articles-menu" id="articles-menu" role="group" aria-label="文章导航" hidden>
+<a href="#media">媒体采访<small>AI 人才与行业观察</small>
+</a>
+<a href="#articles">近期更新<small>Lifein 系统与插件笔记</small>
+</a>
+</div>
+</div>
+<div class="appearance-wrap">
+<button type="button" class="theme-toggle" id="appearance-toggle" aria-label="配色与主题设置" title="配色与主题" aria-haspopup="true" aria-expanded="false">
+<span class="theme-icon" aria-hidden="true">◐</span>
+</button>
+<div class="appearance-panel" id="appearance-panel" role="group" aria-label="配色与主题设置" hidden>
+<div class="appearance-head"><strong>外观设置</strong><button type="button" id="appearance-close" aria-label="关闭外观设置">×</button></div>
+<p class="appearance-label">配色方案</p>
+<div class="palette-list">
+<button type="button" class="palette-item" data-palette="amber" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#fffcf6"></i><i style="background:#bd623d"></i><i style="background:#433c34"></i></span><span class="palette-name">暖赭<small>原版 · 温润沉淀</small></span><span class="palette-check">✓</span></button>
+<button type="button" class="palette-item" data-palette="blue" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#f7f9fc"></i><i style="background:#1d4e89"></i><i style="background:#1b2a41"></i></span><span class="palette-name">墨蓝<small>商务 · 专业可信</small></span><span class="palette-check">✓</span></button>
+<button type="button" class="palette-item" data-palette="pine" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#f8faf6"></i><i style="background:#2f6b50"></i><i style="background:#25352d"></i></span><span class="palette-name">松绿<small>沉静 · 专注沉淀</small></span><span class="palette-check">✓</span></button>
+<button type="button" class="palette-item" data-palette="graphite" aria-pressed="false"><span class="palette-swatch" aria-hidden="true"><i style="background:#fafaf8"></i><i style="background:#9a6b3e"></i><i style="background:#26282a"></i></span><span class="palette-name">石墨<small>极简 · 克制留白</small></span><span class="palette-check">✓</span></button>
+</div>
+<p class="appearance-label">显示模式</p>
+<div class="mode-list">
+<button type="button" data-mode="light" aria-pressed="false">☀ 浅色</button>
+<button type="button" data-mode="dark" aria-pressed="false">☾ 深色</button>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</header>
+<main class="wrap">
+<div class="hero" id="about">
+<div class="profile">
+<div class="portrait">
+<img src="assets/chris-portrait.webp" alt="科叔的个人照片" width="222" height="241">
+</div>
+<h1>科叔</h1>
+<p class="profile-role">猎头 / 个人成长系统构建者</p>
+<p class="profile-line">栖身 · 精进，把经验沉淀成系统</p>
+<div class="profile-social">
+<button type="button" data-contact aria-label="查看科叔个人微信二维码" title="微信：chris_pxk">
+<span class="platform-logo wx-logo" aria-hidden="true">
+<svg viewBox="0 0 48 48" fill="currentColor">
+<path d="M20 8C10.6 8 3 14.2 3 22c0 4.3 2.4 8.2 6.3 10.8L7.8 38l6-3.2c1.9.6 4 .9 6.2.9h1c-1.7-2.2-2.7-4.9-2.7-7.8 0-7.2 6.5-13.1 14.7-13.6C30.3 10.5 25.5 8 20 8Zm-6 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm12 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/>
+<path d="M34 18c-7.7 0-14 4.7-14 10.5S26.3 39 34 39c1.7 0 3.4-.2 4.9-.7l5 2.7-1.3-4.4c3.3-1.9 5.4-4.8 5.4-8.1C48 22.7 41.7 18 34 18Zm-5 6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm10 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z"/>
+</svg>
+</span>
+<span class="account-name">微信</span>
+<span class="follow-arrow" aria-hidden="true">↗</span>
+</button>
+<button type="button" data-contact-official aria-label="查看公众号猎人科叔二维码" title="公众号：猎人科叔">
+<span class="platform-logo wx-logo" aria-hidden="true">
+<svg viewBox="0 0 48 48" fill="currentColor">
+<path d="M20 8C10.6 8 3 14.2 3 22c0 4.3 2.4 8.2 6.3 10.8L7.8 38l6-3.2c1.9.6 4 .9 6.2.9h1c-1.7-2.2-2.7-4.9-2.7-7.8 0-7.2 6.5-13.1 14.7-13.6C30.3 10.5 25.5 8 20 8Zm-6 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm12 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/>
+<path d="M34 18c-7.7 0-14 4.7-14 10.5S26.3 39 34 39c1.7 0 3.4-.2 4.9-.7l5 2.7-1.3-4.4c3.3-1.9 5.4-4.8 5.4-8.1C48 22.7 41.7 18 34 18Zm-5 6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Zm10 0a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z"/>
+</svg>
+</span>
+<span class="account-name">公众号</span>
+<span class="follow-arrow" aria-hidden="true">↗</span>
+</button>
+<a href="https://www.xiaohongshu.com/user/profile/64b7b0830000000014038c79" target="_blank" rel="noopener noreferrer" aria-label="打开「猎人科叔」小红书" title="小红书：猎人科叔">
+<span class="platform-logo xhs-logo" aria-hidden="true">书</span>
+<span class="account-name">小红书</span>
+<span class="follow-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="https://okjk.co/DMj1aG" target="_blank" rel="noopener noreferrer" aria-label="打开科叔的即刻" title="即刻：猎人科叔">
+<span class="platform-logo jike-logo" aria-hidden="true">即</span>
+<span class="account-name">即刻</span>
+<span class="follow-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="https://www.linkedin.com/in/chris-pei/" target="_blank" rel="noopener noreferrer" aria-label="打开 Chris Pei 的 LinkedIn" title="LinkedIn：Chris Pei">
+<span class="platform-logo linkedin-logo" aria-hidden="true">in</span>
+<span class="account-name">LinkedIn</span>
+<span class="follow-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="https://x.com/007_chris" target="_blank" rel="noopener noreferrer" aria-label="打开科叔的 X" title="X：@007_chris">
+<span class="platform-logo x-logo" aria-hidden="true">𝕏</span>
+<span class="account-name">X</span>
+<span class="follow-arrow" aria-hidden="true">↗</span>
+</a>
+</div>
+</div>
+<div class="hero-story">
+<h2>你好，我是猎人科叔</h2>
+<p class="positioning">帮职场人找准方向，<br>助行动者高效成长。</p>
+<div class="intro">
+<ul class="intro-list">
+<li><span class="intro-label">猎头顾问</span><span>15年高端猎头，深耕互联网/人工智能领域，面试10000+人，覆盖中国、北美、东南亚等，成功招聘年薪25w-900w人才。</span></li>
+<li><span class="intro-label">系统研究者</span><span>16年+生产力系统研究者，打造高效工作和成长体系，Obsidian深度玩家。</span></li>
+<li><span class="intro-label">主理人</span><span>「极简创业」、「书光同行」社群发起人；播客「职业星图」、全网自媒体「猎人科叔」主理人。</span></li>
+</ul>
+</div>
+<div class="actions">
+<a href="#products" class="primary">看看 Lifein 系统 ↓</a>
+</div>
+</div>
+</div>
+<div class="stats">
+<div class="stat">
+<strong>15+<small>年</small>
+</strong>
+<p>科技行业高端猎头 <br> 覆盖中国、北美、东南亚等</p>
+</div>
+<div class="stat">
+<strong>10000+<small>人</small>
+</strong>
+<p>面试超万人 <br> 成功招聘年薪25w-900w人才</p>
+</div>
+<div class="stat">
+<strong>16<small>年</small>
+</strong>
+<p>生产力系统研究&实践</p>
+</div>
+<div class="stat">
+<strong>4+<small>年</small>
+</strong>
+<p>Obsidian深度玩家</p>
+</div>
+<div class="stat">
+<strong>40<small>本</small>
+</strong>
+<p>年读40本书</p>
+</div>
+</div>
+<section id="products">
+<div class="section-head">
+<div>
+<h2>我的系统</h2>
+</div>
+<p>我亲自走过、实践过，再整理分享给你。</p>
+</div>
+<article class="featured">
+<div class="product-art" aria-hidden="true">
+<div class="book">
+<div class="book-label">Lifein 系统</div>
+<h3>Lifein<br>人生管理</h3>
+<p>把知识、关系与数据收拢到一起</p>
+<div class="book-line">
+</div>
+</div>
+</div>
+<div class="product-body">
+<span class="badge">知识库 · 任务管理 · 人脉系统</span>
+<h3>Lifein 人生管理系统</h3>
+<p class="product-position">想让经验可复用，先搭一套自己的系统</p>
+<p>信息散落各处，想用的时候却找不到？<br>Lifein 用 Obsidian 把笔记、任务、关系与数据组织在一起，形成一套可持续迭代的个人系统。<br>从入口设计到工作流搭建，你会得到一套<strong>可以自己动手调整的结构</strong>。</p>
+<div class="product-bottom">
+<div class="price">
+<small>获取方式</small>开源<del>闭源</del>
+</div>
+<a class="buy" href="lifein_os/index.html" target="_blank" rel="noopener noreferrer">了解系统 →</a>
+</div>
+<p class="inclusions">Obsidian · 模块化结构 · 持续迭代</p>
+</div>
+</article>
+<div class="product-grid">
+<article class="card">
+<div class="cover">
+<div>
+<div class="cover-label">人才系统</div>
+<h3>让人才线索，<br>沉淀成长期资产。</h3>
+</div>
+<span class="cover-icon growth-logo" aria-hidden="true">
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+<path d="M9 51h46M15 45V32h8v13m7 0V22h8v23m7 0V12h8v33"/>
+<path d="m12 24 15-11 10 3L53 5m-10 0h10v10"/>
+</svg>
+</span>
+</div>
+<div class="card-body">
+<h4>ATS 人才系统</h4>
+<p class="product-position">想把寻访经验沉淀成可检索的资产</p>
+<p>15 年猎头工作里，最值得复用的不是某个候选人，而是筛选与判断的方法。这套系统把人才线索、沟通记录和复盘整理在一起。</p>
+<div class="product-bottom">
+<div class="price">
+<small>获取方式</small>付费
+</div>
+<a class="buy" href="lifein_ats/index.html" target="_blank" rel="noopener noreferrer">了解详情 →</a>
+</div>
+<p class="inclusions">人才库 · 沟通记录 · 复盘沉淀</p>
+</div>
+</article>
+<article class="card">
+<div class="cover mint">
+<div>
+<div class="cover-label">插件与脚本</div>
+<h3>把重复动作，<br>交给工作流。</h3>
+</div>
+<span class="cover-icon flomo-logo" aria-label="Obsidian">Obsidian<span>插件工具</span>
+</span>
+</div>
+<div class="card-body">
+<h4>插件与脚本</h4>
+<p class="product-position">想让 Obsidian 更顺手、更贴近自己</p>
+<p>从 TaskFlow 到 Nav Dock，把日常里重复的步骤做成插件和脚本，让工具真正服务于思路，而不是反过来。</p>
+<div class="product-bottom">
+<div class="price">
+<small>获取方式</small>开源
+</div>
+<a class="buy" href="lifein_ext/index.html" target="_blank" rel="noopener noreferrer">查看列表 →</a>
+</div>
+<p class="inclusions">TaskFlow · Nav Dock · 脚本工具</p>
+</div>
+</article>
+<article class="card">
+<div class="cover pink">
+<div>
+<div class="cover-label">主题外观</div>
+<h3>把界面，<br>调成顺手的样子。</h3>
+</div>
+<span class="cover-icon cover-xhs" aria-label="主题">主题</span>
+</div>
+<div class="card-body">
+<h4>Lifein 主题</h4>
+<p class="product-position">想让 Obsidian 顺手，也顺眼</p>
+<p>9 套配色、4 种布局、悬浮侧栏与毛玻璃，225 个参数都在 Style Settings 里，先挑预设，再按自己的习惯微调。</p>
+<div class="product-bottom">
+<div class="price">
+<small>获取方式</small>开源
+</div>
+<a class="buy" href="lifein_theme/index.html" target="_blank" rel="noopener noreferrer">查看主题 →</a>
+</div>
+<p class="inclusions">9 套配色 · 4 种布局 · 225 项可调</p>
+</div>
+</article>
+</div>
+</section>
+<section id="reviews" class="reviews" aria-labelledby="reviews-title">
+<div class="section-head">
+<div>
+<h2 id="reviews-title">使用反馈</h2>
+</div>
+</div>
+<div class="feedback-select" aria-label="选择系统模块反馈">
+<button type="button" data-feedback="0" aria-pressed="false">Lifein 系统</button>
+<button type="button" data-feedback="1" aria-pressed="false">ATS 人才系统</button>
+<button type="button" data-feedback="2" aria-pressed="false">插件与脚本</button>
+<button type="button" data-feedback="3" aria-pressed="false">Obsidian 资料库</button>
+</div>
+<div class="review-track" tabindex="0" aria-label="系统模块反馈，可横向滚动">
+<div class="review-page" role="group" aria-label="Lifein 系统使用反馈">
+<p class="review-product-name">Lifein 系统</p>
+<div class="review-grid">
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>零散的经验，终于有地方放了。</h3>
+<blockquote>“以前看到好方法就收藏，收藏完就忘了。用 Lifein 之后，先想清楚它属于哪个模块，再决定放哪儿，找回来的时候快了很多。”<br>
+<br>“最实用的是把工作里的复盘和笔记连起来，回头看能发现自己这一年到底沉淀了什么。”</blockquote>
+</article>
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>不是又一套工具，而是一套思路。</h3>
+<blockquote>“它的重点不是教你怎么点按钮，而是先问你想解决什么问题。<strong>结构可以自己改，逻辑是能带走的。</strong>”<br>
+<br>“我照着搭了一个自己的版本，虽然长得不太一样，但用起来很顺手。”</blockquote>
+</article>
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>从记录到行动，中间那步补上了。</h3>
+<blockquote>“以前笔记和任务是两件事，记完就停在那儿了。现在每条笔记都能接到下一步动作，<strong>整理本身变成了推进。</strong>”<br>
+<br>“适合那种想法很多、但容易卡在执行的人。”</blockquote>
+</article>
+</div>
+</div>
+<div class="review-page" role="group" aria-label="ATS 人才系统使用反馈">
+<p class="review-product-name">ATS 人才系统</p>
+<div class="review-grid">
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>人才线索不再散在聊天记录里</h3>
+<blockquote>“以前一个候选人聊完，信息就沉在微信里。现在沟通记录和判断标准放在一起，<strong>隔几个月回头看也能接得上。</strong>”<br>
+<br>“对做长期人才储备的人特别有用。”</blockquote>
+</article>
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>复盘的时候，能看到自己的判断路径</h3>
+<blockquote>“不只是记了谁，还记了当时为什么推荐、为什么没推进。<strong>这些判断比名单本身更值钱。</strong>”<br>
+<br>“新人拿来当参考，也省了很多解释成本。”</blockquote>
+</article>
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>结构清楚，改起来也不费劲</h3>
+<blockquote>“字段和视图都能按自己的习惯调，没有绑死在某一个工具上。”<br>
+<br>“最重要的是它不追求大而全，<strong>只解决寻访里真正高频的那几件事。</strong>”</blockquote>
+</article>
+</div>
+</div>
+<div class="review-page" role="group" aria-label="插件与脚本使用反馈">
+<p class="review-product-name">插件与脚本</p>
+<div class="review-grid">
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>TaskFlow 把任务收回到笔记里</h3>
+<blockquote>“不用再单独开一个待办软件，任务和笔记在同一个地方，<strong>上下文不会丢。</strong>”<br>
+<br>“分组和筛选够灵活，复杂一点的项目也能hold住。”</blockquote>
+</article>
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>Nav Dock 解决了来回翻的问题</h3>
+<blockquote>“常用入口收在一条 Ribbon 上，打开就能到，省掉很多重复点击。”<br>
+<br>“看着是小改动，<strong>但每天用下来差别很明显。</strong>”</blockquote>
+</article>
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>脚本部分对新手也友好</h3>
+<blockquote>“我代码不太懂，照着说明跑通了几个自动化，省了不少手工整理的时间。”<br>
+<br>“有问题反馈后更新挺快，能感觉到在持续维护。”</blockquote>
+</article>
+</div>
+</div>
+<div class="review-page" role="group" aria-label="Obsidian 资料库使用反馈">
+<p class="review-product-name">Obsidian 资料库</p>
+<div class="review-grid">
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>指南写得清楚，照着做就行</h3>
+<blockquote>“从安装到第一个可用结构，每一步都有说明。<strong>不用一边看一边猜。</strong>”<br>
+<br>“示例笔记很关键，直接拿过来改比从零开始容易多了。”</blockquote>
+</article>
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>资料之间能互相找到</h3>
+<blockquote>“链接和索引做得比较完整，看着看着就顺着跳到相关内容，<strong>比翻文件夹自然很多。</strong>”<br>
+<br>“适合想认真搭一套知识体系的人。”</blockquote>
+</article>
+<article class="review">
+<div class="quote-mark">“</div>
+<h3>更新记录能看到思路的变化</h3>
+<blockquote>“不只是堆资料，还能看到每一版为什么这么改，<strong>这对我理解整套系统帮助很大。</strong>”<br>
+<br>“我会隔一段时间回来看看有没有新内容。”</blockquote>
+</article>
+</div>
+</div>
+</div>
+<div class="review-dots" aria-label="选择系统模块反馈">
+<button type="button" class="review-dot active" data-review="0" aria-label="Lifein 系统反馈，第1页" aria-pressed="false">
+</button>
+<button type="button" class="review-dot" data-review="1" aria-label="ATS 人才系统反馈，第2页" aria-pressed="false">
+</button>
+<button type="button" class="review-dot" data-review="2" aria-label="插件与脚本反馈，第3页" aria-pressed="false">
+</button>
+<button type="button" class="review-dot" data-review="3" aria-label="Obsidian 资料库反馈，第4页" aria-pressed="false">
+</button>
+</div>
+</section>
+<section id="services" class="service">
+<div class="service-heading">
+<h2>服务</h2>
+</div>
+
+<div class="service-group">
+<div class="service-group-title"><span class="service-group-num">01</span><h3>猎头服务</h3><p>15 年科技行业高端猎头经验，覆盖中国、北美、东南亚市场。</p></div>
+<div class="service-options">
+<article class="service-option">
+<h3>企业招聘</h3>
+<p class="service-intro">需要猎头服务的企业可以联系我。</p>
+<ul>
+<li>
+<strong>高端岗位寻访</strong>
+<span>科技行业中高端人才定向寻访与Mapping。年薪 25w–900w 岗位的交付经验。</span>
+</li>
+<li>
+<strong>雇主品牌与人才地图</strong>
+<span>梳理目标人才市场，给出可落地的寻访与招聘建议。</span>
+</li>
+</ul>
+<p class="service-price">企业合作 <span>/ 按岗位商议</span>
+</p>
+</article>
+<article class="service-option">
+<h3>职业咨询</h3>
+<p class="service-intro">职场迷茫、跳槽换工作、职业转型等，可以找我聊聊。</p>
+<ul>
+<li>
+<strong>职业定位与方向梳理</strong>
+<span>结合你的经历与优势，理清下一步的职业方向。</span>
+</li>
+<li>
+<strong>跳槽与转型策略</strong>
+<span>简历、面试、offer 选择与转型路径的具体建议。</span>
+</li>
+</ul>
+<p class="service-price">个人咨询 <span>/ 按次预约</span>
+</p>
+</article>
+</div>
+</div>
+
+<div class="service-group">
+<div class="service-group-title"><span class="service-group-num">02</span><h3>生产力 &amp; 人生管理系统</h3><p>用 Obsidian 把知识、任务与关系沉淀成一套可复用的个人系统。</p></div>
+<div class="service-options">
+<article class="service-option">
+<h3>系统咨询</h3>
+<p class="service-intro">聚焦一个具体问题，一起理清思路和下一步。</p>
+<ul>
+<li>
+<strong>想开始用 Obsidian，却不知从哪入手</strong>
+<span>从工具选择到第一步入口，少走弯路。</span>
+</li>
+<li>
+<strong>想沉淀自己的经验，却理不清结构</strong>
+<span>梳理已有积累，找到值得复用的部分。</span>
+</li>
+<li>
+<strong>卡在某个具体环节，推进不下去</strong>
+<span>围绕一个具体问题，一起理清下一步。</span>
+</li>
+</ul>
+<p class="service-price">开放预约 <span>/ 单次咨询</span>
+</p>
+</article>
+<article class="service-option">
+<h3>搭建陪跑</h3>
+<p class="service-intro">用一段持续的时间，陪你把系统真正搭起来。</p>
+<ul>
+<li>
+<strong>信息散落各处，想重新整理</strong>
+<span>让笔记、关系与数据各归其位。</span>
+</li>
+<li>
+<strong>重复动作太多，想做自动化</strong>
+<span>用插件与脚本把重复步骤收拢起来。</span>
+</li>
+<li>
+<strong>系统跑通了，想变成方法论</strong>
+<span>把跑通的做法变成可复用的结构。</span>
+</li>
+</ul>
+<p class="service-price">长期合作 <span>/ 按项目商议</span>
+<small>名额有限</small>
+</p>
+</article>
+</div>
+</div>
+
+<div class="service-contact">
+<button class="primary" data-contact>联系方式</button>
+</div>
+</section>
+
+<section id="media" class="articles media-section">
+<div class="section-head">
+<div>
+<h2>媒体采访</h2>
+</div>
+<p>关于 AI 人才与行业变化，聊聊我的一线观察。</p>
+</div>
+<div class="article-grid">
+
+<a class="article-card" href="https://mp.weixin.qq.com/s/BrP6GGrVcr1OV3zPuiB2tg" target="_blank" rel="noopener noreferrer">
+<div class="article-image-wrap">
+<span class="article-category">证券时报</span>
+<img class="article-photo" src="assets/media-03.jpg" alt="《争抢白热化！AI行业招聘逻辑全面改写》报道封面" loading="lazy" width="1280" height="545">
+</div>
+<div class="article-copy">
+<h3>争抢白热化！AI行业招聘逻辑全面改写，两类顶薪人才画像浮现</h3>
+<p>裴小科受访，解析 AI 招聘逻辑变化与两类顶薪人才画像。</p>
+<div class="article-meta">
+<time class="article-date" datetime="2026-08-04">2026年8月4日</time>
+<span class="article-read">阅读文章 ↗</span>
+</div>
+</div>
+</a>
+
+<a class="article-card" href="https://restofworld.org/2026/china-tech-recruiting-teenagers-ai-shortage/" target="_blank" rel="noopener noreferrer">
+<div class="article-image-wrap">
+<span class="article-category">Rest of World</span>
+<img class="article-photo" src="assets/media-02.jpg" alt="China’s AI talent race is starting in high school 报道封面" loading="lazy" width="1920" height="1080">
+</div>
+<div class="article-copy">
+<h3>China’s AI talent race is starting in high school</h3>
+<p>Chris Pei 受访，谈中国科技公司为何从中学开始锁定 AI 人才。</p>
+<div class="article-meta">
+<time class="article-date" datetime="2026-07-21">2026年7月21日</time>
+<span class="article-read">阅读文章 ↗</span>
+</div>
+</div>
+</a>
+
+<a class="article-card" href="https://mp.weixin.qq.com/s/3gXSHPTwAikPFYouklP6mQ" target="_blank" rel="noopener noreferrer">
+<div class="article-image-wrap">
+<span class="article-category">中国新闻周刊</span>
+<img class="article-photo" src="assets/media-01.jpg" alt="《等不及毕业了！年薪600万抢人》报道封面" loading="lazy" width="1276" height="544">
+</div>
+<div class="article-copy">
+<h3>等不及毕业了！年薪600万抢人</h3>
+<p>以「猎头科叔」身份受访，谈 AI 人才争夺与定向挖人。</p>
+<div class="article-meta">
+<time class="article-date" datetime="2026-07-06">2026年7月6日</time>
+<span class="article-read">阅读文章 ↗</span>
+</div>
+</div>
+</a>
+
+</div>
+</section>
+
+<section id="articles" class="articles">
+<div class="section-head">
+<div>
+<h2>近期更新</h2>
+</div>
+</div>
+<div class="article-grid">
+<a class="article-card" href="https://lifein.vip/插件/nav-dock——ribbon常用导航页" target="_blank" rel="noopener noreferrer">
+<div class="article-image-wrap">
+<span class="article-category">插件</span>
+<img class="article-photo article-photo-5" src="assets/article-01.webp" alt="Nav Dock 常用导航页文章封面" loading="lazy" width="1242" height="892">
+</div>
+<div class="article-copy">
+<h3>Nav Dock——Ribbon 常用导航页</h3>
+<p>把最常用的入口收拢到一个顺手的位置</p>
+<div class="article-meta">
+<time class="article-date" datetime="2026-11-11">2026年11月11日</time>
+<span class="article-read">阅读文章 ↗</span>
+</div>
+</div>
+</a>
+<a class="article-card" href="https://lifein.vip/插件/taskflow-guide/" target="_blank" rel="noopener noreferrer">
+<div class="article-image-wrap">
+<span class="article-category">使用指南</span>
+<img class="article-photo article-photo-6" src="assets/article-02.webp" alt="TaskFlow User Guide 文章封面" loading="lazy" width="1600" height="944">
+</div>
+<div class="article-copy">
+<h3>TaskFlow User Guide</h3>
+<p>从安装到上手，把任务管理放进 Obsidian</p>
+<div class="article-meta">
+<time class="article-date" datetime="2026-10-26">2026年10月26日</time>
+<span class="article-read">阅读文章 ↗</span>
+</div>
+</div>
+</a>
+<a class="article-card" href="https://lifein.vip/关于-lifein" target="_blank" rel="noopener noreferrer">
+<div class="article-image-wrap">
+<span class="article-category">系统说明</span>
+<img class="article-photo article-photo-1" src="assets/article-03.webp" alt="关于 Lifein 文章封面" loading="lazy" width="1920" height="1025">
+</div>
+<div class="article-copy">
+<h3>Lifein——人生管理系统</h3>
+<p>缘起、理念、模块化体系与开始使用指南</p>
+<div class="article-meta">
+<time class="article-date" datetime="2026-10-23">2026年10月23日</time>
+<span class="article-read">阅读文章 ↗</span>
+</div>
+</div>
+</a>
+<a class="article-card" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/%E9%9A%8F%E6%89%8B%E8%AE%B0%EF%BC%88jot%EF%BC%89" target="_blank" rel="noopener noreferrer">
+<div class="article-image-wrap">
+<span class="article-category">插件</span>
+<img class="article-photo article-photo-4" src="assets/article-04.webp" alt="随手记Jots" loading="lazy" width="1075" height="657">
+</div>
+<div class="article-copy">
+<h3>插件：随手记Jots</h3>
+<p>快速捕捉想法、记录灵感</p>
+<div class="article-meta">
+<time class="article-date" datetime="2026-09-30">2026年9月30日</time>
+<span class="article-read">阅读文章 ↗</span>
+</div>
+</div>
+</a>
+<a class="article-card" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/%E7%94%9F%E6%97%A5%E6%8F%90%E9%86%92" target="_blank" rel="noopener noreferrer">
+<div class="article-image-wrap">
+<span class="article-category">插件</span>
+<img class="article-photo article-photo-2" src="assets/article-05.webp" alt="插件：生日提醒" loading="lazy" width="1566" height="907">
+</div>
+<div class="article-copy">
+<h3>插件：生日提醒</h3>
+<p>轻松管理亲朋好友、同事客户的生日信息</p>
+<div class="article-meta">
+<time class="article-date" datetime="2026-09-30">2026年9月30日</time>
+<span class="article-read">阅读文章 ↗</span>
+</div>
+</div>
+</a>
+<a class="article-card" href="https://lifein.vip/lifein_theme/index.html" target="_blank" rel="noopener noreferrer">
+<div class="article-image-wrap">
+<span class="article-category">主题</span>
+<img class="article-photo article-photo-3" src="assets/article-06.webp" alt="Obsidian主题：Lifein" loading="lazy" width="1432" height="906">
+</div>
+<div class="article-copy">
+<h3>Lifein主题</h3>
+<p>让 Obsidian 长成你喜欢的样子</p>
+<div class="article-meta">
+<time class="article-date" datetime="2026-09-30">2026年9月30日</time>
+<span class="article-read">阅读文章 ↗</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+
+<footer class="site-footer">
+<div>
+<a class="footer-name" href="#about">Lifein</a>
+<p>栖身 · 精进</p>
+</div>
+<div class="footer-right">
+<div class="footer-nav">
+<a href="#about">关于</a>
+<a href="#products">系统</a>
+<a href="#services">服务</a>
+<div class="articles-wrap footer-articles">
+<button type="button" class="articles-toggle" id="footer-articles-toggle" aria-label="文章导航：展开媒体采访与近期更新" aria-haspopup="true" aria-expanded="false">文章 <span class="articles-caret" aria-hidden="true">⌄</span>
+</button>
+<div class="articles-menu" id="footer-articles-menu" role="group" aria-label="文章导航" hidden>
+<a href="#media">媒体采访<small>AI 人才与行业观察</small>
+</a>
+<a href="#articles">近期更新<small>Lifein 系统与插件笔记</small>
+</a>
+</div>
+</div>
+</div>
+<p class="footer-motto">持续积累，认真分享</p>
+</div>
+</footer>
+</main>
+<dialog id="info" class="contact-dialog" aria-labelledby="dialog-title">
+<h2 id="dialog-title">添加微信</h2>
+<p>扫码添加，或复制微信号搜索</p>
+<img class="wechat-qr" loading="lazy" src="assets/wechat-qr.webp" alt="科叔的微信好友二维码" width="820" height="961">
+<div class="wechat-id">
+<span>微信号：<strong>chris_pxk</strong>
+</span>
+<button class="copy" type="button">复制微信号</button>
+</div>
+<p class="copy-status" role="status" aria-live="polite">
+</p>
+<button class="close" type="button" autofocus>关闭</button>
+</dialog>
+<dialog id="official" class="contact-dialog" aria-labelledby="official-title">
+<h2 id="official-title">关注公众号</h2>
+<p>扫码关注「猎人科叔」，获取猎头与职业成长干货</p>
+<img class="wechat-qr" loading="lazy" src="assets/wechat-official-qr.jpg" alt="猎人科叔公众号二维码" width="344" height="344">
+<div class="wechat-id"><span>公众号：<strong>猎人科叔</strong></span></div>
+<button class="close" type="button" autofocus>关闭</button>
+</dialog>
+<script>
+// 外观设置：4 套配色 × 明暗模式（默认值取自 head 的 LIFEIN_DEFAULT_APPEARANCE）
+const rootEl=document.documentElement;
+const def=window.LIFEIN_DEFAULT_APPEARANCE||{palette:'amber',mode:'light'};
+const panel=document.getElementById('appearance-panel');
+const appearanceToggle=document.getElementById('appearance-toggle');
+const paletteBtns=Array.from(document.querySelectorAll('.palette-item'));
+const modeBtns=Array.from(document.querySelectorAll('[data-mode]'));
+function saveAppearance(){try{localStorage.setItem('lifein-appearance',JSON.stringify({palette:rootEl.getAttribute('data-palette')||def.palette,mode:rootEl.getAttribute('data-theme')||def.mode}));}catch(e){}}
+function applyPalette(p,persist){rootEl.setAttribute('data-palette',p);paletteBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.palette===p)));if(persist!==false)saveAppearance();}
+function applyMode(m,persist){rootEl.setAttribute('data-theme',m);modeBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));if(persist!==false)saveAppearance();}
+applyPalette(rootEl.getAttribute('data-palette')||def.palette,false);
+applyMode(rootEl.getAttribute('data-theme')||def.mode,false);
+function setPanel(open){panel.hidden=!open;appearanceToggle.setAttribute('aria-expanded',String(open));}
+appearanceToggle.addEventListener('click',event=>{event.stopPropagation();setPanel(panel.hidden);});
+paletteBtns.forEach(btn=>btn.addEventListener('click',()=>applyPalette(btn.dataset.palette)));
+modeBtns.forEach(btn=>btn.addEventListener('click',()=>applyMode(btn.dataset.mode)));
+document.getElementById('appearance-close').addEventListener('click',()=>setPanel(false));
+document.addEventListener('click',event=>{if(!panel.hidden&&!panel.contains(event.target)&&!appearanceToggle.contains(event.target))setPanel(false);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){setPanel(false);appearanceToggle.focus();}});
+
+// 文章下拉：顶部与 footer 共用媒体采访 / 近期更新，与外观面板互斥
+const articleMenus=Array.from(document.querySelectorAll('.articles-wrap')).map(wrap=>({toggle:wrap.querySelector('.articles-toggle'),menu:wrap.querySelector('.articles-menu')}));
+function setArticleMenu(entry,open){
+  entry.menu.hidden=!open;
+  entry.toggle.setAttribute('aria-expanded',String(open));
+  if(open){setPanel(false);articleMenus.forEach(other=>{if(other!==entry)setArticleMenu(other,false);});}
+}
+articleMenus.forEach(entry=>{
+  entry.toggle.addEventListener('click',event=>{event.stopPropagation();setArticleMenu(entry,entry.menu.hidden);});
+  entry.menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setArticleMenu(entry,false)));
+});
+appearanceToggle.addEventListener('click',()=>articleMenus.forEach(entry=>setArticleMenu(entry,false)));
+document.addEventListener('click',event=>{articleMenus.forEach(entry=>{if(!entry.menu.hidden&&!entry.menu.contains(event.target)&&!entry.toggle.contains(event.target))setArticleMenu(entry,false);});});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){articleMenus.forEach(entry=>{if(!entry.menu.hidden){setArticleMenu(entry,false);entry.toggle.focus();}});}});
+
+const modal=document.getElementById('info');
+const officialModal=document.getElementById('official');
+const wechatId='chris_pxk';
+document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListener('click',()=>modal.showModal()));
+document.querySelectorAll('[data-contact-official]').forEach(button=>button.addEventListener('click',()=>officialModal.showModal()));
+modal.querySelector('.close').addEventListener('click',()=>modal.close());
+officialModal.querySelector('.close').addEventListener('click',()=>officialModal.close());
+modal.querySelector('.copy').addEventListener('click',async()=>{const status=modal.querySelector('.copy-status');try{await navigator.clipboard.writeText(wechatId);status.textContent='已复制微信号：'+wechatId;}catch{status.textContent='请长按或选中微信号 '+wechatId+' 手动复制';}});
+function backdropClose(dialog){dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});}
+backdropClose(modal); backdropClose(officialModal);
+
+const reviewTrack=document.querySelector('.review-track');
+const reviewTabs=Array.from(document.querySelectorAll('.review-dot'));
+const feedbackNames=Array.from(document.querySelectorAll('[data-feedback]'));
+feedbackNames.forEach((button,index)=>button.addEventListener('click',()=>reviewTabs[index].click()));
+function selectReview(index){feedbackNames.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));reviewTrack.style.height=reviewTrack.children[index].getBoundingClientRect().height+'px';reviewTabs.forEach((button,i)=>{button.classList.toggle('active',i===index);button.setAttribute('aria-pressed',String(i===index));});}
+reviewTabs.forEach((button,index)=>button.addEventListener('click',()=>{reviewTrack.scrollTo({left:reviewTrack.children[index].offsetLeft-reviewTrack.children[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}));
+let reviewFrame=0;
+reviewTrack.addEventListener('scroll',()=>{cancelAnimationFrame(reviewFrame);reviewFrame=requestAnimationFrame(()=>{const step=reviewTrack.children[1].offsetLeft-reviewTrack.children[0].offsetLeft;selectReview(Math.round(reviewTrack.scrollLeft/step));});},{passive:true});
+reviewTrack.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();const step=reviewTrack.children[1].offsetLeft-reviewTrack.children[0].offsetLeft;const index=Math.max(0,Math.min(reviewTabs.length-1,Math.round(reviewTrack.scrollLeft/step)+(event.key==='ArrowRight'?1:-1)));reviewTabs[index].click();}});
+
+function sizeReviewCards(){
+const cards=Array.from(reviewTrack.querySelectorAll('.review'));
+cards.forEach(card=>card.style.minHeight='');
+if(matchMedia('(min-width:761px)').matches){const height=Math.ceil(Math.max(...cards.map(card=>card.getBoundingClientRect().height)));cards.forEach(card=>card.style.minHeight=height+'px');}
+const index=reviewTabs.findIndex(button=>button.getAttribute('aria-pressed')==='true');selectReview(Math.max(0,index));
+}
+requestAnimationFrame(sizeReviewCards);
+if(document.fonts)document.fonts.ready.then(sizeReviewCards);
+window.addEventListener('resize',sizeReviewCards);
+</script>
+</body>
+</html>

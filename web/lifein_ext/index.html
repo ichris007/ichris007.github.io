@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子 | Lifein</title>
+<meta name="description" content="不是程序员，但喜欢折腾。这里放着我制作和修改的 Obsidian 插件、Dataview / Datacore 脚本与 CSS Snippets：3 个成品库、5 个插件、2 组脚本、4 套样式，全部免费开源。">
+<meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子">
+<meta property="og:description" content="3 个成品库、5 个插件、2 组脚本、4 套样式，全部免费开源。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M11 8v14h10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+:root{
+  --bg:        #faf9f7;
+  --bg-2:      #f3f1ec;
+  --surface:   #ffffff;
+  --surface-2: #fdfcfa;
+  --ink:       #17181c;
+  --ink-2:     #3d4048;
+  --muted:     #6c7078;
+  --faint:     #9b9ea6;
+  --line:      #e7e3db;
+  --line-2:    rgba(23,24,28,.06);
+  --accent:    #4f46e5;
+  --accent-2:  #8b5cf6;
+  --accent-3:  #2563eb;
+  --accent-soft: rgba(79,70,229,.07);
+  --accent-line: rgba(79,70,229,.22);
+  --grad:      linear-gradient(115deg,#2563eb 0%,#6366f1 45%,#8b5cf6 100%);
+  --green:     #0f9d6e;
+  --amber:     #c2760a;
+  --pink:      #d6409f;
+
+  --sh-1: 0 1px 2px rgba(23,24,28,.05);
+  --sh-2: 0 2px 4px rgba(23,24,28,.04), 0 12px 24px -12px rgba(23,24,28,.10);
+  --sh-3: 0 4px 8px rgba(23,24,28,.04), 0 28px 60px -24px rgba(23,24,28,.22);
+  --sh-brand: 0 10px 30px -12px rgba(79,70,229,.55);
+
+  --r-sm: 10px;
+  --r:    16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --max: 74rem;
+  --pad: 1.5rem;
+}
+
+[data-theme="dark"]{
+  --bg:        #0c0d11;
+  --bg-2:      #111218;
+  --surface:   #14151b;
+  --surface-2: #17181f;
+  --ink:       #f4f5f7;
+  --ink-2:     #d3d6dd;
+  --muted:     #9a9da6;
+  --faint:     #6a6e78;
+  --line:      #24262e;
+  --line-2:    rgba(255,255,255,.06);
+  --accent:    #a5b4fc;
+  --accent-2:  #c4b5fd;
+  --accent-3:  #93c5fd;
+  --accent-soft: rgba(129,140,248,.12);
+  --accent-line: rgba(165,180,252,.26);
+  --green:     #34d399;
+  --amber:     #fbbf24;
+  --pink:      #f472b6;
+  --sh-1: 0 1px 2px rgba(0,0,0,.4);
+  --sh-2: 0 2px 4px rgba(0,0,0,.3), 0 12px 24px -12px rgba(0,0,0,.5);
+  --sh-3: 0 4px 8px rgba(0,0,0,.3), 0 28px 60px -24px rgba(0,0,0,.7);
+  --sh-brand: 0 10px 30px -12px rgba(79,70,229,.6);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:6.5rem; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font); line-height:1.65; letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .35s ease, color .35s ease;
+  overflow-x:hidden;
+}
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3,h4{ margin:0; line-height:1.15; letter-spacing:-.025em; color:var(--ink); font-weight:750; }
+p{ margin:0; }
+ul{ margin:0; padding:0; list-style:none; }
+::selection{ background:var(--accent); color:#fff; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+
+.wrap{ width:100%; max-width:var(--max); margin-inline:auto; padding-inline:var(--pad); }
+.narrow{ max-width:52rem; margin-inline:auto; }
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-head{
+  position:fixed; top:0; left:0; right:0; z-index:80;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease, box-shadow .3s ease, background-color .3s ease;
+}
+.site-head.is-stuck{ border-bottom-color:var(--line); box-shadow:0 1px 0 rgba(0,0,0,.02), 0 8px 24px -20px rgba(0,0,0,.4); }
+.head-in{ display:flex; align-items:center; justify-content:space-between; height:4.25rem; gap:1rem; }
+
+.brand{ display:flex; align-items:center; gap:.7rem; }
+.brand-mark{
+  width:2.1rem; height:2.1rem; border-radius:9px; flex:none;
+  background:var(--grad); color:#fff;
+  display:grid; place-items:center; font-weight:800; font-size:.95rem;
+  box-shadow:var(--sh-brand); letter-spacing:-.02em;
+}
+.brand-name{ font-weight:750; font-size:1.05rem; letter-spacing:-.02em; }
+.brand-sep{ width:1px; height:1.1rem; background:var(--line); }
+.brand-sub{ font-size:.8rem; color:var(--muted); letter-spacing:.01em; }
+
+.nav{ display:none; gap:1.6rem; font-size:.855rem; font-weight:550; color:var(--muted); }
+.nav a{ position:relative; padding-block:.3rem; transition:color .2s; white-space:nowrap; }
+.nav a::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1.5px;
+  background:var(--accent); transform:scaleX(0); transform-origin:left;
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
+}
+.nav a:hover{ color:var(--ink); }
+.nav a:hover::after, .nav a.is-active::after{ transform:scaleX(1); }
+.nav a.is-active{ color:var(--ink); }
+@media(min-width:900px){ .nav{ display:flex; } }
+@media(max-width:560px){
+  .brand-sub, .brand-sep{ display:none; }
+  .head-in{ gap:.5rem; }
+  .btn--sm span{ display:none; }
+}
+
+.head-act{ display:flex; align-items:center; gap:.5rem; }
+.icon-btn{
+  width:2.2rem; height:2.2rem; border-radius:9px; border:1px solid var(--line);
+  background:var(--surface); color:var(--ink-2); cursor:pointer;
+  display:grid; place-items:center; transition:all .2s;
+}
+.icon-btn:hover{ border-color:var(--accent-line); color:var(--accent); }
+.icon-btn svg{ width:1rem; height:1rem; }
+.i-sun{ display:none; } [data-theme="dark"] .i-sun{ display:block; }
+[data-theme="dark"] .i-moon{ display:none; }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+  padding:.72rem 1.35rem; border-radius:11px; font-size:.9rem; font-weight:600;
+  border:1px solid transparent; cursor:pointer; white-space:nowrap;
+  transition:transform .18s ease, box-shadow .25s ease, background-color .2s, border-color .2s, color .2s;
+}
+.btn svg{ width:1rem; height:1rem; }
+.btn--primary{ background:var(--ink); color:var(--bg); box-shadow:var(--sh-2); }
+.btn--primary:hover{ transform:translateY(-2px); box-shadow:var(--sh-3); }
+.btn--ghost{ background:var(--surface); color:var(--ink); border-color:var(--line); }
+.btn--ghost:hover{ border-color:var(--accent-line); color:var(--accent); transform:translateY(-2px); }
+.btn--sm{ padding:.5rem .9rem; font-size:.82rem; border-radius:9px; }
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero{ position:relative; padding-top:8.5rem; padding-bottom:0; overflow:hidden; }
+.hero-bg{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.hero-bg::before{
+  content:""; position:absolute; left:50%; top:-16rem; width:62rem; height:44rem;
+  transform:translateX(-50%);
+  background:radial-gradient(closest-side, rgba(99,102,241,.16), transparent 72%);
+  filter:blur(10px);
+}
+.hero-bg::after{
+  content:""; position:absolute; right:-10rem; top:6rem; width:34rem; height:34rem;
+  background:radial-gradient(closest-side, rgba(139,92,246,.13), transparent 70%);
+}
+.grid-lines{
+  position:absolute; inset:0;
+  background-image:linear-gradient(var(--line-2) 1px, transparent 1px),
+                   linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 78%);
+  opacity:.9;
+}
+
+.hero-in{ position:relative; z-index:2; }
+.pill{
+  display:inline-flex; align-items:center; gap:.55rem;
+  padding:.32rem .5rem .32rem .9rem; border-radius:999px;
+  background:var(--surface); border:1px solid var(--line);
+  box-shadow:var(--sh-1); font-size:.8rem; color:var(--muted);
+  margin-bottom:1.9rem;
+}
+.pill b{ color:var(--ink); font-weight:600; }
+.pill i{
+  font-style:normal; font-family:var(--mono); font-size:.66rem; letter-spacing:.06em;
+  background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-line);
+  padding:.12rem .45rem; border-radius:999px;
+}
+
+.hero h1{
+  font-size:clamp(2.5rem, 6.4vw, 4.6rem);
+  line-height:1.04; letter-spacing:-.045em; font-weight:800;
+  max-width:16ch;
+}
+.hero h1 .g{
+  background:var(--grad); -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
+.hero-lead{
+  margin-top:1.6rem; max-width:36rem;
+  font-size:clamp(1rem,1.5vw,1.13rem); line-height:1.8; color:var(--muted);
+}
+.hero-lead b{ color:var(--ink-2); font-weight:600; }
+.hero-cta{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:2.1rem; }
+
+/* hero 右侧索引 */
+.hero-index{ display:none; }
+@media(min-width:1180px){
+  .hero-index{
+    display:block; position:absolute; right:var(--pad); top:12rem; width:13rem;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+    padding:1.05rem 1.15rem .35rem; box-shadow:var(--sh-2);
+  }
+  .hero-index::before{
+    content:""; position:absolute; left:1.15rem; right:1.15rem; top:0; height:2px;
+    background:var(--grad); border-radius:0 0 2px 2px; opacity:.8;
+  }
+}
+.hi-h{
+  font-family:var(--mono); font-size:.6rem; letter-spacing:.18em; color:var(--faint);
+  padding-bottom:.65rem; border-bottom:1px solid var(--line); margin-bottom:.2rem;
+}
+.hi-row{
+  display:flex; align-items:center; gap:.6rem; padding:.6rem 0;
+  border-bottom:1px solid var(--line-2); font-size:.82rem; color:var(--ink-2);
+  font-weight:550; transition:color .2s ease;
+}
+.hi-row:last-child{ border-bottom:0; }
+.hi-row em{ font-style:normal; font-family:var(--mono); font-size:.6rem; color:var(--accent); opacity:.75; letter-spacing:.04em; }
+.hi-row svg{ margin-left:auto; width:.8rem; height:.8rem; opacity:0; transform:translateX(-4px); transition:opacity .25s, transform .25s; }
+.hi-row:hover{ color:var(--ink); }
+.hi-row:hover svg{ opacity:1; transform:none; }
+
+/* stats */
+.stats{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:0;
+  margin-top:3.2rem; border-top:1px solid var(--line);
+  max-width:40rem;
+}
+@media(min-width:640px){ .stats{ grid-template-columns:repeat(4,1fr); } }
+.stat{ padding:1.15rem 0 0; position:relative; }
+.stat + .stat{ padding-left:1.25rem; }
+@media(min-width:640px){ .stat + .stat{ border-left:1px solid var(--line); } }
+@media(max-width:639px){
+  .stats{ gap:1.1rem 1.25rem; padding-top:1.1rem; border-top:0; }
+  .stat{ padding:0; }
+  .stat + .stat{ padding-left:0; border-left:0; }
+  .stat:nth-child(2n){ border-left:1px solid var(--line); padding-left:1.25rem; }
+  .stat:nth-child(n+3){ border-top:1px solid var(--line); padding-top:1.1rem; }
+}
+
+.stat b{
+  display:block; font-size:1.9rem; font-weight:800; letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums; line-height:1;
+}
+.stat b em{ font-style:normal; font-size:.9rem; font-weight:600; color:var(--faint); margin-left:.15rem; }
+.stat span{ display:block; font-size:.78rem; color:var(--muted); margin-top:.45rem; letter-spacing:.02em; }
+
+/* ==========================================================================
+   Window mock
+   ========================================================================== */
+.mock-zone{ position:relative; z-index:2; margin-top:4rem; padding-bottom:5rem; }
+.mock-glow{
+  position:absolute; left:50%; top:22%; width:70%; height:60%;
+  transform:translateX(-50%); filter:blur(60px);
+  background:radial-gradient(closest-side, rgba(79,70,229,.22), transparent 70%);
+  pointer-events:none;
+}
+.window{
+  position:relative; border-radius:14px; overflow:hidden;
+  background:var(--surface); border:1px solid var(--line);
+  box-shadow:0 2px 6px rgba(23,24,28,.04), 0 40px 90px -40px rgba(23,24,28,.35), 0 0 0 1px rgba(255,255,255,.4) inset;
+  font-size:12px;
+}
+[data-theme="dark"] .window{ box-shadow:0 2px 6px rgba(0,0,0,.4), 0 40px 90px -40px rgba(0,0,0,.9); }
+.win-bar{
+  display:flex; align-items:center; gap:.6rem; height:2.35rem; padding:0 .85rem;
+  background:var(--bg-2); border-bottom:1px solid var(--line);
+}
+.win-dots{ display:flex; gap:.32rem; }
+.win-dots i{ width:.5rem; height:.5rem; border-radius:50%; background:var(--faint); opacity:.55; }
+.win-dots i:nth-child(1){ background:#f0685f; opacity:.9; }
+.win-dots i:nth-child(2){ background:#f5bd4f; opacity:.9; }
+.win-dots i:nth-child(3){ background:#61c454; opacity:.9; }
+.win-tab{
+  font-family:var(--mono); font-size:.66rem; color:var(--muted);
+  background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:.18rem .5rem;
+}
+.win-badge{
+  margin-left:auto; font-family:var(--mono); font-size:.6rem; letter-spacing:.08em;
+  color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent-line);
+  padding:.14rem .45rem; border-radius:999px;
+}
+.win-body{ display:grid; grid-template-columns:2.6rem 10.5rem 1fr 12.5rem; min-height:19rem; }
+
+.ribbon{
+  border-right:1px solid var(--line); background:var(--bg-2);
+  display:flex; flex-direction:column; align-items:center; gap:.7rem; padding:.8rem 0;
+}
+.rb{ width:1.15rem; height:1.15rem; border-radius:5px; background:var(--faint); opacity:.35; }
+.rb.on{ background:var(--accent); opacity:.85; }
+
+.side{ border-right:1px solid var(--line); padding:.75rem .55rem; background:var(--surface); }
+.side-h{
+  font-size:.6rem; font-family:var(--mono); letter-spacing:.1em; text-transform:uppercase;
+  color:var(--faint); padding:0 .45rem .5rem;
+}
+.file{
+  display:flex; align-items:center; gap:.4rem; padding:.28rem .45rem; border-radius:5px;
+  color:var(--muted); font-size:.72rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.file.on{ background:var(--accent-soft); color:var(--accent); font-weight:600; }
+.file span{ width:.55rem; height:.55rem; border-radius:2px; background:currentColor; opacity:.35; flex:none; }
+.side-gap{ height:.6rem; }
+
+.note{ padding:1.1rem 1.25rem; overflow:hidden; }
+.note-h{ display:flex; align-items:center; gap:.5rem; font-size:1.05rem; font-weight:750; letter-spacing:-.02em; }
+.note-tag{
+  font-size:.6rem; font-weight:600; color:var(--accent);
+  background:var(--accent-soft); border-radius:999px; padding:.1rem .45rem;
+}
+.props{ display:flex; gap:1.4rem; margin:.7rem 0 .9rem; padding-bottom:.8rem; border-bottom:1px dashed var(--line); }
+.prop{ display:flex; align-items:center; gap:.35rem; font-size:.66rem; color:var(--faint); }
+.prop b{ color:var(--ink-2); font-weight:600; }
+.callout{
+  border-left:2px solid var(--accent); background:var(--accent-soft);
+  border-radius:0 7px 7px 0; padding:.55rem .7rem; font-size:.7rem;
+  color:var(--ink-2); line-height:1.6; margin-bottom:.9rem;
+}
+.callout b{ color:var(--accent); }
+.tasklist{ display:flex; flex-direction:column; gap:.42rem; }
+.task{ display:flex; align-items:center; gap:.5rem; font-size:.72rem; color:var(--ink-2); }
+.box{
+  width:.78rem; height:.78rem; border-radius:3px; border:1.4px solid var(--faint);
+  flex:none; display:grid; place-items:center;
+}
+.task.done .box{ background:var(--green); border-color:var(--green); }
+.task.done .box::after{
+  content:""; width:.42rem; height:.24rem; border-left:1.5px solid #fff; border-bottom:1.5px solid #fff;
+  transform:rotate(-45deg) translate(.5px,-1px);
+}
+.task.done span{ color:var(--faint); text-decoration:line-through; }
+.due{
+  margin-left:auto; font-size:.58rem; font-weight:600; padding:.08rem .4rem; border-radius:999px;
+  background:rgba(194,118,10,.12); color:var(--amber);
+}
+
+.panel{ border-left:1px solid var(--line); background:var(--bg-2); padding:.85rem .8rem; }
+.panel-h{
+  font-size:.6rem; font-family:var(--mono); letter-spacing:.1em; text-transform:uppercase;
+  color:var(--faint); margin-bottom:.65rem; display:flex; justify-content:space-between;
+}
+.panel-h b{ color:var(--accent); }
+.pgrp{ margin-bottom:.6rem; }
+.pk{
+  display:inline-block; font-size:.54rem; font-weight:700; letter-spacing:.1em;
+  color:var(--accent-2); background:rgba(139,92,246,.1); border-radius:4px;
+  padding:.08rem .35rem; margin-bottom:.35rem;
+}
+.pk.b{ color:var(--accent-3); background:rgba(37,99,235,.1); }
+.pk.g{ color:var(--green); background:rgba(15,157,110,.1); }
+.pcard{
+  background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:.4rem .5rem; font-size:.68rem; color:var(--ink-2); line-height:1.45;
+  margin-bottom:.3rem;
+}
+.pcard i{ display:block; font-style:normal; font-size:.56rem; color:var(--faint); }
+
+@media(max-width:1000px){
+  .win-body{ grid-template-columns:2.6rem 9rem 1fr; }
+  .panel{ display:none; }
+}
+@media(max-width:680px){
+  .win-body{ grid-template-columns:1fr; min-height:0; }
+  .ribbon,.side{ display:none; }
+  .note{ padding:.9rem; }
+  .mock-zone{ margin-top:2.5rem; }
+}
+
+/* ==========================================================================
+   Section shell
+   ========================================================================== */
+.section{ padding-block:5.5rem; position:relative; }
+.section--tint{ background:var(--bg-2); border-block:1px solid var(--line); }
+
+.sec-head{ display:flex; align-items:flex-start; gap:1.1rem; margin-bottom:1.1rem; }
+.sec-num{
+  font-family:var(--mono); font-size:.72rem; font-weight:600; color:var(--accent);
+  padding-top:.55rem; letter-spacing:.04em; flex:none;
+}
+.sec-head h2{ font-size:clamp(1.7rem,3.1vw,2.4rem); letter-spacing:-.035em; }
+.sec-kicker{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--faint); margin-bottom:.55rem;
+}
+.sec-lede{
+  font-size:1.02rem; color:var(--muted); line-height:1.85; max-width:42rem;
+  margin-left:calc(.72rem + 1.1rem);
+}
+.sec-lede b{ color:var(--ink-2); font-weight:600; }
+@media(max-width:640px){ .sec-lede{ margin-left:0; } }
+.sec-rule{
+  height:1px; background:var(--line); margin:2.4rem 0 2.6rem;
+}
+
+/* ==========================================================================
+   Vault cards
+   ========================================================================== */
+.vaults{ display:grid; gap:1.25rem; }
+@media(min-width:820px){ .vaults{ grid-template-columns:repeat(3,1fr); } }
+
+.vcard{
+  position:relative; display:flex; flex-direction:column;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+  overflow:hidden; box-shadow:var(--sh-1);
+  transition:transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s, border-color .3s;
+}
+.vcard:hover{ transform:translateY(-4px); box-shadow:var(--sh-3); border-color:var(--accent-line); }
+.vcard__top{
+  position:relative; height:7.5rem; padding:1.1rem 1.25rem;
+  background:var(--bg-2); border-bottom:1px solid var(--line); overflow:hidden;
+}
+.vcard__top::before{
+  content:""; position:absolute; inset:0;
+  background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);
+  background-size:22px 22px; opacity:.8;
+}
+.vcard__top::after{
+  content:""; position:absolute; width:11rem; height:11rem; border-radius:50%;
+  right:-3.5rem; top:-4.5rem; filter:blur(28px); opacity:.55;
+  background:var(--grad);
+}
+.vcard--b .vcard__top::after{ background:linear-gradient(115deg,#0ea5e9,#6366f1); }
+.vcard--c .vcard__top::after{ background:linear-gradient(115deg,#10b981,#84cc16); }
+.vcard__idx{
+  position:absolute; left:1.25rem; bottom:.9rem; font-family:var(--mono);
+  font-size:2.6rem; font-weight:700; letter-spacing:-.06em; line-height:1;
+  color:var(--ink); opacity:.12;
+}
+.vcard__label{
+  position:relative; z-index:1; display:inline-flex; align-items:center; gap:.4rem;
+  font-size:.66rem; font-weight:650; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--muted); background:var(--surface); border:1px solid var(--line);
+  border-radius:999px; padding:.22rem .6rem;
+}
+.vcard__label i{ width:.4rem; height:.4rem; border-radius:50%; background:var(--accent); }
+.vcard--b .vcard__label i{ background:#0ea5e9; }
+.vcard--c .vcard__label i{ background:var(--green); }
+
+.vcard__body{ padding:1.35rem 1.35rem 1.15rem; flex:1; display:flex; flex-direction:column; }
+.vcard__body h3{ font-size:1.16rem; letter-spacing:-.02em; margin-bottom:.28rem; }
+.vcard__sub{ font-size:.79rem; color:var(--accent); font-weight:600; margin-bottom:.85rem; }
+.vcard__desc{ font-size:.875rem; color:var(--muted); line-height:1.78; flex:1; }
+.vcard__tags{ display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1.15rem; }
+.tag{
+  font-size:.68rem; color:var(--muted); background:var(--bg-2);
+  border:1px solid var(--line); border-radius:6px; padding:.16rem .5rem;
+  font-weight:550;
+}
+.vcard__foot{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.85rem 1.35rem; border-top:1px solid var(--line);
+  font-size:.78rem; color:var(--muted); font-weight:600;
+}
+.vcard__foot svg{ width:.9rem; height:.9rem; transition:transform .25s; }
+.vcard:hover .vcard__foot{ color:var(--accent); }
+.vcard:hover .vcard__foot svg{ transform:translateX(3px); }
+
+/* ==========================================================================
+   Plugin cards
+   ========================================================================== */
+.plugins{ display:grid; gap:1rem; }
+@media(min-width:700px){ .plugins{ grid-template-columns:repeat(2,1fr); } }
+@media(min-width:1080px){ .plugins{ grid-template-columns:repeat(3,1fr); } }
+
+.pcard-l{
+  display:flex; flex-direction:column; gap:1rem;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:1.4rem; box-shadow:var(--sh-1); position:relative;
+  transition:transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s, border-color .28s;
+}
+.pcard-l:hover{ transform:translateY(-3px); box-shadow:var(--sh-2); border-color:var(--accent-line); }
+.pcard-l--wide{ grid-column:1/-1; }
+@media(min-width:700px){ .pcard-l--wide{ grid-column:span 2; } }
+@media(min-width:1080px){ .pcard-l--wide{ grid-column:span 2; } }
+
+.pc-head{ display:flex; align-items:flex-start; gap:.85rem; }
+.pc-ico{
+  width:2.5rem; height:2.5rem; border-radius:11px; flex:none; display:grid; place-items:center;
+  background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-line);
+}
+.pc-ico svg{ width:1.15rem; height:1.15rem; stroke-width:1.6; }
+.pc-ico.v2{ background:rgba(139,92,246,.09); color:var(--accent-2); border-color:rgba(139,92,246,.22); }
+.pc-ico.v3{ background:rgba(214,64,159,.08); color:var(--pink); border-color:rgba(214,64,159,.2); }
+.pc-ico.v4{ background:rgba(15,157,110,.08); color:var(--green); border-color:rgba(15,157,110,.2); }
+.pc-ico.v5{ background:rgba(194,118,10,.09); color:var(--amber); border-color:rgba(194,118,10,.22); }
+.pc-ico.v6{ background:rgba(37,99,235,.08); color:var(--accent-3); border-color:rgba(37,99,235,.2); }
+
+.pc-title{ font-size:1.02rem; font-weight:700; letter-spacing:-.015em; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
+.pc-official{
+  font-size:.6rem; font-weight:700; letter-spacing:.05em; color:var(--green);
+  background:rgba(15,157,110,.1); border:1px solid rgba(15,157,110,.22);
+  border-radius:999px; padding:.1rem .45rem;
+}
+.pc-meta{ font-size:.72rem; color:var(--faint); margin-top:.15rem; font-family:var(--mono); letter-spacing:.02em; }
+.pc-desc{ font-size:.86rem; color:var(--muted); line-height:1.78; flex:1; }
+.pcard-l--wide .pc-desc{ max-width:48rem; }
+.pc-desc b{ color:var(--ink-2); font-weight:600; }
+.pc-foot{ display:flex; align-items:center; gap:.5rem; font-size:.76rem; color:var(--accent); font-weight:600; }
+.pc-foot svg{ width:.85rem; height:.85rem; transition:transform .25s; }
+.pcard-l:hover .pc-foot svg{ transform:translateX(3px); }
+
+/* ==========================================================================
+   Scripts
+   ========================================================================== */
+.scripts{ display:grid; gap:1.25rem; }
+@media(min-width:860px){ .scripts{ grid-template-columns:repeat(2,1fr); } }
+.scard{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+  overflow:hidden; box-shadow:var(--sh-1); display:flex; flex-direction:column;
+  transition:transform .28s, box-shadow .28s, border-color .28s;
+}
+.scard:hover{ transform:translateY(-3px); box-shadow:var(--sh-2); border-color:var(--accent-line); }
+.scard__head{
+  display:flex; align-items:center; gap:.6rem; padding:.7rem 1.1rem;
+  background:var(--bg-2); border-bottom:1px solid var(--line);
+  font-family:var(--mono); font-size:.7rem; color:var(--muted);
+}
+.scard__head .dots{ display:flex; gap:.28rem; margin-right:.2rem; }
+.scard__head .dots i{ width:.42rem; height:.42rem; border-radius:50%; background:var(--faint); opacity:.4; }
+.scard__head b{ color:var(--ink-2); font-weight:600; }
+.scard__head span{ margin-left:auto; color:var(--faint); font-size:.62rem; letter-spacing:.08em; }
+/* 卡片底部的「查看详情」（整卡可点，文字给出明确提示） */
+.card-foot{
+  margin-top:auto; padding-top:.95rem; border-top:1px dashed var(--line);
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+}
+.card-foot .snote-txt{ font-size:.74rem; color:var(--faint); line-height:1.6; }
+.card-more{
+  display:inline-flex; align-items:center; gap:.32rem; flex:none;
+  font-size:.78rem; font-weight:600; color:var(--accent); white-space:nowrap;
+}
+.card-more svg{ width:.82rem; height:.82rem; transition:transform .25s ease; }
+.scard:hover .card-more svg, .snip:hover .card-more svg{ transform:translateX(3px); }
+.snip__txt .card-more{ margin-top:auto; padding-top:1rem; }
+.scard:hover .scard__body h3, .snip:hover .snip__txt h3{ color:var(--accent); }
+.scard__body h3, .snip__txt h3{ transition:color .25s ease; }
+.scard__body{ padding:1.3rem 1.4rem 1.45rem; display:flex; flex-direction:column; flex:1; }
+.scard__body h3{ font-size:1.1rem; margin-bottom:.45rem; }
+.scard__body > p{ font-size:.86rem; color:var(--muted); line-height:1.78; }
+.sitems{ margin-top:1.1rem; display:flex; flex-direction:column; gap:.55rem; }
+.sitem{
+  display:flex; align-items:flex-start; gap:.6rem; font-size:.82rem; color:var(--ink-2);
+  padding:.55rem .7rem; border-radius:9px; background:var(--bg-2); border:1px solid transparent;
+  transition:border-color .2s, background-color .2s;
+}
+.scard:hover .sitem{ border-color:var(--line); }
+.sitem::before{
+  content:"›"; color:var(--accent); font-weight:700; line-height:1.3; flex:none;
+  font-family:var(--mono);
+}
+.sitem i{ font-style:normal; color:var(--faint); font-size:.72rem; margin-left:auto; white-space:nowrap; padding-left:.5rem; }
+
+/* ==========================================================================
+   Styles (CSS snippets) — with mini previews
+   ========================================================================== */
+.snips{ display:grid; gap:1.15rem; }
+@media(min-width:700px){ .snips{ grid-template-columns:repeat(2,1fr); } }
+.snip{
+  display:grid; grid-template-columns:1fr; grid-template-rows:auto 1fr; background:var(--surface);
+  border:1px solid var(--line); border-radius:var(--r); overflow:hidden;
+  box-shadow:var(--sh-1); transition:transform .28s, box-shadow .28s, border-color .28s;
+}
+.snip:hover{ transform:translateY(-3px); box-shadow:var(--sh-2); border-color:var(--accent-line); }
+.snip__txt{ padding:1.3rem 1.35rem; display:flex; flex-direction:column; }
+.snip__txt h3{ font-size:1rem; margin-bottom:.4rem; display:flex; align-items:center; }
+.snip__txt p{ font-size:.83rem; color:var(--muted); line-height:1.75; }
+.snip__txt ul{ margin-top:.75rem; display:flex; flex-direction:column; gap:.3rem; }
+.snip__txt li{ font-size:.78rem; color:var(--ink-2); padding-left:.9rem; position:relative; }
+.snip__txt li::before{ content:"—"; position:absolute; left:0; color:var(--accent); opacity:.7; }
+
+.snip__demo{
+  padding:1.15rem 1.3rem; background:var(--bg-2);
+  border-bottom:1px solid var(--line); min-height:7.6rem;
+  display:flex; align-items:center; justify-content:center;
+}
+.snip__demo > *{ max-width:21rem; }
+
+/* demo: diary */
+.d-diary{ width:100%; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.6rem .7rem; }
+.d-diary .dh{ display:flex; align-items:center; justify-content:space-between; margin-bottom:.4rem; }
+.d-diary .dh b{ font-size:.66rem; font-weight:700; }
+.d-diary .dh i{ font-style:normal; font-size:.54rem; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:.05rem .35rem; }
+.d-line{ height:.32rem; border-radius:2px; background:var(--line); margin-bottom:.26rem; }
+.d-line.s{ width:62%; }
+.d-line.m{ width:82%; }
+.d-line.l{ width:100%; }
+
+/* demo: callout */
+.d-callout{ width:100%; display:flex; flex-direction:column; gap:.35rem; }
+.d-callout .c{
+  border-left:2.5px solid var(--accent); background:var(--accent-soft);
+  border-radius:0 6px 6px 0; padding:.35rem .5rem;
+}
+.d-callout .c.alt{ border-left-color:var(--accent-2); background:rgba(139,92,246,.08); }
+.d-callout .c b{ display:block; font-size:.56rem; color:var(--accent); margin-bottom:.18rem; }
+.d-callout .c.alt b{ color:var(--accent-2); }
+.d-callout .c span{ display:block; height:.26rem; border-radius:2px; background:var(--line); }
+
+/* demo: task capsule */
+.d-task{ width:100%; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:.55rem .65rem; }
+.d-task .row{ display:flex; align-items:center; gap:.45rem; font-size:.68rem; padding:.2rem 0; white-space:nowrap; }
+.d-task .row + .row{ border-top:1px dashed var(--line); padding-top:.32rem; margin-top:.14rem; }
+.d-task .bx{ width:.62rem; height:.62rem; border:1.3px solid var(--faint); border-radius:3px; flex:none; }
+.d-task .row.on .bx{ background:var(--green); border-color:var(--green); }
+.d-task .row.on em{ text-decoration:line-through; color:var(--faint); font-style:normal; }
+.d-task em{ font-style:normal; color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; }
+.d-task .cap{
+  margin-left:auto; font-size:.54rem; font-weight:700; padding:.06rem .38rem; border-radius:999px;
+  background:rgba(194,118,10,.13); color:var(--amber); white-space:nowrap;
+}
+.d-task .cap.red{ background:rgba(220,60,60,.12); color:#dc3c3c; }
+
+/* demo: bases table */
+.d-bases{ width:100%; background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden; position:relative; }
+.d-bases .tb{
+  display:flex; align-items:center; gap:.3rem; padding:.3rem .45rem;
+  border-bottom:1px solid var(--line); background:var(--bg-2);
+  opacity:0; transform:translateY(-4px); transition:opacity .3s, transform .3s;
+}
+.snip:hover .d-bases .tb{ opacity:1; transform:none; }
+.d-bases .tb i{ width:.55rem; height:.55rem; border-radius:2px; background:var(--faint); opacity:.45; }
+.d-bases .tr{ display:grid; grid-template-columns:1.6fr .8fr .7fr; gap:.35rem; padding:.3rem .55rem; font-size:.58rem; color:var(--muted); white-space:nowrap; }
+.d-bases .tr + .tr{ border-top:1px solid var(--line); }
+.d-bases .tr span{ overflow:hidden; text-overflow:ellipsis; }
+.d-bases .tr.h{ color:var(--faint); font-family:var(--mono); font-size:.5rem; letter-spacing:.06em; }
+.d-bases .tr span:last-child{ text-align:right; color:var(--accent); }
+
+/* ==========================================================================
+   How-to / paths
+   ========================================================================== */
+.paths{ display:grid; gap:1.15rem; }
+@media(min-width:820px){ .paths{ grid-template-columns:repeat(3,1fr); } }
+.path{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+  padding:1.45rem 1.4rem; box-shadow:var(--sh-1); position:relative; overflow:hidden;
+}
+.path::after{
+  content:""; position:absolute; left:0; right:0; top:0; height:2px; background:var(--grad);
+  transform:scaleX(0); transform-origin:left; transition:transform .4s cubic-bezier(.2,.7,.3,1);
+}
+.path:hover::after{ transform:scaleX(1); }
+.path__k{ font-family:var(--mono); font-size:.64rem; letter-spacing:.14em; color:var(--faint); text-transform:uppercase; }
+.path h3{ font-size:1.05rem; margin:.5rem 0 .55rem; }
+.path p{ font-size:.855rem; color:var(--muted); line-height:1.78; }
+.path ol{ margin-top:.9rem; counter-reset:s; display:flex; flex-direction:column; gap:.45rem; list-style:none; padding-left:0; }
+.path ol li{
+  counter-increment:s; position:relative; padding-left:1.5rem;
+  font-size:.8rem; color:var(--ink-2); line-height:1.6;
+}
+.path ol li::before{
+  content:counter(s); position:absolute; left:0; top:.08rem;
+  width:1.1rem; height:1.1rem; border-radius:50%; display:grid; place-items:center;
+  font-size:.62rem; font-weight:700; font-family:var(--mono); line-height:1;
+  background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-line);
+}
+
+/* ==========================================================================
+   Author
+   ========================================================================== */
+.author{
+  display:flex; flex-direction:column; gap:1.8rem; align-items:flex-start;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+  padding:2rem; box-shadow:var(--sh-2); position:relative; overflow:hidden;
+}
+.author::before{
+  content:""; position:absolute; right:-6rem; top:-6rem; width:20rem; height:20rem;
+  border-radius:50%; background:radial-gradient(closest-side, rgba(99,102,241,.14), transparent 70%);
+}
+@media(min-width:760px){ .author{ flex-direction:row; padding:2.4rem 2.6rem; align-items:center; } }
+.avatar{
+  width:5.2rem; height:5.2rem; border-radius:18px; flex:none; display:grid; place-items:center;
+  background:var(--grad); color:#fff; font-size:1.6rem; font-weight:800; letter-spacing:-.03em;
+  box-shadow:var(--sh-brand); position:relative; z-index:1;
+}
+.author h3{ font-size:1.35rem; margin-bottom:.4rem; }
+.author p{ font-size:.9rem; color:var(--muted); line-height:1.9; max-width:44rem; }
+.author p b{ color:var(--ink-2); font-weight:600; }
+.author__links{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.1rem; position:relative; z-index:1; }
+.chip{
+  display:inline-flex; align-items:center; gap:.35rem; font-size:.78rem; font-weight:600;
+  padding:.4rem .75rem; border-radius:8px; border:1px solid var(--line);
+  background:var(--bg); color:var(--ink-2); transition:all .2s;
+}
+.chip:hover{ border-color:var(--accent-line); color:var(--accent); transform:translateY(-1px); }
+.chip svg{ width:.85rem; height:.85rem; }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.foot{ border-top:1px solid var(--line); padding-block:2.6rem; background:var(--bg-2); }
+.foot-in{ display:flex; flex-direction:column; gap:1.2rem; align-items:flex-start; justify-content:space-between; }
+@media(min-width:760px){ .foot-in{ flex-direction:row; align-items:center; } }
+.foot p{ font-size:.8rem; color:var(--faint); line-height:1.8; }
+.foot a{ color:var(--muted); }
+.foot a:hover{ color:var(--accent); }
+.foot-links{ display:flex; gap:1.2rem; font-size:.8rem; }
+
+/* ==========================================================================
+   Reveal
+   ========================================================================== */
+.rv{ opacity:0; transform:translateY(18px); transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1); }
+.rv.in{ opacity:1; transform:none; }
+.rv.d1{ transition-delay:.06s; } .rv.d2{ transition-delay:.12s; } .rv.d3{ transition-delay:.18s; }
+@media(prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .rv{ opacity:1 !important; transform:none !important; transition:none !important; }
+  *{ animation:none !important; }
+}
+</style>
+</head>
+<body>
+<noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">L</span>
+      <span class="brand-name">Lifein</span>
+      <span class="brand-sep"></span>
+      <span class="brand-sub">插件 · 脚本 · 样式</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#vaults">成品库</a>
+      <a href="#plugins">插件</a>
+      <a href="#scripts">脚本</a>
+      <a href="#styles">样式</a>
+      <a href="#use">怎么用</a>
+      <a href="#about">关于</a>
+    </nav>
+
+    <div class="head-act">
+      <button class="icon-btn" id="themeBtn" aria-label="切换深色 / 浅色" title="切换深色 / 浅色">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn--ghost btn--sm" href="https://github.com/ichris007" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-bg"><div class="grid-lines"></div></div>
+
+  <div class="wrap hero-in">
+    <div class="pill rv">
+      <b>不是程序员，但喜欢折腾</b>
+      <i>FREE / 开源</i>
+    </div>
+
+    <h1 class="rv d1">
+      把 Obsidian<br>
+      <span class="g">改成趁手的样子。</span>
+    </h1>
+
+    <p class="hero-lead rv d2">
+      这里放着我制作和修改的<b>插件、脚本与 CSS Snippets</b>——不是教程合集，是能直接装进你库里的东西。
+      从一整套成品库，到一段复制就能用的样式，挑你缺的那一块。
+    </p>
+
+    <div class="hero-cta rv d2">
+      <a class="btn btn--primary" href="#vaults">
+        逛逛工具集
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="https://github.com/ichris007" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        全部仓库
+      </a>
+    </div>
+
+    <div class="stats rv d3">
+      <div class="stat"><b>3</b><span>个成品库</span></div>
+      <div class="stat"><b>5</b><span>个插件</span></div>
+      <div class="stat"><b>2</b><span>组脚本</span></div>
+      <div class="stat"><b>4</b><span>套样式</span></div>
+    </div>
+
+    <div class="hero-index" aria-label="页面索引">
+      <div class="hi-h">INDEX</div>
+      <a class="hi-row" href="#vaults"><em>01</em>成品库<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hi-row" href="#plugins"><em>02</em>插件<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hi-row" href="#scripts"><em>03</em>脚本<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hi-row" href="#styles"><em>04</em>样式<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hi-row" href="#use"><em>05</em>怎么用<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+
+  <!-- mock window -->
+  <div class="wrap mock-zone rv d3">
+    <div class="mock-glow"></div>
+    <div class="window" aria-hidden="true">
+      <div class="win-bar">
+        <span class="win-dots"><i></i><i></i><i></i></span>
+        <span class="win-tab">今日 · 2026-12-04</span>
+        <span class="win-badge">LIFEIN OS</span>
+      </div>
+      <div class="win-body">
+        <div class="ribbon">
+          <span class="rb on"></span><span class="rb"></span><span class="rb"></span>
+          <span class="rb"></span><span class="rb"></span><span class="rb"></span>
+        </div>
+
+        <div class="side">
+          <div class="side-h">文件</div>
+          <div class="file on"><span></span>今日</div>
+          <div class="file"><span></span>本周复盘</div>
+          <div class="file"><span></span>任务 · 行动</div>
+          <div class="file"><span></span>习惯追踪</div>
+          <div class="side-gap"></div>
+          <div class="side-h">视图</div>
+          <div class="file"><span></span>知识库看板</div>
+          <div class="file"><span></span>项目全景</div>
+        </div>
+
+        <div class="note">
+          <div class="note-h">今日 · 12月4日 <span class="note-tag">#日记</span></div>
+          <div class="props">
+            <div class="prop">天气 <b>晴</b></div>
+            <div class="prop">心情 <b>专注</b></div>
+            <div class="prop">精力 <b>78</b></div>
+          </div>
+          <div class="callout"><b>今天只有一件事：</b>把安装文档写完，其他都可以往后放。</div>
+          <div class="tasklist">
+            <div class="task done"><span class="box"></span><span>整理插件清单</span></div>
+            <div class="task"><span class="box"></span><span>写安装指南</span><span class="due">2 天后</span></div>
+            <div class="task"><span class="box"></span><span>截图 + 压图</span></div>
+            <div class="task"><span class="box"></span><span>发一封更新邮件</span><span class="due">今天</span></div>
+            <div class="task"><span class="box"></span><span>整理素材库</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h">行动空间 <b>TaskFlow</b></div>
+          <div class="pgrp">
+            <span class="pk">NEXT</span>
+            <div class="pcard">写完安装指南<i>25 min</i></div>
+            <div class="pcard">核对截图尺寸<i>10 min</i></div>
+          </div>
+          <div class="pgrp">
+            <span class="pk b">TODAY</span>
+            <div class="pcard">发更新邮件<i>15 min</i></div>
+          </div>
+          <div class="pgrp">
+            <span class="pk g">@电脑</span>
+            <div class="pcard">整理素材库<i>30 min</i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 01 VAULTS ===================== -->
+<section class="section section--tint" id="vaults">
+  <div class="wrap">
+    <div class="sec-kicker rv">Vaults</div>
+    <div class="sec-head rv">
+      <span class="sec-num">01</span>
+      <h2>成品库：下载，打开，就能住进去</h2>
+    </div>
+    <p class="sec-lede rv">
+      不是一堆散装模板，而是已经跑起来的完整库。<b>下载 → 用 Obsidian 打开文件夹 → 改成你自己的</b>，
+      省掉从零搭结构的那几周。
+    </p>
+
+    <div class="sec-rule rv"></div>
+
+    <div class="vaults">
+      <a class="vcard rv" href="../lifein_os/index.html" target="_blank" rel="noopener">
+        <div class="vcard__top">
+          <span class="vcard__label"><i></i>Vault</span>
+          <span class="vcard__idx">01</span>
+        </div>
+        <div class="vcard__body">
+          <h3>Lifein OS</h3>
+          <div class="vcard__sub">生产力系统 &amp; 人生管理系统</div>
+          <p class="vcard__desc">
+            用 Obsidian 搭的一套完整示例库：任务、日记、目标、复盘、项目串成一条线。
+            结构不是摆着看的，是真按「每天怎么用」长出来的。
+          </p>
+          <div class="vcard__tags">
+            <span class="tag">开箱即用</span>
+            <span class="tag">全本地</span>
+            <span class="tag">持续更新</span>
+          </div>
+        </div>
+        <div class="vcard__foot">
+          介绍页 · 界面与功能
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="vcard vcard--b rv d1" href="../lifein_ats/index.html" target="_blank" rel="noopener">
+        <div class="vcard__top">
+          <span class="vcard__label"><i></i>Vault</span>
+          <span class="vcard__idx">02</span>
+        </div>
+        <div class="vcard__body">
+          <h3>Lifein ATS</h3>
+          <div class="vcard__sub">完全本地化的候选人管理</div>
+          <p class="vcard__desc">
+            一套知识驱动型的招聘系统。职位、候选人、面试记录、跟进节奏全放在库里，
+            简历原文和你的判断写在一起——数据不出本机。
+          </p>
+          <div class="vcard__tags">
+            <span class="tag">数据不出本机</span>
+            <span class="tag">招聘全流程</span>
+            <span class="tag">知识驱动</span>
+          </div>
+        </div>
+        <div class="vcard__foot">
+          介绍页 · 界面与功能
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="vcard vcard--c rv d2" href="https://github.com/ichris007/Obsidian-Habit-Tracker" target="_blank" rel="noopener">
+        <div class="vcard__top">
+          <span class="vcard__label"><i></i>Vault</span>
+          <span class="vcard__idx">03</span>
+        </div>
+        <div class="vcard__body">
+          <h3>习惯追踪</h3>
+          <div class="vcard__sub">跑在 Datacore 里的打卡库</div>
+          <p class="vcard__desc">
+            每天的打卡直接写进当日笔记的 frontmatter，界面另给一套可视化。
+            记录留在你的 Markdown 里，而不是某个 App 的服务器上。
+          </p>
+          <div class="vcard__tags">
+            <span class="tag">frontmatter 存储</span>
+            <span class="tag">可视化面板</span>
+            <span class="tag">零外部服务</span>
+          </div>
+        </div>
+        <div class="vcard__foot">
+          github.com/ichris007/Obsidian-Habit-Tracker
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 PLUGINS ===================== -->
+<section class="section" id="plugins">
+  <div class="wrap">
+    <div class="sec-kicker rv">Plugins</div>
+    <div class="sec-head rv">
+      <span class="sec-num">02</span>
+      <h2>插件：补上 Obsidian 缺的那几块</h2>
+    </div>
+    <p class="sec-lede rv">
+      都是我自己每天在用的东西。做插件的标准很简单：<b>不改变你原有的记录习惯</b>，
+      装上去就多一个视图，不想用关掉也不留痕迹。
+    </p>
+
+    <div class="sec-rule rv"></div>
+
+    <div class="plugins">
+      <a class="pcard-l pcard-l--wide rv" href="../taskflow/index.html" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7M4 12h5M4 18h6"/><path d="M14 8l2.5 2.5L21 6"/><path d="M14 17l2.5 2.5L21 15"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">TaskFlow 行动工作台 <span class="pc-official">社区插件</span></div>
+            <div class="pc-meta">建立在 Obsidian Tasks 之上 · 零迁移</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          不改你已有的任务语法与查询，只在任务列表之上加一层<b>行动空间</b>：
+          按时间、GTD、场景三个维度重新组织任务，把「我该做什么」缩短成「那就做这个」。
+        </p>
+        <div class="pc-foot">插件详情页
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="pcard-l rv d1" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/%E9%9A%8F%E6%89%8B%E8%AE%B0%EF%BC%88jot%EF%BC%89" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico v2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">随手记 Jot</div>
+            <div class="pc-meta">快速捕捉 · 碎片笔记</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          想法的落地口。标签嵌套、附件上传、日历视图、全文搜索——碎片笔记也能被找回来。
+        </p>
+        <div class="pc-foot">查看详情
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="pcard-l rv d1" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/%E7%94%9F%E6%97%A5%E6%8F%90%E9%86%92" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico v3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20V9h14v11"/><path d="M12 9V5"/><path d="M9 5h6"/><path d="M5 13h14"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">生日提醒</div>
+            <div class="pc-meta">公历 / 农历 · 智能日历</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          公历农历自动换算，生肖星座一并显示。智能日历视图，侧边栏和主窗口都排得下。
+        </p>
+        <div class="pc-foot">查看详情
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="pcard-l rv d2" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/nav-dock%E2%80%94%E2%80%94ribbon%E5%B8%B8%E7%94%A8%E5%AF%BC%E8%88%AA%E9%A1%B5" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico v4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2"/><path d="M14 8h7M14 12h7M14 16h5"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">Nav Dock</div>
+            <div class="pc-meta">Ribbon 旁的导航浮层</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          把常用导航页、速查表、笔记挂在 Ribbon 旁边。悬停或点击就在浮层里看，不用再为它开一个标签页。
+        </p>
+        <div class="pc-foot">查看详情
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="pcard-l rv d2" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%85%B3%E6%8F%92%E4%BB%B6" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico v5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">快速开关</div>
+            <div class="pc-meta">几秒钟切换插件状态</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          不打开设置页，从自定义列表里直接开关插件。排查冲突、临时关掉某个插件时特别顺手。
+        </p>
+        <div class="pc-foot">查看详情
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 SCRIPTS ===================== -->
+<section class="section section--tint" id="scripts">
+  <div class="wrap">
+    <div class="sec-kicker rv">Scripts</div>
+    <div class="sec-head rv">
+      <span class="sec-num">03</span>
+      <h2>脚本：复制一段，粘进笔记里</h2>
+    </div>
+    <p class="sec-lede rv">
+      不打包成插件的那部分，就用 Dataview / Datacore 直接写在笔记里。
+      <b>改两个路径就能跑</b>，改坏了删掉也不影响任何数据。
+    </p>
+
+    <div class="sec-rule rv"></div>
+
+<!--
+      ┌──────────────────────────────────────────────────────────────┐
+      │  卡片链接怎么配：每张卡就是一个 <a> 标签，改 href 即可        │
+      │  · 脚本卡：<a class="scard" href="...">                        │
+      │  · 样式卡：<a class="snip"  href="...">                        │
+      │  · 想指向自己的页面 / GitHub 仓库，直接替换 href 的值          │
+      │  · 想让它不可点：把 <a ...> 换回 <div ...>，删掉 href/target   │
+      └──────────────────────────────────────────────────────────────┘
+    -->
+    <div class="scripts">
+      <!-- 卡片链接：改 href 即可（Dataview 代码） -->
+      <a class="scard rv" href="https://lifein.vip/%E8%84%9A%E6%9C%AC/dataview%E4%BB%A3%E7%A0%81" target="_blank" rel="noopener" aria-label="Dataview 代码 — 查看详情">
+        <div class="scard__head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <b>dataview</b> / 代码片段 <span>DATAVIEWJS</span>
+        </div>
+        <div class="scard__body">
+          <h3>Dataview 代码</h3>
+          <p>
+            用 DataviewJS 把 Tasks 插件的原生任务列表渲染成卡片式面板；
+            另有一个像素格样式的年倒计时，放在首页看一眼就知道今年还剩多少。
+          </p>
+          <div class="sitems">
+            <div class="sitem">卡片式任务面板 <i>dataviewjs</i></div>
+            <div class="sitem">年倒计时 · 像素格 <i>dataviewjs</i></div>
+          </div>
+          <div class="card-foot">
+            <span class="snote-txt">纯 DataviewJS，粘进任意笔记，改两个路径就能跑。</span>
+            <span class="card-more">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 卡片链接：改 href 即可（Datacore 代码） -->
+      <a class="scard rv d1" href="https://lifein.vip/%E8%84%9A%E6%9C%AC/datacore%E4%BB%A3%E7%A0%81" target="_blank" rel="noopener" aria-label="Datacore 代码 — 查看详情">
+        <div class="scard__head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <b>datacore</b> / 代码片段 <span>DCS</span>
+        </div>
+        <div class="scard__body">
+          <h3>Datacore 代码</h3>
+          <p>
+            建立在 Datacore 上的三块看板：知识库统计、交互式全景（笔记热力图 + 回忆仪表盘）、
+            以及和成品库同源的习惯追踪。
+          </p>
+          <div class="sitems">
+            <div class="sitem">VaultInsight 统计看板 <i>统计</i></div>
+            <div class="sitem">全景看板 · 热力图 + 仪表盘 <i>可视化</i></div>
+            <div class="sitem">习惯追踪 Habit Tracker <i>打卡</i></div>
+          </div>
+          <div class="card-foot">
+            <span class="snote-txt">三块看板共用同一套样式变量，配色跟着你的库走。</span>
+            <span class="card-more">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 STYLES ===================== -->
+<section class="section" id="styles">
+  <div class="wrap">
+    <div class="sec-kicker rv">Snippets</div>
+    <div class="sec-head rv">
+      <span class="sec-num">04</span>
+      <h2>样式：只改观感，不动数据</h2>
+    </div>
+    <p class="sec-lede rv">
+      都是纯 CSS。丢进 <b>.obsidian/snippets/</b> 打开开关就生效，不满意直接关掉——
+      不会写坏一条笔记。
+    </p>
+
+    <div class="sec-rule rv"></div>
+
+<!--
+      ┌──────────────────────────────────────────────────────────────┐
+      │  卡片链接怎么配：每张卡就是一个 <a> 标签，改 href 即可        │
+      │  · 脚本卡：<a class="scard" href="...">                        │
+      │  · 样式卡：<a class="snip"  href="...">                        │
+      │  · 想指向自己的页面 / GitHub 仓库，直接替换 href 的值          │
+      │  · 想让它不可点：把 <a ...> 换回 <div ...>，删掉 href/target   │
+      └──────────────────────────────────────────────────────────────┘
+    -->
+    <div class="snips">
+      <a class="snip rv" href="https://lifein.vip/%E6%A0%B7%E5%BC%8F/%E6%97%A5%E8%AE%B0%E6%A8%A1%E6%9D%BF" target="_blank" rel="noopener" aria-label="日记模板 — 查看详情">
+        <div class="snip__demo">
+          <div class="d-diary">
+            <div class="dh"><b>12月4日 · 周四</b><i>皮肤 03</i></div>
+            <div class="d-line l"></div>
+            <div class="d-line m"></div>
+            <div class="d-line s"></div>
+          </div>
+        </div>
+        <div class="snip__txt">
+          <h3>日记模板</h3>
+          <p>智能化 + 结构化 + 可视化的日记系统，每天自动换一套「日记皮肤」，写起来不腻。</p>
+          <ul>
+            <li>结构化字段，随手填</li>
+            <li>皮肤按日期轮换</li>
+          </ul>
+          <span class="card-more">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
+      <a class="snip rv d1" href="https://lifein.vip/%E6%A0%B7%E5%BC%8F/callout%E6%A0%B7%E5%BC%8F" target="_blank" rel="noopener" aria-label="Callout 样式 — 查看详情">
+        <div class="snip__demo">
+          <div class="d-callout">
+            <div class="c"><b>Sidenote · 右侧</b><span></span><span style="width:70%"></span></div>
+            <div class="c alt"><b>Sidenote · 双侧</b><span></span><span style="width:55%"></span></div>
+          </div>
+        </div>
+        <div class="snip__txt">
+          <h3>Callout 样式</h3>
+          <p>把批注放到正文旁边的边注里，右侧单栏或双侧都行，读长文时不用来回跳。</p>
+          <ul>
+            <li>右侧边注</li>
+            <li>双侧 / 单侧可选</li>
+          </ul>
+          <span class="card-more">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
+      <a class="snip rv d1" href="https://lifein.vip/%E6%A0%B7%E5%BC%8F/tasks%E7%9B%B8%E5%85%B3" target="_blank" rel="noopener" aria-label="Tasks 相关 — 查看详情">
+        <div class="snip__demo">
+          <div class="d-task">
+            <div class="row on"><span class="bx"></span><em>整理插件清单</em></div>
+            <div class="row"><span class="bx"></span><em>写安装指南</em><span class="cap">2 天后到期</span></div>
+            <div class="row"><span class="bx"></span><em>发更新邮件</em><span class="cap red">已逾期</span></div>
+          </div>
+        </div>
+        <div class="snip__txt">
+          <h3>Tasks 相关</h3>
+          <p>Toolbar 美化、样式高度定制；把到期日图标换成「2 天后到期」这种一眼能读的胶囊标签。</p>
+          <ul>
+            <li>Toolbar 美化</li>
+            <li>到期日转胶囊标签</li>
+          </ul>
+          <span class="card-more">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
+      <a class="snip rv d2" href="https://lifein.vip/%E6%A0%B7%E5%BC%8F/bases%E6%A0%B7%E5%BC%8F%E4%BC%98%E5%8C%96" target="_blank" rel="noopener" aria-label="Bases 样式优化 — 查看详情">
+        <div class="snip__demo">
+          <div class="d-bases">
+            <div class="tb"><i></i><i></i><i></i><i></i></div>
+            <div class="tr h"><span>笔记</span><span>类型</span><span>更新</span></div>
+            <div class="tr"><span>TaskFlow 指南</span><span>文档</span><span>12-04</span></div>
+            <div class="tr"><span>本周复盘</span><span>日记</span><span>12-03</span></div>
+            <div class="tr"><span>插件清单</span><span>索引</span><span>11-28</span></div>
+          </div>
+        </div>
+        <div class="snip__txt">
+          <h3>Bases 样式优化</h3>
+          <p>隐藏工具栏，悬停再显示。数据库视图干净一点，看表格的时候不再被一排按钮分心。</p>
+          <ul>
+            <li>工具栏隐藏 / 悬停显示</li>
+            <li>侧边栏同样适用</li>
+          </ul>
+          <span class="card-more">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 HOW TO USE ===================== -->
+<section class="section section--tint" id="use">
+  <div class="wrap">
+    <div class="sec-kicker rv">Get started</div>
+    <div class="sec-head rv">
+      <span class="sec-num">05</span>
+      <h2>三条路，挑一条开始</h2>
+    </div>
+    <p class="sec-lede rv">
+      想省事就直接拿成品库；只缺一个功能就装插件；只想换换样子，复制一段 CSS 就够了。
+    </p>
+
+    <div class="sec-rule rv"></div>
+
+    <div class="paths">
+      <div class="path rv">
+        <div class="path__k">Path A · Vault</div>
+        <h3>用成品库</h3>
+        <p>适合刚开始搭系统、或者想推倒重来的人。</p>
+        <ol>
+          <li>从 GitHub 下载整个库（或 Clone）</li>
+          <li>Obsidian 里「打开文件夹作为库」</li>
+          <li>按自己的习惯删改，先跑起来再说</li>
+        </ol>
+      </div>
+
+      <div class="path rv d1">
+        <div class="path__k">Path B · Plugin</div>
+        <h3>装插件</h3>
+        <p>已有自己的库，只想补一块能力。</p>
+        <ol>
+          <li>设置 → 第三方插件 → 关闭安全模式</li>
+          <li>浏览里搜插件名，安装并启用</li>
+          <li>想跟最新版就用 BRAT 添加仓库地址</li>
+        </ol>
+      </div>
+
+      <div class="path rv d2">
+        <div class="path__k">Path C · Snippet</div>
+        <h3>贴脚本 / 样式</h3>
+        <p>成本最低，改坏了删掉就行。</p>
+        <ol>
+          <li>CSS 放进 <code>.obsidian/snippets/</code></li>
+          <li>外观设置里打开对应开关</li>
+          <li>Dataview / Datacore 代码直接粘进笔记</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 AUTHOR ===================== -->
+<section class="section" id="about">
+  <div class="wrap narrow">
+    <div class="author rv">
+      <div class="avatar">科</div>
+      <div>
+        <h3>科叔 · 猎人科叔</h3>
+        <p>
+          不是程序员，但喜欢折腾。白天做招聘，晚上折腾 Obsidian，把工作和生活都塞进同一个库。
+          这里的东西都是<b>自己先用顺手了才整理出来</b>——不会有为了炫技而存在的功能。
+        </p>
+        <div class="author__links">
+          <a class="chip" href="https://lifein.vip" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/></svg>
+            lifein.vip
+          </a>
+          <a class="chip" href="https://github.com/ichris007" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>
+      © 2026 Lifein · 内容整理自 <a href="https://lifein.vip" target="_blank" rel="noopener">lifein.vip</a><br>
+      全部免费开源，随意取用；转载注明出处即可。
+    </p>
+    <div class="foot-links">
+      <a href="#vaults">成品库</a>
+      <a href="#plugins">插件</a>
+      <a href="#scripts">脚本</a>
+      <a href="#styles">样式</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var KEY = 'lifein-tools-theme';
+
+  // ---- theme ----
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch(e){}
+  if (saved) { root.setAttribute('data-theme', saved); }
+  else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    root.setAttribute('data-theme', 'dark');
+  }
+  var btn = document.getElementById('themeBtn');
+  btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch(e){}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0c0d11' : '#faf9f7');
+  });
+
+  // ---- sticky header shadow ----
+  var head = document.getElementById('head');
+  var onScroll = function(){
+    head.classList.toggle('is-stuck', window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // ---- reveal ----
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // ---- nav active state ----
+  var links = [].slice.call(document.querySelectorAll('#nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    secs.forEach(function(s){ io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
