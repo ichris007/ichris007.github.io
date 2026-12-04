@@ -161,7 +161,7 @@
   systemBtn.hidden = !sysOK;
   if (!sysOK) dlg.querySelector('.share-grid').classList.add('share-grid--four');
 
-  /* ---------- 海报 ---------- */
+  /* ---------- 海报：手机端可读的大字排版 ---------- */
   var PW = 1080, PH = 1440;
 
   function loadImage(src) {
@@ -194,6 +194,26 @@
     return lines;
   }
 
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function drawPreview(g, img, x, y, w, h) {
+    var scale = Math.max(w / img.width, h / img.height);
+    var dw = img.width * scale, dh = img.height * scale;
+    g.save();
+    roundRect(g, x, y, w, h, 18);
+    g.clip();
+    g.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    g.restore();
+  }
+
   function makePoster() {
     note.textContent = '正在生成…';
     return Promise.all([loadImage(coverSrc), loadImage(qrSrc), document.fonts ? document.fonts.ready : Promise.resolve()])
@@ -203,62 +223,77 @@
         var ink = readColor('--ink', '#161719');
         var muted = readColor('--muted', '#6f6f6f');
         var accent = readColor('--accent', readColor('--orange', '#bd623d'));
+        var line = readColor('--line', readColor('--border', 'rgba(128,128,128,.25)'));
 
         var c = document.createElement('canvas');
         c.width = PW; c.height = PH;
         var g = c.getContext('2d');
 
-        g.fillStyle = bg;
-        g.fillRect(0, 0, PW, PH);
-
-        var shotH = Math.round(PW * 630 / 1200);
-        g.drawImage(shot, 0, 0, PW, shotH);
-
         var sans = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
         var serif = 'Georgia,"Songti SC","STSong",serif';
 
+        g.fillStyle = bg;
+        g.fillRect(0, 0, PW, PH);
         g.fillStyle = accent;
-        g.fillRect(80, shotH + 62, 64, 4);
+        g.fillRect(0, 0, PW, 14);
 
+        // 品牌标识
         g.fillStyle = ink;
-        g.font = '500 46px ' + serif;
+        g.font = '600 46px ' + serif;
+        g.fillText('Lifein.', 80, 108);
+        g.fillStyle = accent;
+        g.fillRect(80, 132, 72, 5);
+
+        // 主标题：大字号，缩到手机宽度后仍可读
+        g.fillStyle = ink;
+        g.font = '600 74px ' + serif;
         var titleLines = wrapText(g, posterTitle, PW - 160, 2);
-        var ty = shotH + 218;
+        var ty = 250;
         titleLines.forEach(function (ln) {
           g.fillText(ln, 80, ty);
-          ty += 60;
+          ty += 94;
         });
 
+        // 一句话定位：同样放大，不再依赖截图里的小字
         g.fillStyle = muted;
-        g.font = '400 25px ' + sans;
-        var descLines = wrapText(g, pageDesc, PW - 160, 3);
-        var dy = ty + 16;
+        g.font = '400 38px ' + sans;
+        var descLines = wrapText(g, pageDesc, PW - 160, 4);
+        var dy = ty + 28;
         descLines.forEach(function (ln) {
           g.fillText(ln, 80, dy);
-          dy += 42;
+          dy += 56;
         });
 
-        g.strokeStyle = accent;
-        g.globalAlpha = 0.28;
+        // 网页截图降级为预览卡片，只作视觉佐证
+        var cardY = Math.max(650, dy + 28);
+        var cardH = 360;
+        drawPreview(g, shot, 80, cardY, PW - 160, cardH);
+        g.strokeStyle = line;
+        g.lineWidth = 2;
+        roundRect(g, 80, cardY, PW - 160, cardH, 18);
+        g.stroke();
+
+        // 底部：二维码与域名
+        g.strokeStyle = line;
         g.lineWidth = 1;
         g.beginPath();
-        g.moveTo(80, PH - 300);
-        g.lineTo(PW - 80, PH - 300);
+        g.moveTo(80, 1100);
+        g.lineTo(PW - 80, 1100);
         g.stroke();
-        g.globalAlpha = 1;
 
-        g.drawImage(qr, 80, PH - 262, 190, 190);
+        g.fillStyle = '#ffffff';
+        roundRect(g, 80, 1140, 244, 244, 16);
+        g.fill();
+        g.drawImage(qr, 92, 1152, 220, 220);
 
         g.fillStyle = ink;
-        g.font = '400 40px ' + serif;
-        g.fillText('lifein.vip', 306, PH - 210);
-
+        g.font = '500 44px ' + serif;
+        g.fillText('lifein.vip', 366, 1224);
         g.fillStyle = muted;
-        g.font = '400 22px ' + sans;
-        g.fillText('栖身 · 精进，把经验沉淀成系统', 306, PH - 158);
-
+        g.font = '400 32px ' + sans;
+        g.fillText('扫码打开 · 长按识别', 366, 1286);
         g.fillStyle = accent;
-        g.fillRect(306, PH - 126, 44, 3);
+        g.fillRect(366, 1320, 60, 4);
 
         return c.toDataURL('image/jpeg', 0.9);
       });
