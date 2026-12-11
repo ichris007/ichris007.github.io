@@ -18,6 +18,7 @@
   --p-cover-1:#e4edf1;   --p-cover-1-ink:#607984;
   --p-cover-2:#eaf0e5;   --p-cover-2-ink:#63765a;
   --p-cover-3:#faebe3;   --p-cover-3-ink:#a36c57;
+  --p-cover-4:#f0eaf8;   --p-cover-4-ink:#6b5a8e;
   --p-portrait:#eee1cd;  --p-quote:#d5b994;        --p-bullet:#b99771;
   --p-tag:#f6eee1;       --p-tag-ink:#93603d;
   --p-backdrop:#433c3455;
@@ -35,6 +36,7 @@
   --p-cover-1:#2b3b4a;   --p-cover-1-ink:#b9d0e3;
   --p-cover-2:#2c3b32;   --p-cover-2-ink:#b9d0bc;
   --p-cover-3:#3d2f2b;   --p-cover-3-ink:#e0bdb1;
+  --p-cover-4:#322b40;   --p-cover-4-ink:#c9bce4;
   --p-portrait:#4a3b2e;  --p-quote:#6b5642;        --p-bullet:#6b5642;
   --p-tag:#3a2b22;       --p-tag-ink:#e0b08c;
   --p-backdrop:#000000a8;
@@ -54,6 +56,7 @@
   --p-cover-1:#dfeaf5;   --p-cover-1-ink:#3d6188;
   --p-cover-2:#e4f0ea;   --p-cover-2-ink:#3f7560;
   --p-cover-3:#f6ebe4;   --p-cover-3-ink:#a0694e;
+  --p-cover-4:#e9e8f6;   --p-cover-4-ink:#4f4d8f;
   --p-portrait:#d7e5f2;  --p-quote:#c2d4e6;        --p-bullet:#9db8d4;
   --p-tag:#e7eff8;       --p-tag-ink:#1d4e89;
   --p-backdrop:#1b2a4155;
@@ -71,6 +74,7 @@
   --p-cover-1:#22384e;   --p-cover-1-ink:#b9d4ee;
   --p-cover-2:#203a2e;   --p-cover-2-ink:#a9d6bd;
   --p-cover-3:#3d2e28;   --p-cover-3-ink:#edc4ad;
+  --p-cover-4:#262a45;   --p-cover-4-ink:#b6bae8;
   --p-portrait:#2b3d52;  --p-quote:#2f4a67;        --p-bullet:#3d5f85;
   --p-tag:#1e3a56;       --p-tag-ink:#bcd8f5;
   --p-backdrop:#000000aa;
@@ -90,6 +94,7 @@
   --p-cover-1:#e3eef1;   --p-cover-1-ink:#4a7481;
   --p-cover-2:#e6f0e2;   --p-cover-2-ink:#486f4a;
   --p-cover-3:#f7e9e2;   --p-cover-3-ink:#a06b52;
+  --p-cover-4:#eaeaf4;   --p-cover-4-ink:#525a85;
   --p-portrait:#d8e9d7;  --p-quote:#c9dcc6;        --p-bullet:#a9c7ae;
   --p-tag:#e2efe4;       --p-tag-ink:#2f6b50;
   --p-backdrop:#25352d55;
@@ -107,6 +112,7 @@
   --p-cover-1:#223b3e;   --p-cover-1-ink:#a9d4d9;
   --p-cover-2:#203a2a;   --p-cover-2-ink:#a9d9b8;
   --p-cover-3:#3d2e27;   --p-cover-3-ink:#edc3aa;
+  --p-cover-4:#262b3d;   --p-cover-4-ink:#b4bcdc;
   --p-portrait:#2c4335;  --p-quote:#2f4d3b;        --p-bullet:#44705a;
   --p-tag:#234535;       --p-tag-ink:#c9ecd6;
   --p-backdrop:#000000aa;
@@ -126,6 +132,7 @@
   --p-cover-1:#e9eaec;   --p-cover-1-ink:#5b6570;
   --p-cover-2:#e9eee9;   --p-cover-2-ink:#5c6b5c;
   --p-cover-3:#f2e9e4;   --p-cover-3-ink:#966a53;
+  --p-cover-4:#edeaf3;   --p-cover-4-ink:#5e5675;
   --p-portrait:#e3e0d7;  --p-quote:#d6d2c7;        --p-bullet:#b5b2aa;
   --p-tag:#efe9df;       --p-tag-ink:#6f522f;
   --p-backdrop:#26282a55;
@@ -143,6 +150,7 @@
   --p-cover-1:#242b33;   --p-cover-1-ink:#b8c6d4;
   --p-cover-2:#242e28;   --p-cover-2-ink:#b4d0bc;
   --p-cover-3:#332923;   --p-cover-3-ink:#e8c5b0;
+  --p-cover-4:#2b2936;   --p-cover-4-ink:#c2bad6;
   --p-portrait:#3a3c3e;  --p-quote:#3a3c3e;        --p-bullet:#5a574f;
   --p-tag:#33302a;       --p-tag-ink:#f0dcc4;
   --p-backdrop:#000000aa;

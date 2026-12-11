@@ -550,3 +550,19 @@ header { border-bottom:0;background:var(--bg);position:sticky;top:0;z-index:100;
   header { backdrop-filter:none;-webkit-backdrop-filter:none }
   .appearance-panel { animation:none }
 }
+
+/* 7. AI 图谱横幅：featured 变体，更扁、左图右文 */
+.ai-banner { margin-top:22px;grid-template-columns:minmax(0,.9fr) 2fr }
+.ai-banner .product-art { min-height:0;padding:20px;background:var(--p-cover-4) }
+.ai-shot { width:100%;background:var(--p-panel);border:1px solid var(--p-line);border-radius:8px;overflow:hidden;box-shadow:0 10px 26px var(--p-shadow) }
+.ai-shot-bar { display:flex;align-items:center;gap:5px;padding:6px 9px;border-bottom:1px solid var(--p-line);background:var(--p-surface-2) }
+.ai-shot-bar i { width:7px;height:7px;border-radius:50%;background:var(--p-strong-line);opacity:.65 }
+.ai-shot-bar span { margin-left:7px;font-size:10px;letter-spacing:.4px;color:var(--p-muted) }
+.ai-shot img { display:block;width:100%;height:auto }
+.ai-banner .product-body { padding:24px 30px }
+.ai-banner .product-body strong { color:var(--ink);font-weight:600 }
+@media(max-width:760px) {
+  .ai-banner { grid-template-columns:1fr }
+  .ai-banner .product-art { min-height:0;padding:14px }
+  .ai-banner .product-body { padding:22px }
+}
