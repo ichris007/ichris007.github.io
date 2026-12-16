@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Line Actions — Obsidian 上下文操作体系 | 让每个编辑动作触手可及</title>
+<meta name="description" content="Line Actions 是 Obsidian 的上下文操作体系。行首工具栏与选区工具栏共享一套可配置的分类、命令与执行体系，支持自定义命令、Obsidian 原生命令与多行块编辑，让编辑操作就近发生。">
+<meta name="keywords" content="Obsidian 插件, Line Actions, 行首工具栏, 选区工具栏, 上下文操作, Markdown 格式化, 多行块编辑, Obsidian 命令, 自定义命令, 生产力工具, Obsidian plugin">
+<meta name="theme-color" content="#0B0F19">
+<meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://ichris007.github.io/line-actions/">
+<meta name="author" content="猎人科叔">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="zh-CN" href="https://ichris007.github.io/line-actions/">
+<link rel="alternate" hreflang="en" href="https://ichris007.github.io/line-actions/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://ichris007.github.io/line-actions/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c3aed'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EL%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Line Actions — Obsidian 上下文操作体系">
+<meta property="og:description" content="行首与选区两个入口，共享一套可配置的分类、命令与执行体系。让每个编辑动作，都触手可及。">
+<meta property="og:image" content="https://ichris007.github.io/line-actions/image/line-toolbar.png">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://ichris007.github.io/line-actions/">
+<meta property="og:site_name" content="Line Actions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Line Actions — Obsidian 上下文操作体系">
+<meta name="twitter:description" content="行首与选区两个入口，共享一套可配置的命令体系。让每个编辑动作触手可及。">
+<meta name="twitter:image" content="https://ichris007.github.io/line-actions/image/line-toolbar.png">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Line Actions — Obsidian 上下文操作体系",
+  "url": "https://ichris007.github.io/line-actions/",
+  "inLanguage": "zh-CN",
+  "description": "行首工具栏与选区工具栏共享一套可配置的分类、命令与执行体系，让编辑操作就近发生。",
+  "isPartOf": { "@type": "WebSite", "name": "Line Actions", "url": "https://ichris007.github.io/line-actions/" },
+  "primaryImageOfPage": { "@type": "ImageObject", "url": "https://ichris007.github.io/line-actions/image/line-toolbar.png" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Line Actions",
+  "alternateName": "Line Actions for Obsidian",
+  "applicationCategory": "ProductivityApplication",
+  "applicationSubCategory": "Obsidian Plugin",
+  "operatingSystem": "Windows, macOS, Linux (Desktop)",
+  "version": "0.6.0",
+  "description": "Obsidian 编辑器中的上下文操作体系。行首与选区两个入口共享一套可配置的命令体系，支持自定义命令、Obsidian 原生命令与多行块编辑。",
+  "url": "https://ichris007.github.io/line-actions/",
+  "downloadUrl": "https://github.com/ichris007/line-actions/releases",
+  "softwareRequirements": "Obsidian 1.8.0 或更高版本（桌面端）",
+  "image": "https://ichris007.github.io/line-actions/image/line-toolbar.png",
+  "screenshot": [
+    "https://ichris007.github.io/line-actions/image/line-toolbar.png",
+    "https://ichris007.github.io/line-actions/image/selection-toolbar-1.png",
+    "https://ichris007.github.io/line-actions/image/action-categories.png",
+    "https://ichris007.github.io/line-actions/image/command-settings.png"
+  ],
+  "featureList": [
+    "行首工具栏：以当前行为操作入口",
+    "选区工具栏：以选中文字与多行为操作入口",
+    "共享的可配置分类与命令体系",
+    "七种命令类型与多行块编辑",
+    "拖动排序、自定义分隔条与选区工具条配置"
+  ],
+  "inLanguage": ["zh-CN", "en"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "猎人科叔", "url": "https://lifein.vip" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-CN",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Line Actions 是什么？",
+      "acceptedAnswer": { "@type": "Answer", "text": "Line Actions 是 Obsidian 中的上下文操作体系。它以行首工具栏为主要入口、选区工具栏为辅助入口，两者共享一套可配置的分类、命令与执行体系，操作对象覆盖字符、整行与多行块。" }
+    },
+    {
+      "@type": "Question",
+      "name": "它和普通 Markdown 格式化或选区菜单插件有什么不同？",
+      "acceptedAnswer": { "@type": "Answer", "text": "Line Actions 不是又一个 Notion 风格工具栏或选区快捷菜单。它的差异在于：同一套可配置的命令体系配以上下文化触发的两个入口，并支持自定义命令与多行块操作，覆盖从字符到行、块的编辑。" }
+    },
+    {
+      "@type": "Question",
+      "name": "行首工具栏和选区工具栏如何分工？",
+      "acceptedAnswer": { "@type": "Answer", "text": "行首工具栏面向当前行与光标，负责行操作、内容插入、格式转换与 Obsidian 命令；选区工具栏面向选中文字与选区覆盖的多行内容，负责文字格式、多行转换与块操作。两者共享命令体系，但在不同上下文中的作用对象不同。" }
+    },
+    {
+      "@type": "Question",
+      "name": "可以自定义哪些内容？",
+      "acceptedAnswer": { "@type": "Answer", "text": "可以创建分类与命令，设置名称、图标与执行类型，拖动排序，添加分隔条分组，启用或禁用，并决定哪些命令显示在选区工具条第一行。工具栏布局、触发方式、图标或文字显示、双击行为与语言均可配置。" }
+    },
+    {
+      "@type": "Question",
+      "name": "支持移动端吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "目前仅支持桌面端，因为行首工具栏的主要交互依赖鼠标悬停。需要 Obsidian 1.8.0 或更高版本，并面向实时预览（Live Preview）编辑器设计。" }
+    },
+    {
+      "@type": "Question",
+      "name": "如何安装 Line Actions？",
+      "acceptedAnswer": { "@type": "Answer", "text": "推荐在 Obsidian 内安装：设置 → 第三方插件 → 浏览，搜索 Line Actions，安装并启用。也可以从 GitHub Releases 下载 main.js、manifest.json、styles.css，放入 Vault 的 .obsidian/plugins/line-actions/ 目录后启用。插件主页为 https://community.obsidian.md/plugins/line-actions。" }
+    },
+    {
+      "@type": "Question",
+      "name": "Line Actions 是免费的吗？会联网吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "Line Actions 是开源免费插件。它不会自动发起网络请求；只有你主动点击外部链接时才会在浏览器打开。设置保存在本地 data.json 中。" }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://ichris007.github.io/line-actions/" },
+    { "@type": "ListItem", "position": 2, "name": "Line Actions", "item": "https://ichris007.github.io/line-actions/" }
+  ]
+}
+</script>
+<script>
+    (function () {
+        try {
+            var t = localStorage.getItem('theme');
+            var d = t === 'dark' || (!t && window.matchMedia && !window.matchMedia('(prefers-color-scheme: light)').matches);
+            document.documentElement.classList.toggle('dark', d);
+        } catch (e) { document.documentElement.classList.add('dark'); }
+        // 支持 ?lang=en 直接以英文打开
+        try {
+            if (new URLSearchParams(location.search).get('lang') === 'en') {
+                document.documentElement.lang = 'en';
+                window.__initialLang = 'en';
+            }
+        } catch (e) {}
+    })();
+</script>
+</head>
+<body>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+    <div class="wrap site-header__inner">
+        <div class="brand">
+            <span class="brand__logo" aria-hidden="true">L</span>
+            <span class="brand__name">Line Actions</span>
+            <span class="brand__tag" data-zh="Obsidian 插件" data-en="Obsidian Plugin">Obsidian 插件</span>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+            <a href="#why" data-zh="为什么是它" data-en="Why">为什么是它</a>
+            <a href="#entries" data-zh="双入口" data-en="Entry Points">双入口</a>
+            <a href="#what" data-zh="能做什么" data-en="What">能做什么</a>
+            <a href="#block" data-zh="块编辑" data-en="Block Editing">块编辑</a>
+            <a href="#custom" data-zh="自定义体系" data-en="Customize">自定义体系</a>
+            <a href="#install" data-zh="安装指南" data-en="Install">安装指南</a>
+        </nav>
+
+        <div class="header-actions">
+            <button id="themeToggle" class="icon-btn" title="切换深色/浅色模式" aria-label="切换深色/浅色模式">
+                <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
+            </button>
+            <button id="langToggle" class="lang-btn">EN</button>
+            <a href="https://github.com/ichris007/line-actions" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+                <span>GitHub</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+    <div class="hero__glow"></div>
+    <div class="wrap-s hero__inner">
+        <div class="badge-pill">
+            <span data-zh="Obsidian 编辑器中的上下文操作体系" data-en="A contextual action system for Obsidian">Obsidian 编辑器中的上下文操作体系</span>
+        </div>
+
+        <p class="hero__slogan" data-zh="Your actions, right where you write." data-en="Your actions, right where you write.">Your actions, right where you write.</p>
+
+        <h1 class="hero__title">
+            <span data-zh="让每一个编辑动作，" data-en="Every editing action,">让每一个编辑动作，</span><br>
+            <span class="text-gradient" data-zh="都触手可及。" data-en="right where you write.">都在最合适的位置触手可及。</span>
+        </h1>
+
+        <p class="hero__lead" data-zh="行首工具栏以当前行为入口，选区工具栏以选中文字为入口，两者共享一套可配置的分类、命令与执行体系。它不是一组固定的按钮——从字符、整行到多行块，你的操作由你组织，就近发生。" data-en="A line-start toolbar for the current line and a selection toolbar for selected text share one configurable system of categories, commands, and execution. It is not a fixed set of buttons — from characters to whole lines and multiline blocks, you organize your actions and keep them close at hand.">行首工具栏以当前行为入口，选区工具栏以选中文字为入口，两者共享一套可配置的分类、命令与执行体系。它不是一组固定的按钮——从字符、整行到多行块，你的操作由你组织，就近发生。</p>
+
+        <div class="btn-row">
+            <a href="https://community.obsidian.md/plugins/line-actions" target="_blank" rel="noopener" class="btn btn--primary">
+                <span data-zh="从社区插件市场安装" data-en="Install from Community Plugins">从社区插件市场安装</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+            <a href="#install" class="btn btn--ghost" data-zh="安装指南" data-en="Install Guide">安装指南</a>
+        </div>
+
+        <div class="principles">
+            <div class="principle">
+                <div class="principle__name" data-zh="Contextual · 上下文" data-en="Contextual">Contextual · 上下文</div>
+                <div class="principle__desc" data-zh="根据当前行或选中文字提供相应操作。" data-en="Actions follow the current line or selection.">根据当前行或选中文字提供相应操作。</div>
+            </div>
+            <div class="principle">
+                <div class="principle__name" data-zh="Customizable · 可定制" data-en="Customizable">Customizable · 可定制</div>
+                <div class="principle__desc" data-zh="自由组织分类、命令、图标和工具栏布局。" data-en="Organize categories, commands, icons, and layout yourself.">自由组织分类、命令、图标和工具栏布局。</div>
+            </div>
+            <div class="principle">
+                <div class="principle__name" data-zh="Extensible · 可扩展" data-en="Extensible">Extensible · 可扩展</div>
+                <div class="principle__desc" data-zh="组合内置操作、自定义命令与 Obsidian 原生命令。" data-en="Combine built-in actions, custom commands, and native Obsidian commands.">组合内置操作、自定义命令与 Obsidian 原生命令。</div>
+            </div>
+            <div class="principle">
+                <div class="principle__name" data-zh="Efficient · 高效率" data-en="Efficient">Efficient · 高效率</div>
+                <div class="principle__desc" data-zh="减少找命令与切菜单，让常用操作始终靠近写作。" data-en="Fewer menu hops and searches — actions stay close to your writing.">减少找命令与切菜单，让常用操作始终靠近写作。</div>
+            </div>
+        </div>
+
+        <div class="narrative">
+            <span class="hl" data-zh="核心：" data-en="Core:">核心：</span>
+            <span data-zh="当前行 / 选中文字" data-en="Current line / selection">当前行 / 选中文字</span>
+            <span data-zh="→" data-en="→">→</span>
+            <strong data-zh="就近的操作入口" data-en="actions right there">就近的操作入口</strong>
+            <span data-zh="→" data-en="→">→</span>
+            <span class="accent" data-zh="一套共享命令体系" data-en="one shared command system">一套共享命令体系</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ Demo ============ -->
+<div class="wrap">
+    <div class="video-block">
+        <img src="image/line-actions-demo.gif" alt="Line Actions 功能演示" loading="lazy">
+    </div>
+</div>
+<p class="video-cap" data-zh="功能演示：行首工具栏、选区工具栏与命令执行" data-en="Feature demo: the line-start toolbar, selection toolbar, and commands in action">功能演示：行首工具栏、选区工具栏与命令执行</p>
+
+<!-- ============ 01 为什么是它 ============ -->
+<section id="why" class="section section-t">
+    <div class="wrap-n">
+        <div class="eyebrow">01 / WHY LINE ACTIONS</div>
+        <h2 class="h2" data-zh="它不是又一个工具栏，而是一套操作体系" data-en="Not another toolbar — an action system">它不是又一个工具栏，而是一套操作体系</h2>
+        <p class="lead mb-8" data-zh="编辑操作常常散落在快捷键、命令面板、菜单和编辑器的各个角落。Line Actions 为它们提供一个统一、可配置、就近的入口。它刻意不把自己定位为又一个 Notion 风格工具栏、Markdown 格式化工具或选区菜单。" data-en="Editing actions are scattered across shortcuts, the command palette, menus, and corners of the editor. Line Actions gives them a consistent, configurable home right next to the content. It is deliberately not another Notion-style toolbar, markdown formatter, or selection menu.">编辑操作常常散落在快捷键、命令面板、菜单和编辑器的各个角落。Line Actions 为它们提供一个统一、可配置、就近的入口。它刻意不把自己定位为又一个 Notion 风格工具栏、Markdown 格式化工具或选区菜单。</p>
+
+        <div class="grid-2 mb-8">
+            <div class="glass-card">
+                <h3 class="feat__title mb-2 muted" data-zh="多数工具只做一件事" data-en="Most tools do one thing">多数工具只做一件事</h3>
+                <p data-zh="选区工具栏只在选中文字后出现，难以处理插入日期、创建任务、调整当前行这类动作；格式化工具又往往只覆盖字符层面。" data-en="Selection menus appear only after you select text, so they cannot handle inserting a date, creating a task, or moving a line. Formatters usually stop at the character level."><strong data-zh="入口单一、对象有限。" data-en="One entry point, limited scope.">入口单一、对象有限。</strong></p>
+            </div>
+            <div class="glass-card card-brand">
+                <h3 class="feat__title mb-2" style="color: var(--c-brand);" data-zh="Line Actions 把操作组织成体系" data-en="Line Actions organizes actions as a system">Line Actions 把操作组织成体系</h3>
+                <p data-zh="两个上下文入口共享同一套命令体系，让操作对象从字符扩展到整行与多行块。" data-en="Two contextual entry points share one command system, extending the target from characters to lines and multiline blocks."><strong data-zh="同一套命令体系，配以上下文化触发的两个入口。" data-en="One command system, two contextual entry points.">同一套命令体系，配以上下文化触发的两个入口。</strong></p>
+            </div>
+        </div>
+
+        <div class="quote-strip">
+            <span data-zh="从" data-en="From">从</span>
+            <strong data-zh="「在菜单里找命令」" data-en="“hunting for a command in menus”">「在菜单里找命令」</strong>
+            <span data-zh="变为" data-en="to">变为</span>
+            <span class="accent" data-zh="「命令就在写作的地方」" data-en="“actions right where you write”">「命令就在写作的地方」</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 02 双入口 ============ -->
+<section id="entries" class="section section-t-alt">
+    <div class="wrap">
+        <div class="eyebrow">02 / ENTRY POINTS</div>
+        <h2 class="h2" data-zh="两个入口，两种上下文" data-en="Two entry points, two contexts">两个入口，两种上下文</h2>
+        <p class="lead mb-8" data-zh="它们不是两个平等的工具栏，而是两个不同的上下文入口：一个面向当前行与光标，一个面向选中文字。共享命令体系，但作用对象不同。" data-en="They are not two identical toolbars but two different contextual entry points: one for the current line and cursor, one for selected text. They share a command system but act on different objects.">它们不是两个平等的工具栏，而是两个不同的上下文入口：一个面向当前行与光标，一个面向选中文字。共享命令体系，但作用对象不同。</p>
+
+        <div class="entry-grid">
+            <div class="entry-card entry-card--own">
+                <div class="entry-card__body">
+                    <span class="entry-card__kicker" data-zh="入口一 · 常驻" data-en="Entry 1 · Persistent">入口一 · 常驻</span>
+                    <h3 class="entry-card__title" data-zh="行首工具栏" data-en="Line-start toolbar">行首工具栏</h3>
+                    <div class="entry-card__sub" data-zh="当前行 / 光标" data-en="Current line / cursor">当前行 / 光标</div>
+                    <p class="entry-card__desc" data-zh="当前行首显示一个标记，反映该行类型，点击即可打开就近工具栏。也可从命令面板或快捷键在打字位置直接打开，无需把鼠标移回行首。" data-en="A marker at the start of the line reflects its type and opens a nearby toolbar. You can also open it at the cursor from the command palette or a hotkey, without moving the mouse back.">当前行首显示一个标记，反映该行类型，点击即可打开就近工具栏。也可从命令面板或快捷键在打字位置直接打开，无需把鼠标移回行首。</p>
+                    <ul class="entry-card__list">
+                        <li data-zh="行类型转换、标题级别、行位置调整" data-en="Line conversion, heading levels, line moving">行类型转换、标题级别、行位置调整</li>
+                        <li data-zh="插入日期、链接、任务、表格、代码块" data-en="Insert dates, links, tasks, tables, code blocks">插入日期、链接、任务、表格、代码块</li>
+                        <li data-zh="执行任意 Obsidian 原生命令" data-en="Run any native Obsidian command">执行任意 Obsidian 原生命令</li>
+                    </ul>
+                </div>
+                <img class="entry-card__shot" src="image/line-toolbar.png" alt="Line-start toolbar" loading="lazy">
+            </div>
+
+            <div class="entry-card entry-card--own">
+                <div class="entry-card__body">
+                    <span class="entry-card__kicker" data-zh="入口二 · 情境触发" data-en="Entry 2 · On demand">入口二 · 情境触发</span>
+                    <h3 class="entry-card__title" data-zh="选区工具栏" data-en="Selection toolbar">选区工具栏</h3>
+                    <div class="entry-card__sub" data-zh="选中文字 / 多行内容" data-en="Selected text / multiline content">选中文字 / 多行内容</div>
+                    <p class="entry-card__desc" data-zh="在实时预览中选中文字即弹出面板，也可设为小按钮触发。双击文字走选区行为，双击空白处则打开该行的行首工具栏。" data-en="Select text in Live Preview to open the panel, or set it to a trigger button. Double-clicking text keeps the selection behavior; double-clicking an empty spot opens that line's toolbar.">在实时预览中选中文字即弹出面板，也可设为小按钮触发。双击文字走选区行为，双击空白处则打开该行的行首工具栏。</p>
+                    <ul class="entry-card__list">
+                        <li data-zh="加粗、斜体、高亮、链接、注释等格式" data-en="Bold, italic, highlight, links, comments">加粗、斜体、高亮、链接、注释等格式</li>
+                        <li data-zh="多行列表、引用、代码块、Callout 转换" data-en="Multiline lists, quotes, code blocks, callouts">多行列表、引用、代码块、Callout 转换</li>
+                        <li data-zh="用「更多」调用任意已启用分类的命令" data-en="Use More to reach any enabled command">用「更多」调用任意已启用分类的命令</li>
+                    </ul>
+                </div>
+                <img class="entry-card__shot" src="image/selection-toolbar-1.png" alt="Selection toolbar" loading="lazy">
+            </div>
+        </div>
+
+        <div class="shared-band">
+            <div class="shared-band__label" data-zh="共享底座" data-en="Shared foundation">共享底座</div>
+            <div class="shared-band__flow" data-zh="行首入口 + 选区入口 → 共享命令体系（分类 · 命令 · 执行 · 定制）" data-en="Line entry + selection entry → one shared command system (categories · commands · execution · customization)">行首入口 + 选区入口 → 共享命令体系（分类 · 命令 · 执行 · 定制）</div>
+            <div class="shared-band__sub" data-zh="增加功能时不必重新设计工具栏，只需增加命令类型或命令实例。" data-en="Adding a capability does not mean redesigning a toolbar — just add a command type or command instance.">增加功能时不必重新设计工具栏，只需增加命令类型或命令实例。</div>
+        </div>
+
+        <figure class="figure figure--mid">
+            <div class="figure__frame">
+                <img src="image/selection-toolbar-2.png" alt="Selection toolbar with categories" loading="lazy">
+            </div>
+            <figcaption class="figure__cap" data-zh="选区工具栏：一级快捷格式与可展开的全部分类命令" data-en="Selection toolbar: first-row quick formats and expandable commands from all categories">选区工具栏：一级快捷格式与可展开的全部分类命令</figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- ============ 03 能做什么 ============ -->
+<section id="what" class="section section-t">
+    <div class="wrap-n">
+        <div class="eyebrow">03 / WHAT YOU CAN DO</div>
+        <h2 class="h2" data-zh="从格式到插入，从行到块" data-en="From formatting to insertion, from lines to blocks">从格式到插入，从行到块</h2>
+        <p class="lead mb-8" data-zh="Line Actions 默认提供六个分类，覆盖日常编辑的大多数动作。你可以重命名、排序、启用、禁用，或用自建分类替换它们。" data-en="Line Actions ships with six built-in categories covering most everyday editing actions. Rename, reorder, enable, disable, or replace them with categories of your own.">Line Actions 默认提供六个分类，覆盖日常编辑的大多数动作。你可以重命名、排序、启用、禁用，或用自建分类替换它们。</p>
+
+        <div class="table-scroll">
+            <table class="cmp">
+                <thead>
+                    <tr>
+                        <th data-zh="分类" data-en="Category">分类</th>
+                        <th data-zh="主要用途" data-en="What it does">主要用途</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td data-zh="格式 Format" data-en="Format">格式 Format</td><td data-zh="将当前行转为正文、标题（H1–H6）、列表、引用或行内代码。" data-en="Convert the current line to body text, headings (H1–H6), lists, quotes, or inline code.">将当前行转为正文、标题（H1–H6）、列表、引用或行内代码。</td></tr>
+                    <tr><td data-zh="调整 Adjust" data-en="Adjust">调整 Adjust</td><td data-zh="增减缩进、调整标题级别、与上下行交换位置。" data-en="Indent or outdent, change heading levels, swap with the line above or below.">增减缩进、调整标题级别、与上下行交换位置。</td></tr>
+                    <tr><td data-zh="编辑 Edit" data-en="Edit">编辑 Edit</td><td data-zh="复制、剪切或删除当前行，以及撤销与重做。" data-en="Copy, cut, or delete the current line, and undo or redo.">复制、剪切或删除当前行，以及撤销与重做。</td></tr>
+                    <tr><td data-zh="插入 Insert" data-en="Insert">插入 Insert</td><td data-zh="插入日期、时间、双链、链接、任务、图片、表格、代码块、Callout 等。" data-en="Insert dates, times, wikilinks, links, tasks, images, tables, code blocks, callouts, and more.">插入日期、时间、双链、链接、任务、图片、表格、代码块、Callout 等。</td></tr>
+                    <tr><td data-zh="选区格式 Selection format" data-en="Selection format">选区格式 Selection format</td><td data-zh="对选中文字加粗、斜体、高亮、行内代码、链接或注释，也可清除格式。" data-en="Bold, italic, highlight, inline code, links, or comments on selected text — or clear formatting.">对选中文字加粗、斜体、高亮、行内代码、链接或注释，也可清除格式。</td></tr>
+                    <tr><td data-zh="多行处理 Multiline blocks" data-en="Multiline blocks">多行处理 Multiline blocks</td><td data-zh="把选中行转为列表、引用、代码块或 Callout，调整缩进与标题级别。" data-en="Convert selected lines into lists, quotes, code blocks, or callouts; adjust indentation and heading levels.">把选中行转为列表、引用、代码块或 Callout，调整缩进与标题级别。</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <figure class="figure figure--mid">
+            <div class="figure__frame">
+                <img src="image/action-categories.png" alt="Categories and commands settings" loading="lazy">
+            </div>
+            <figcaption class="figure__cap" data-zh="命令设置页：六个内置分类，可排序、启用与自定义" data-en="Commands settings: six built-in categories, sortable, toggleable, and customizable">命令设置页：六个内置分类，可排序、启用与自定义</figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- ============ 04 块编辑 ============ -->
+<section id="block" class="section section-t-alt">
+    <div class="wrap">
+        <div class="eyebrow">04 / BLOCK EDITING</div>
+        <h2 class="h2" data-zh="不止于字符：真正的多行块编辑" data-en="Beyond characters: real multiline block editing">不止于字符：真正的多行块编辑</h2>
+        <p class="lead mb-8" data-zh="Line Actions 不只处理选区里的字符，也能直接处理选区覆盖的多行内容——相当于在 Obsidian 编辑器内提供了一层轻量的块编辑能力。这是它与多数基础格式化插件最明显的区别。" data-en="Line Actions works on the lines a selection covers, not just its characters — a lightweight block-editing layer inside the Obsidian editor. This is its clearest difference from basic formatting plugins.">Line Actions 不只处理选区里的字符，也能直接处理选区覆盖的多行内容——相当于在 Obsidian 编辑器内提供了一层轻量的块编辑能力。这是它与多数基础格式化插件最明显的区别。</p>
+
+        <div class="grid-2 mb-8">
+            <div class="glass-card">
+                <h3 class="feat__title mb-4" data-zh="结构转换" data-en="Structure conversion">结构转换</h3>
+                <ul class="list-dash">
+                    <li data-zh="选中行转为无序、有序或任务列表" data-en="Convert selected lines to bullet, numbered, or task lists">选中行转为无序、有序或任务列表</li>
+                    <li data-zh="转为引用、代码块或标注块" data-en="Wrap in a quote, code block, or callout">转为引用、代码块或标注块</li>
+                    <li data-zh="Callout 类型选择器：创建或切换类型" data-en="Callout type picker: create or switch types">Callout 类型选择器：创建或切换类型</li>
+                </ul>
+            </div>
+            <div class="glass-card card-brand">
+                <h3 class="feat__title mb-4" style="color: var(--c-brand);" data-zh="层级与整理" data-en="Nesting &amp; cleanup">层级与整理</h3>
+                <ul class="list-dash">
+                    <li data-zh="增减缩进时保留行与行的相对嵌套" data-en="Indent or outdent while preserving relative nesting">增减缩进时保留行与行的相对嵌套</li>
+                    <li data-zh="批量提升或降低标题级别" data-en="Promote or demote headings in bulk">批量提升或降低标题级别</li>
+                    <li data-zh="行首对齐、删除空行、清除块格式" data-en="Align lines left, remove empty lines, clear block formatting">行首对齐、删除空行、清除块格式</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="video-block">
+            <img src="image/multiline-operations.gif" alt="Multiline block operations" loading="lazy">
+        </div>
+        <p class="video-cap" data-zh="多行块操作：列表转换、缩进与层级处理" data-en="Multiline block operations: list conversion, indentation, and hierarchy">多行块操作：列表转换、缩进与层级处理</p>
+
+        <div class="pipeline">
+            <div class="pipeline__label" data-zh="差异点" data-en="The difference">差异点</div>
+            <div class="pipeline__flow" data-zh="字符 → 行 → 块" data-en="Characters → Lines → Blocks">字符 → 行 → 块</div>
+            <p class="pipeline__sub" data-zh="在适用情况下保留列表与任务标记、标题级别及相对缩进" data-en="List and task markers, heading levels, and relative indentation are preserved where applicable">在适用情况下保留列表与任务标记、标题级别及相对缩进</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 05 自定义体系 ============ -->
+<section id="custom" class="section section-t">
+    <div class="wrap">
+        <div class="eyebrow">05 / BUILD YOUR OWN</div>
+        <h2 class="h2" data-zh="构建属于自己的操作体系" data-en="Build your own action system">构建属于自己的操作体系</h2>
+        <p class="lead mb-8" data-zh="命令体系比工具栏本身更重要。你可以按自己的工作流组织命令、图标、顺序与触发方式——让插件长成你习惯的样子。" data-en="The command system matters more than the toolbar itself. Organize commands, icons, order, and triggers around your own workflow — shape the plugin to fit the way you work.">命令体系比工具栏本身更重要。你可以按自己的工作流组织命令、图标、顺序与触发方式——让插件长成你习惯的样子。</p>
+
+        <div class="grid-2 mb-8">
+            <div class="card">
+                <span class="method-tag method-tag--hot" data-zh="命令组织" data-en="Organization">命令组织</span>
+                <h3 class="feat__title mb-4" data-zh="按你的工作流排列" data-en="Arrange actions your way">按你的工作流排列</h3>
+                <div class="steps">
+                    <div class="step"><div class="step__dot">1</div><div class="step__body"><strong data-zh="拖动排序" data-en="Drag to reorder">拖动排序</strong><span data-zh="拖动手柄调整分类与命令顺序，也支持键盘方向键。" data-en="Drag the grip to reorder categories and commands; arrow keys work too.">拖动手柄调整分类与命令顺序，也支持键盘方向键。</span></div></div>
+                    <div class="step"><div class="step__dot">2</div><div class="step__body"><strong data-zh="自定义分隔条" data-en="Custom dividers">自定义分隔条</strong><span data-zh="添加、移动、删除分隔条，把命令分成逻辑组。" data-en="Add, move, and remove dividers to group commands logically.">添加、移动、删除分隔条，把命令分成逻辑组。</span></div></div>
+                    <div class="step"><div class="step__dot">3</div><div class="step__body"><strong data-zh="恢复默认顺序" data-en="Restore defaults">恢复默认顺序</strong><span data-zh="一键回到默认布局，同时保留你的自定义项目。" data-en="Return to the default order while keeping your custom items.">一键回到默认布局，同时保留你的自定义项目。</span></div></div>
+                </div>
+            </div>
+            <div class="card">
+                <span class="method-tag" data-zh="选区工具条" data-en="Selection toolbar">选区工具条</span>
+                <h3 class="feat__title mb-4" data-zh="设计你的第一行" data-en="Design your first row">设计你的第一行</h3>
+                <div class="steps">
+                    <div class="step"><div class="step__dot">1</div><div class="step__body"><strong data-zh="固定在第一行" data-en="Pin to the first row">固定在第一行</strong><span data-zh="为任意命令开启「显示在选区工具条中」，把它变成快捷按钮。" data-en="Enable Show in selection toolbar on any command to pin it as a shortcut.">为任意命令开启「显示在选区工具条中」，把它变成快捷按钮。</span></div></div>
+                    <div class="step"><div class="step__dot">2</div><div class="step__body"><strong data-zh="数量上限与展开" data-en="Limit and expand">数量上限与展开</strong><span data-zh="控制第一行显示多少条，超出的命令就地展开，保持工具条清爽。" data-en="Set how many appear first; expand the rest in place to keep it focused.">控制第一行显示多少条，超出的命令就地展开，保持工具条清爽。</span></div></div>
+                    <div class="step"><div class="step__dot">3</div><div class="step__body"><strong data-zh="眼睛图标一键切换" data-en="Toggle with one click">眼睛图标一键切换</strong><span data-zh="在命令行末点击眼睛图标，即时加入或移出选区工具条。" data-en="Click the eye icon at the end of a command row to add or remove it instantly.">在命令行末点击眼睛图标，即时加入或移出选区工具条。</span></div></div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="h2 mb-6" style="font-size:1.5rem;" data-zh="七种命令类型" data-en="Seven command types">七种命令类型</h3>
+        <div class="type-grid mb-8">
+            <div class="type-item"><div class="type-item__name" data-zh="内置操作 Built-in" data-en="Built-in action">内置操作 Built-in</div><div class="type-item__desc" data-zh="转换行类型、调整行位置等内置动作。" data-en="Change line types, move lines, and other built-in actions.">转换行类型、调整行位置等内置动作。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="前缀 Prefix" data-en="Prefix">前缀 Prefix</div><div class="type-item__desc" data-zh="为当前行添加自定义前缀。" data-en="Add a configured prefix to the current line.">为当前行添加自定义前缀。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="插入文本 Insert text" data-en="Insert text">插入文本 Insert text</div><div class="type-item__desc" data-zh="在光标或悬停行首插入自定义文本。" data-en="Insert custom text at the cursor or line start.">在光标或悬停行首插入自定义文本。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="插入代码块 Insert code block" data-en="Insert code block">插入代码块 Insert code block</div><div class="type-item__desc" data-zh="插入代码块并可指定语言标识。" data-en="Insert a code block with an optional language tag.">插入代码块并可指定语言标识。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="Obsidian 命令" data-en="Obsidian command">Obsidian 命令</div><div class="type-item__desc" data-zh="用可搜索的选择器执行原生或已安装插件的命令。" data-en="Run native or installed-plugin commands via a searchable picker.">用可搜索的选择器执行原生或已安装插件的命令。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="包裹格式 Wrap format" data-en="Wrap format">包裹格式 Wrap format</div><div class="type-item__desc" data-zh="用模板包裹选中文字，{{sel}} 代表选区。" data-en="Wrap selected text with a template; {{sel}} is the selection.">用模板包裹选中文字，{{sel}} 代表选区。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="多行块 Multiline block" data-en="Multiline block">多行块 Multiline block</div><div class="type-item__desc" data-zh="对选区覆盖的多行内容执行块操作。" data-en="Apply a block operation to the lines a selection covers.">对选区覆盖的多行内容执行块操作。</div></div>
+            <div class="type-item" style="display:flex;flex-direction:column;justify-content:center;">
+                <div class="type-item__desc" data-zh="每条命令都可自定义名称与图标；图标选择器与命令搜索让搭建Toolbar更轻松。" data-en="Every command has its own name and icon; an icon picker and command search make building your toolbar easy.">每条命令都可自定义名称与图标；图标选择器与命令搜索让搭建 Toolbar 更轻松。</div>
+            </div>
+        </div>
+
+        <figure class="figure figure--mid">
+            <div class="figure__frame">
+                <img src="image/command-settings.png" alt="Command configuration" loading="lazy">
+            </div>
+            <figcaption class="figure__cap" data-zh="命令配置：启用开关、图标、类型、分隔条与眼睛快捷入口" data-en="Command configuration: toggles, icons, types, dividers, and the eye shortcut">命令配置：启用开关、图标、类型、分隔条与眼睛快捷入口</figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- ============ 06 交互体验 ============ -->
+<section id="interaction" class="section section-t-alt">
+    <div class="wrap-n">
+        <div class="eyebrow">06 / INTERACTION</div>
+        <h2 class="h2" data-zh="让交互方式适应你" data-en="Make the interaction fit you">让交互方式适应你</h2>
+        <p class="lead mb-8" data-zh="布局、触发、显示与语言都可配置，让工具条安静地待在你需要的地方。" data-en="Layout, triggers, display, and language are all configurable, so the toolbar stays quietly where you need it.">布局、触发、显示与语言都可配置，让工具条安静地待在你需要的地方。</p>
+
+        <div class="grid-2">
+            <div class="glass-card feat feat--purple">
+                <div class="feat__num">01</div>
+                <div><h3 class="feat__title" data-zh="位置与布局" data-en="Position &amp; layout">位置与布局</h3><p class="feat__desc" data-zh="显示在行的上方或下方；单行或双行布局；与文字的间距可调。" data-en="Above or below the line; single- or double-row layout; adjustable text gap.">显示在行的上方或下方；单行或双行布局；与文字的间距可调。</p></div>
+            </div>
+            <div class="glass-card feat feat--indigo">
+                <div class="feat__num">02</div>
+                <div><h3 class="feat__title" data-zh="触发方式" data-en="Triggers">触发方式</h3><p class="feat__desc" data-zh="一级、二级菜单分别用悬停或点击触发，悬停展开延时可调。" data-en="Hover or click independently for each menu level, with adjustable hover delay.">一级、二级菜单分别用悬停或点击触发，悬停展开延时可调。</p></div>
+            </div>
+            <div class="glass-card feat feat--blue">
+                <div class="feat__num">03</div>
+                <div><h3 class="feat__title" data-zh="双击行为" data-en="Double-click behavior">双击行为</h3><p class="feat__desc" data-zh="双击文字保持选区行为，双击空白处打开该行工具栏，代码块、表格与嵌入块内同样适用，可关闭。" data-en="Double-click text for the selection behavior; double-click empty space for that line's toolbar — including in code blocks, tables, and embeds. Can be turned off.">双击文字保持选区行为，双击空白处打开该行工具栏，代码块、表格与嵌入块内同样适用，可关闭。</p></div>
+            </div>
+            <div class="glass-card feat feat--green">
+                <div class="feat__num">04</div>
+                <div><h3 class="feat__title" data-zh="显示与语言" data-en="Display &amp; language">显示与语言</h3><p class="feat__desc" data-zh="命令按钮显示为图标或文字；界面支持中英文，可跟随系统或手动选择。" data-en="Show commands as icons or text; the interface supports Chinese and English, following the system or your choice.">命令按钮显示为图标或文字；界面支持中英文，可跟随系统或手动选择。</p></div>
+            </div>
+        </div>
+
+        <figure class="figure figure--mid">
+            <div class="figure__frame">
+                <img src="image/general-settings.png" alt="General settings" loading="lazy">
+            </div>
+            <figcaption class="figure__cap" data-zh="常规设置：语言、工具栏位置、布局、触发方式、命令显示等" data-en="General settings: language, toolbar position, layout, triggers, command display, and more">常规设置：语言、工具栏位置、布局、触发方式、命令显示等</figcaption>
+        </figure>
+    </div>
+</section>
+
+<!-- ============ 07 安装 ============ -->
+<section id="install" class="section section-t">
+    <div class="wrap">
+        <div class="eyebrow">07 / INSTALL</div>
+        <h2 class="h2" data-zh="安装指南" data-en="Install Guide">安装指南</h2>
+        <p class="lead mb-8" data-zh="Line Actions 已上架 Obsidian 社区插件中心，推荐直接在 Obsidian 内搜索安装；也可从 GitHub 手动安装。" data-en="Line Actions is on the Obsidian Community Plugins directory — the recommended route is to search and install it inside Obsidian. Manual installation from GitHub is also available.">Line Actions 已上架 Obsidian 社区插件中心，推荐直接在 Obsidian 内搜索安装；也可从 GitHub 手动安装。</p>
+
+        <div class="card mb-8">
+            <span class="method-tag method-tag--hot" data-zh="方式一 · 推荐" data-en="Method 1 · Recommended">方式一 · 推荐</span>
+            <h3 class="feat__title mb-4" data-zh="从 Obsidian 社区插件中心安装" data-en="Install from the Community Plugins directory">从 Obsidian 社区插件中心安装</h3>
+            <div class="steps steps--row">
+                <div class="step">
+                    <div class="step__dot">1</div>
+                    <div class="step__body">
+                        <strong data-zh="打开第三方插件设置" data-en="Open Community plugins settings">打开第三方插件设置</strong>
+                        <span data-zh="设置 → 第三方插件。若首次使用社区插件，需先关闭「安全模式」。" data-en="Settings → Community plugins. Turn off Restricted mode first if this is your first community plugin.">设置 → 第三方插件。若首次使用社区插件，需先关闭「安全模式」。</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step__dot">2</div>
+                    <div class="step__body">
+                        <strong data-zh="搜索并安装 Line Actions" data-en="Search and install Line Actions">搜索并安装 Line Actions</strong>
+                        <span data-zh="点击「浏览」，搜索 Line Actions，找到后点击「安装」。" data-en="Click Browse, search for Line Actions, then click Install.">点击「浏览」，搜索 Line Actions，找到后点击「安装」。</span>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step__dot">3</div>
+                    <div class="step__body">
+                        <strong data-zh="启用插件" data-en="Enable the plugin">启用插件</strong>
+                        <span data-zh="回到已安装插件列表，打开 Line Actions 开关即可使用。" data-en="Back in Installed plugins, toggle Line Actions on — you're ready to go.">回到已安装插件列表，打开 Line Actions 开关即可使用。</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tree"><a href="https://community.obsidian.md/plugins/line-actions" target="_blank" rel="noopener">https://community.obsidian.md/plugins/line-actions</a></div>
+        </div>
+
+        <div class="card">
+            <span class="method-tag" data-zh="方式二" data-en="Method 2">方式二</span>
+            <h3 class="feat__title mb-4" data-zh="手动安装" data-en="Manual install">手动安装</h3>
+            <div class="steps">
+                <div class="step"><div class="step__dot">1</div><div class="step__body"><strong data-zh="下载插件文件" data-en="Download the plugin files">下载插件文件</strong><span data-zh="从仓库 Releases 下载最新版本的 main.js、manifest.json、styles.css。" data-en="Download main.js, manifest.json, and styles.css from the latest GitHub release.">从仓库 Releases 下载最新版本的 main.js、manifest.json、styles.css。</span><div class="tree"><a href="https://github.com/ichris007/line-actions/releases" target="_blank" rel="noopener">https://github.com/ichris007/line-actions/releases</a></div></div></div>
+                <div class="step"><div class="step__dot">2</div><div class="step__body"><strong data-zh="创建插件文件夹并放入文件" data-en="Create the plugin folder">创建插件文件夹并放入文件</strong><span data-zh="在 Vault 的 .obsidian/plugins/ 下新建 line-actions 文件夹，放入三个文件。" data-en="Create a line-actions folder under your vault's .obsidian/plugins/ and place the three files inside.">在 Vault 的 .obsidian/plugins/ 下新建 line-actions 文件夹，放入三个文件。</span><div class="tree">.obsidian/plugins/line-actions/<br>├── main.js<br>├── manifest.json<br>└── styles.css</div></div></div>
+                <div class="step"><div class="step__dot">3</div><div class="step__body"><strong data-zh="启用插件" data-en="Enable the plugin">启用插件</strong><span data-zh="重新加载 Obsidian，在第三方插件中启用 Line Actions。" data-en="Reload Obsidian and enable Line Actions under Community plugins.">重新加载 Obsidian，在第三方插件中启用 Line Actions。</span></div></div>
+            </div>
+            <p class="note" data-zh="插件已支持热重载：关闭再启用即可生效。若你的重载工具只替换 main.js，仍需重启一次。" data-en="The plugin supports hot reload: toggle it off and on. If your reload tool only replaces main.js, restart once.">插件已支持热重载：关闭再启用即可生效。若你的重载工具只替换 main.js，仍需重启一次。</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 08 隐私与兼容 ============ -->
+<section id="privacy" class="section section-t-alt">
+    <div class="wrap-n">
+        <div class="eyebrow">08 / PRIVACY &amp; COMPATIBILITY</div>
+        <h2 class="h2" data-zh="隐私与兼容性" data-en="Privacy &amp; compatibility">隐私与兼容性</h2>
+        <div class="grid-2">
+            <div class="glass-card">
+                <h3 class="feat__title mb-4" data-zh="隐私" data-en="Privacy">隐私</h3>
+                <ul class="list-dash">
+                    <li data-zh="不会自动发起网络请求。" data-en="No automatic network requests.">不会自动发起网络请求。</li>
+                    <li data-zh="只有主动点击外部链接时才在浏览器打开。" data-en="External links open in your browser only when you choose.">只有主动点击外部链接时才在浏览器打开。</li>
+                    <li data-zh="「插入 Markdown 链接」只读取剪贴板中的 URL 用于预填，不上传或保存。" data-en="Insert Markdown link only reads a URL from the clipboard to prefill a field — never uploaded or stored.">「插入 Markdown 链接」只读取剪贴板中的 URL 用于预填，不上传或保存。</li>
+                    <li data-zh="设置保存在插件文件夹的 data.json 中。" data-en="Settings are stored locally in data.json inside the plugin folder.">设置保存在插件文件夹的 data.json 中。</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <h3 class="feat__title mb-4" data-zh="兼容性" data-en="Compatibility">兼容性</h3>
+                <ul class="list-dash">
+                    <li data-zh="需要 Obsidian 1.8.0 或更高版本。" data-en="Requires Obsidian 1.8.0 or later.">需要 Obsidian 1.8.0 或更高版本。</li>
+                    <li data-zh="仅支持桌面端——行首工具栏主要依赖鼠标悬停。" data-en="Desktop only — the line toolbar relies primarily on mouse hover.">仅支持桌面端——行首工具栏主要依赖鼠标悬停。</li>
+                    <li data-zh="面向实时预览（Live Preview）编辑器设计。" data-en="Designed for the Live Preview editor.">面向实时预览（Live Preview）编辑器设计。</li>
+                    <li data-zh="开源免费，MIT 许可证。" data-en="Open source and free, under the MIT license.">开源免费，MIT 许可证。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 关于作者 ============ -->
+<section id="author" class="section section-t">
+    <div class="wrap-n">
+        <div class="author-card">
+            <div class="author__avatar">Lifein</div>
+            <div>
+                <h3 class="author__name" data-zh="猎人科叔" data-en="Chris (Hunter Uncle)">猎人科叔</h3>
+                <p class="author__bio">
+                    <span data-zh="科技行业人才专家，15 年老猎头，互联网 / AI / 机器人，面试超万人。" data-en="Tech talent expert, 15+ years headhunting across Internet, AI &amp; Robotics; 10,000+ interviews.">科技行业人才专家，15 年老猎头，互联网 / AI / 机器人，面试超万人。</span><br>
+                    <span data-zh="生产力系统专家，专注 16 年+，打造高效工作和成长体系。" data-en="Productivity systems specialist (16+ years), building frameworks for work and growth.">生产力系统专家，专注 16 年+，打造高效工作和成长体系。</span><br>
+                    <span data-zh="自媒体全网同名：猎人科叔。" data-en="Content creator, same handle everywhere: 猎人科叔.">自媒体全网同名：猎人科叔。</span>
+                </p>
+                <a class="author__link" href="https://lifein.vip" target="_blank" rel="noopener">
+                    <span data-zh="探索科叔的 Obsidian 生产力与知识管理实践（lifein.vip）" data-en="Explore Chris's Obsidian productivity and PKM practice (lifein.vip)">探索科叔的 Obsidian 生产力与知识管理实践（lifein.vip）</span>
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap site-footer__inner">
+        <div>
+            <strong>Line Actions</strong>
+            <span data-zh=" — 让每个编辑动作触手可及。" data-en=" — every editing action, right where you write."> — 让每个编辑动作触手可及。</span>
+        </div>
+        <div>
+            <a href="https://github.com/ichris007/line-actions" target="_blank" rel="noopener">GitHub</a>
+            <span> • </span>
+            <a href="https://community.obsidian.md/plugins/line-actions" target="_blank" rel="noopener" data-zh="社区插件" data-en="Community Plugins">社区插件</a>
+            <span> • </span>
+            <a href="https://lifein.vip" target="_blank" rel="noopener">LifeIn VIP</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 主题切换
+    var themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // 中英切换
+    var currentLang = window.__initialLang === 'en' ? 'EN' : 'ZH';
+    var langToggle = document.getElementById('langToggle');
+    function applyLang() {
+        langToggle.textContent = currentLang === 'ZH' ? 'EN' : 'ZH';
+        document.documentElement.lang = currentLang === 'ZH' ? 'zh-CN' : 'en';
+        document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+            var text = currentLang === 'ZH' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+            if (!text) return;
+            if (el.children.length === 0) {
+                el.innerHTML = text;
+            } else {
+                el.childNodes.forEach(function (node) {
+                    if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() !== '') {
+                        node.nodeValue = text;
+                    }
+                });
+            }
+        });
+    }
+    langToggle.addEventListener('click', function () {
+        currentLang = currentLang === 'ZH' ? 'EN' : 'ZH';
+        applyLang();
+    });
+    applyLang();
+</script>
+
+</body>
+</html>
