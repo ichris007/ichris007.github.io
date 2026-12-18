@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Line Actions · 在线演示</title>
+  <meta id="meta-desc" name="description" content="Line Actions 的浏览器在线演示：行首工具栏、选区工具栏、多行块操作。" />
+  <link rel="stylesheet" href="app.css?v=a916f4ba" />
+</head>
+<body class="theme-dark obsidian-app">
+  <div class="app-container">
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-title">
+          <span class="sidebar-logo">LA</span>
+          <div>
+            <div class="sidebar-name">Line Actions</div>
+            <div class="sidebar-sub" data-i18n="sidebarSub">在线演示 · v0.6.1</div>
+          </div>
+        </div>
+        <div class="sidebar-section-label" data-i18n="vaultLabel">仓库</div>
+        <div class="file-list">
+          <div class="file-item is-active">
+            <span class="file-icon">MD</span>
+            <span class="file-name" data-file-name>Line Actions 演示.md</span>
+          </div>
+        </div>
+        <div class="sidebar-tips">
+          <div class="tips-title" data-i18n="tipsTitle">试试这些</div>
+          <ul data-i18n-list="tips">
+            <li>把鼠标移到任意一行的行首，出现行首标记（<code>T</code> <code>H1</code> <code>&gt;</code> <code>·-</code> <code>[ ]</code> …）</li>
+            <li><b>点击标记</b>，或直接悬停，打开这一行的工具栏</li>
+            <li>在正文里<b>选中一段文字</b>，自动弹出选区工具栏</li>
+            <li><b>双击空行</b>，也能打开该行工具栏</li>
+            <li>工具栏里可试：格式 / 调整 / 编辑 / 插入 / 选区格式 / 多行处理</li>
+            <li>「插入」里可试：日期、时间、双链、标签、脚注、代码块、标注块、表格、数学块</li>
+          </ul>
+        </div>
+        <div class="sidebar-section-label" data-i18n="cmdLabel">命令面板</div>
+        <div class="sidebar-cmd-list">
+          <button id="cmd-open-toolbar" class="sidebar-cmd" type="button" data-i18n="cmdToolbar">打开当前行工具条</button>
+          <button id="cmd-open-selection" class="sidebar-cmd" type="button" data-i18n="cmdSelection">打开选区面板</button>
+          <button id="cmd-open-settings" class="sidebar-cmd" type="button" data-i18n="cmdSettings">打开插件设置</button>
+        </div>
+        <div class="sidebar-foot" data-i18n="foot">此演示由静态页面 + Obsidian API 垫片 + 正式发布的插件 main.js 组成，改动不会保存，刷新即还原。</div>
+      </aside>
+
+      <main class="workspace-main">
+        <div class="tab-bar">
+          <div class="tab is-active">
+            <span class="tab-icon">MD</span>
+            <span class="tab-title" data-file-name>Line Actions 演示.md</span>
+          </div>
+          <div class="tab-actions">
+            <button id="lang-toggle" class="ghost-btn" type="button" title="Switch to English" aria-label="Switch to English">EN</button>
+            <button id="theme-toggle" class="ghost-btn" type="button" data-i18n="themeToggle">深 / 浅色</button>
+            <button id="reset-btn" class="ghost-btn" type="button" data-i18n="reset">重置</button>
+          </div>
+        </div>
+
+        <div class="view-header">
+          <span class="view-header-breadcrumb" data-file-title>Line Actions 演示</span>
+        </div>
+
+        <div class="workspace-leaf mod-active">
+          <div class="workspace-leaf-content" data-type="markdown">
+            <div class="view-content">
+              <div id="editor-host" class="markdown-source-view cm-s-obsidian mod-cm6 is-readable-line-width is-live-preview"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <span id="status-info"></span>
+          <span class="status-hint" data-i18n="statusHint">悬停行首 → 点标记；选中文字 → 选区工具栏</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="boot-error" class="boot-error" hidden></div>
+  <script src="app.js?v=f9df4fcc"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Line Actions · 在线演示</title>
+  <meta name="description" content="Line Actions 的浏览器在线演示：行首工具栏、选区工具栏、多行块操作。" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="theme-dark obsidian-app">
+  <div class="app-container">
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-title">
+          <span class="sidebar-logo">LA</span>
+          <div>
+            <div class="sidebar-name">Line Actions</div>
+            <div class="sidebar-sub">在线演示 · v0.6.1</div>
+          </div>
+        </div>
+        <div class="sidebar-section-label">仓库</div>
+        <div class="file-list">
+          <div class="file-item is-active">
+            <span class="file-icon">MD</span>
+            <span class="file-name">Line Actions 演示.md</span>
+          </div>
+        </div>
+        <div class="sidebar-tips">
+          <div class="tips-title">试试这些</div>
+          <ul>
+            <li>把鼠标移到任意一行的行首，出现行首标记（<code>T</code> <code>H1</code> <code>&gt;</code> <code>·-</code> <code>[ ]</code> …）</li>
+            <li><b>点击标记</b>，或直接悬停，打开这一行的工具栏</li>
+            <li>在正文里<b>选中一段文字</b>，自动弹出选区工具栏</li>
+            <li><b>双击空行</b>，也能打开该行工具栏</li>
+            <li>工具栏里可试：格式 / 调整 / 编辑 / 插入 / 选区格式 / 多行处理</li>
+            <li>「插入」里可试：日期、时间、双链、标签、脚注、代码块、标注块、表格、数学块</li>
+          </ul>
+        </div>
+        <div class="sidebar-foot">此演示由静态页面 + Obsidian API 垫片 + 正式发布的插件 main.js 组成，改动不会保存，刷新即还原。</div>
+      </aside>
+
+      <main class="workspace-main">
+        <div class="tab-bar">
+          <div class="tab is-active">
+            <span class="tab-icon">MD</span>
+            <span class="tab-title">Line Actions 演示.md</span>
+          </div>
+          <div class="tab-actions">
+            <button id="theme-toggle" class="ghost-btn" type="button">深 / 浅色</button>
+            <button id="reset-btn" class="ghost-btn" type="button">重置</button>
+          </div>
+        </div>
+
+        <div class="view-header">
+          <span class="view-header-breadcrumb">Line Actions 演示</span>
+        </div>
+
+        <div class="workspace-leaf mod-active">
+          <div class="workspace-leaf-content" data-type="markdown">
+            <div class="view-content">
+              <div id="editor-host" class="markdown-source-view cm-s-obsidian mod-cm6 is-readable-line-width is-live-preview"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <span id="status-info"></span>
+          <span class="status-hint">悬停行首 → 点标记；选中文字 → 选区工具栏</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="boot-error" class="boot-error" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
