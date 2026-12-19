@@ -339,6 +339,56 @@ code{
   .hero{padding-top:70px}
   .toolbar{top:10px;right:10px}
 }
+
+/* ============ Hero 信息条：版本 / 上架 / 协议 / 下载 ============ */
+.hero-meta{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:.5rem .9rem;margin:22px 0 0;font-size:13px;color:var(--muted);
+}
+.hero-meta__item{display:inline-flex;align-items:baseline;gap:.35rem}
+.hero-meta__item b{color:var(--ink);font-weight:700}
+.hero-meta__item .ok{color:var(--mint);font-weight:700}
+.hero-meta__sep{width:1px;height:14px;background:var(--line)}
+@media(max-width:480px){.hero-meta__sep{display:none}}
+
+/* ============ 顶部 / 底部 二维码按钮 ============ */
+.toc .toc-qr,.site-footer .foot-qr{
+  font:inherit;font-size:13.5px;color:var(--ink-2);background:transparent;
+  border:0;cursor:pointer;padding:2px 0;border-bottom:2px solid transparent;transition:.18s;
+}
+.toc .toc-qr:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.site-footer .foot-qr{font-size:12.5px;color:var(--muted);border-bottom:0}
+.site-footer .foot-qr:hover{color:var(--accent)}
+
+/* ============ 安装 Tab（深色收尾区内） ============ */
+.install-tabs__nav{
+  display:inline-flex;gap:.2rem;padding:.3rem;margin:0 0 26px;border-radius:12px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+}
+.install-tab{
+  font:inherit;font-size:13px;font-weight:600;color:#b9b0d4;background:transparent;
+  border:0;padding:.5rem 1.1rem;border-radius:9px;cursor:pointer;transition:.18s;
+}
+.install-tab:hover{color:#fff}
+.install-tab.is-active{color:#fff;background:var(--accent);box-shadow:0 4px 14px rgba(138,92,245,.35)}
+.install-tabs__panel[hidden]{display:none}
+
+/* ============ 二维码弹窗（交流群 / 支持作者） ============ */
+.qr-dialog{
+  position:fixed;margin:auto;text-align:center;width:min(420px,92vw);max-height:90vh;overflow:auto;
+  padding:1.75rem 1.5rem 1.5rem;border:1px solid var(--line);border-radius:18px;
+  background:var(--surface);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.45);
+}
+.qr-dialog::backdrop{background:rgba(12,10,22,.7);backdrop-filter:blur(3px)}
+.qr-dialog h2{margin:0 0 .4rem;font-size:1.3rem}
+.qr-dialog p{margin:0 0 1rem;font-size:.85rem;color:var(--muted)}
+.qr-dialog__img{display:block;width:250px;height:auto;max-width:100%;margin:0 auto;object-fit:contain}
+.qr-dialog__close{
+  position:absolute;top:.7rem;right:.9rem;font:inherit;font-size:.8rem;line-height:1;
+  cursor:pointer;color:var(--muted);background:transparent;border:0;padding:.25rem .4rem;
+}
+.qr-dialog__close:hover{color:var(--accent)}
+@media(max-width:480px){.qr-dialog{padding:1.5rem 1.1rem 1.25rem}.qr-dialog__img{width:230px}}
 </style>
 </head>
 <body>
@@ -379,6 +429,16 @@ code{
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-2.91-.88-2.91-2.9 0-.58.21-1.16.55-1.6-.06-.15-.24-.76.05-1.58 0 0 .72-.23 2.35.88a4.9 4.9 0 0 1 2.5-.33c.28.19.6.33.94.44 1.63-1.11 2.35-.88 2.35-.88.29.82.11 1.43.05 1.58.34.44.55 1.02.55 1.6 0 2.03-1.13 2.7-2.92 2.9.3.26.56.76.56 1.54 0 1.1-.01 1.99-.01 2.26 0 .21.15.46.55.38A7.99 7.99 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       <span data-i18n="gh">GitHub 仓库</span></a></p>
 
+    <div class="hero-meta">
+      <span class="hero-meta__item"><span data-i18n="meta.version">最新版本</span><b id="meta-version">1.2.0</b></span>
+      <span class="hero-meta__sep" aria-hidden="true"></span>
+      <span class="hero-meta__item"><span data-i18n="meta.market">主题市场</span><b class="ok" data-i18n="meta.listed">已上架</b></span>
+      <span class="hero-meta__sep" aria-hidden="true"></span>
+      <span class="hero-meta__item"><span data-i18n="meta.license">软件协议</span><b>MIT</b></span>
+      <span class="hero-meta__sep" aria-hidden="true"></span>
+      <span class="hero-meta__item"><span data-i18n="meta.downloads">下载次数</span><b>951</b></span>
+    </div>
+
     <div class="stats">
       <div class="stat"><b>225</b><span data-i18n="stat.knobs">可调参数</span></div>
       <div class="stat"><b>9</b><span data-i18n="stat.schemes">套成品配色</span></div>
@@ -411,6 +471,8 @@ code{
       <li><a href="#detail" data-i18n="toc.detail">界面细节</a></li>
       <li><a href="#plugins" data-i18n="toc.plugins">插件适配</a></li>
       <li><a href="#start" data-i18n="toc.start">开始使用</a></li>
+      <li><button type="button" class="toc-qr" data-qr="dialog-community" data-i18n="qr.community">交流群</button></li>
+      <li><button type="button" class="toc-qr" data-qr="dialog-donate" data-i18n="qr.support">支持作者</button></li>
     </ol>
   </div>
 </nav>
@@ -725,11 +787,29 @@ code{
       改坏了点一下「重置」就回到默认，不用担心弄乱。
     </p>
 
-    <div class="steps">
-      <div class="step"><span>STEP 1</span><h4 data-i18n="cl.s1h">安装主题</h4><p data-i18n="cl.s1p">在「设置」- 「外观」- 「主题」中点击「管理」，搜索 lifein，安装主题</code>。</p></div>
-      <div class="step"><span>STEP 2</span><h4 data-i18n="cl.s2h">启用主题</h4><p data-i18n="cl.s2p">设置 → 外观 → 主题，选择 Lifein。</p></div>
-      <div class="step"><span>STEP 3</span><h4 data-i18n="cl.s3h">安装 Style Settings</h4><p data-i18n="cl.s3p">这是必需插件，所有开关都靠它呈现。</p></div>
-      <div class="step"><span>STEP 4</span><h4 data-i18n="cl.s4h">挑一套配色</h4><p data-i18n="cl.s4p">从「跟随强调色」开始，再按喜好微调。</p></div>
+    <div class="install-tabs" data-install-tabs>
+      <div class="install-tabs__nav" role="tablist" aria-label="安装方式 / Install methods">
+        <button type="button" class="install-tab is-active" role="tab" id="tab-install-1" aria-controls="panel-install-1" aria-selected="true" data-tab="panel-install-1" data-i18n="install.t1">方式一 · 推荐</button>
+        <button type="button" class="install-tab" role="tab" id="tab-install-2" aria-controls="panel-install-2" aria-selected="false" data-tab="panel-install-2" data-i18n="install.t2">方式二 · 手动</button>
+      </div>
+
+      <div class="install-tabs__panel is-active" role="tabpanel" id="panel-install-1" aria-labelledby="tab-install-1">
+        <div class="steps">
+          <div class="step"><span>STEP 1</span><h4 data-i18n="cl.s1h">安装主题</h4><p data-i18n="cl.s1p">在「设置」- 「外观」- 「主题」中点击「管理」，搜索 lifein，安装主题</code>。</p></div>
+          <div class="step"><span>STEP 2</span><h4 data-i18n="cl.s2h">启用主题</h4><p data-i18n="cl.s2p">设置 → 外观 → 主题，选择 Lifein。</p></div>
+          <div class="step"><span>STEP 3</span><h4 data-i18n="cl.s3h">安装 Style Settings</h4><p data-i18n="cl.s3p">这是必需插件，所有开关都靠它呈现。</p></div>
+          <div class="step"><span>STEP 4</span><h4 data-i18n="cl.s4h">挑一套配色</h4><p data-i18n="cl.s4p">从「跟随强调色」开始，再按喜好微调。</p></div>
+        </div>
+      </div>
+
+      <div class="install-tabs__panel" role="tabpanel" id="panel-install-2" aria-labelledby="tab-install-2" hidden>
+        <div class="steps">
+          <div class="step"><span>STEP 1</span><h4 data-i18n="cl.m1h">下载主题文件</h4><p data-i18n="cl.m1p">从 GitHub 仓库下载最新版本的 theme.css。</p><p style="margin-top:8px"><a class="gh" href="https://github.com/ichris007/Lifein-theme/releases" target="_blank" rel="noopener" style="font-size:12px">GitHub Releases ↗</a></p></div>
+          <div class="step"><span>STEP 2</span><h4 data-i18n="cl.m2h">放入主题目录</h4><p data-i18n="cl.m2p">在 Vault 的 .obsidian/themes/ 下新建 lifein 文件夹，放入 theme.css。</p><p style="margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#cfe9df">.obsidian/themes/lifein/<br>└── theme.css</p></div>
+          <div class="step"><span>STEP 3</span><h4 data-i18n="cl.s2h">启用主题</h4><p data-i18n="cl.s2p">设置 → 外观 → 主题，选择 Lifein。</p></div>
+          <div class="step"><span>STEP 4</span><h4 data-i18n="cl.s3h">安装 Style Settings</h4><p data-i18n="cl.s3p">这是必需插件，所有开关都靠它呈现。</p></div>
+        </div>
+      </div>
     </div>
 
     <div class="note" data-i18n="cl.note">
@@ -742,7 +822,22 @@ code{
   </div>
 </section>
 
-<footer>Lifein · Obsidian Theme　|　<a class="site" href="https://lifein.vip" target="_blank" rel="noopener">https://lifein.vip</a></footer>
+<footer class="site-footer">Lifein · Obsidian Theme　|　<a class="site" href="https://lifein.vip" target="_blank" rel="noopener">https://lifein.vip</a>　|　<button type="button" class="foot-qr" data-qr="dialog-community" data-i18n="qr.community">交流群</button>　|　<button type="button" class="foot-qr" data-qr="dialog-donate" data-i18n="qr.support">支持作者</button></footer>
+
+<!-- 二维码弹窗：交流群 / 支持作者 -->
+<dialog id="dialog-community" class="qr-dialog" aria-labelledby="dialog-community-title">
+  <button type="button" class="qr-dialog__close" aria-label="关闭" data-i18n="qr.close">关闭</button>
+  <h2 id="dialog-community-title" data-i18n="qr.community.title">加入交流群</h2>
+  <p data-i18n="qr.community.desc">扫码加入交流群，一起交流 Obsidian 与效率工具</p>
+  <img class="qr-dialog__img" loading="lazy" src="../assets/wechat-qr.webp" alt="交流群二维码" width="820" height="961">
+</dialog>
+
+<dialog id="dialog-donate" class="qr-dialog" aria-labelledby="dialog-donate-title">
+  <button type="button" class="qr-dialog__close" aria-label="关闭" data-i18n="qr.close">关闭</button>
+  <h2 id="dialog-donate-title" data-i18n="qr.donate.title">支持作者</h2>
+  <p data-i18n="qr.donate.desc">如果这个项目帮到了你，可以扫码请作者喝杯咖啡</p>
+  <img class="qr-dialog__img" loading="lazy" src="../assets/wechat_donate.webp" alt="支持作者二维码" width="937" height="937">
+</dialog>
 
 <script>
 /* ================= 语言 ================= */
@@ -847,7 +942,14 @@ I18N.zh = {
   "alt.s1":"Lifein 暗色主界面全景","alt.s2":"Style Settings 配色方案面板",
   "alt.s3a":"Default 默认布局","alt.s3b":"Baseline 布局","alt.s3c":"Cards 卡片布局","alt.s3d":"Frame 画框布局",
   "alt.s4":"悬浮侧栏动效","alt.s5":"玻璃质感特写","alt.s6":"排版综合示例",
-  "alt.s7":"Banner 与属性面板","alt.s9":"插件界面合集"
+  "alt.s7":"Banner 与属性面板","alt.s9":"插件界面合集",
+  "qr.community":"交流群","qr.support":"支持作者","qr.close":"关闭",
+  "qr.community.title":"加入交流群","qr.community.desc":"扫码加入交流群，一起交流 Obsidian 与效率工具",
+  "qr.donate.title":"支持作者","qr.donate.desc":"如果这个项目帮到了你，可以扫码请作者喝杯咖啡",
+  "meta.version":"最新版本","meta.market":"主题市场","meta.listed":"已上架","meta.license":"软件协议","meta.downloads":"下载次数",
+  "install.t1":"方式一 · 推荐","install.t2":"方式二 · 手动",
+  "cl.m1h":"下载主题文件","cl.m1p":"从 GitHub 仓库下载最新版本的 theme.css。",
+  "cl.m2h":"放入主题目录","cl.m2p":"在 Vault 的 .obsidian/themes/ 下新建 lifein 文件夹，放入 theme.css。"
 };
 I18N.en = {
   "hero.t1":"Make Obsidian",
@@ -946,7 +1048,14 @@ I18N.en = {
   "alt.s1":"Lifein dark-mode workspace overview","alt.s2":"Style Settings colour scheme panel",
   "alt.s3a":"Default layout","alt.s3b":"Baseline layout","alt.s3c":"Cards layout","alt.s3d":"Frame layout",
   "alt.s4":"Hover sidebar in motion","alt.s5":"Glass finish close-up","alt.s6":"Typography sampler",
-  "alt.s7":"Banner and properties panel","alt.s9":"Plugin skins"
+  "alt.s7":"Banner and properties panel","alt.s9":"Plugin skins",
+  "qr.community":"Community","qr.support":"Support","qr.close":"Close",
+  "qr.community.title":"Join the Community","qr.community.desc":"Scan to join the community and talk about Obsidian and productivity",
+  "qr.donate.title":"Support the Author","qr.donate.desc":"If this project helps you, scan to buy the author a coffee",
+  "meta.version":"Latest version","meta.market":"Theme market","meta.listed":"Listed","meta.license":"License","meta.downloads":"Downloads",
+  "install.t1":"Method 1 · Recommended","install.t2":"Method 2 · Manual",
+  "cl.m1h":"Download the theme file","cl.m1p":"Download the latest theme.css from the GitHub repository.",
+  "cl.m2h":"Place in the themes folder","cl.m2p":"Create a lifein folder under your vault's .obsidian/themes/ and place theme.css inside."
 };
 
 /* ================= 明暗 ================= */
@@ -1115,6 +1224,59 @@ function carTo(i){ carIdx = i; carRender(); }
   } catch(e){}
   applyTheme(t);
   applyLang(l);
+})();
+
+/* ================= 安装方式 Tab 切换 ================= */
+document.querySelectorAll('[data-install-tabs]').forEach(function (root) {
+  var tabs = root.querySelectorAll('.install-tab');
+  var panels = root.querySelectorAll('.install-tabs__panel');
+  function activate(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function (p) {
+      var on = p.id === tab.getAttribute('data-tab');
+      p.classList.toggle('is-active', on);
+      p.hidden = !on;
+    });
+  }
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { activate(tab); });
+  });
+});
+
+/* ================= 二维码弹窗（交流群 / 支持作者） ================= */
+document.querySelectorAll('[data-qr]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var dlg = document.getElementById(btn.getAttribute('data-qr'));
+    if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+  });
+});
+document.querySelectorAll('.qr-dialog').forEach(function (dlg) {
+  var closeBtn = dlg.querySelector('.qr-dialog__close');
+  if (closeBtn) closeBtn.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) {
+    if (e.target !== dlg) return;
+    var r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+      dlg.close();
+    }
+  });
+});
+
+/* ================= 版本号自动更新：读取 GitHub 最新 Release 的 tag ================= */
+(function () {
+  var el = document.getElementById('meta-version');
+  if (!el || !window.fetch) return;
+  fetch('https://api.github.com/repos/ichris007/Lifein-theme/releases/latest')
+    .then(function (resp) { return resp.ok ? resp.json() : null; })
+    .then(function (data) {
+      var tag = data && data.tag_name;
+      if (tag && /^v?\d/.test(tag)) el.textContent = tag.replace(/^v/, '');
+    })
+    .catch(function () { /* 网络失败时保留静态版本号 */ });
 })();
 </script>
 

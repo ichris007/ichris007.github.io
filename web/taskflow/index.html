@@ -221,6 +221,8 @@
             <a href="#value" data-zh="得到什么" data-en="Benefits" data-page-node-id="kyW00svWz0DMjl92idWJeh">得到什么</a>
             <a href="#install" data-zh="安装指南" data-en="Install" data-page-node-id="Sfd1UYfLfXKYLF7KiS4DDN">安装指南</a>
             <a id="guideLink" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/TaskFlow-guide/" target="_blank" rel="noopener" data-zh="使用指南" data-en="User Guide" data-zh-href="https://lifein.vip/%E6%8F%92%E4%BB%B6/TaskFlow-guide/" data-en-href="https://lifein.vip/%E6%8F%92%E4%BB%B6/TaskFlow-guide/en/taskflow-guide" data-page-node-id="KrqQ4MW58weyku26xSz0Se">使用指南</a>
+            <button type="button" class="nav-qr" data-qr="dialog-community" data-zh="交流群" data-en="Community">交流群</button>
+            <button type="button" class="nav-qr" data-qr="dialog-donate" data-zh="支持作者" data-en="Support">支持作者</button>
         </nav>
 
         <div class="header-actions" data-page-node-id="dkPJqh5oW4lqnx8NStPGxO">
@@ -252,6 +254,16 @@
         </h1>
 
         <p class="hero__lead" data-zh="TaskFlow 不改变你任何既有的任务记录语法与查询逻辑，而是在任务列表之上，构建了一层动态的行动空间（Action Space）。它重新组织你的任务，通过时间、GTD 和场景三个维度降低选择成本，让行动更快发生。" data-en="TaskFlow changes none of your existing task syntax or queries. It builds a dynamic Action Space on top of your task list — reorganising tasks across Time, GTD and Context, so that action happens faster." data-page-node-id="MVrAAYncNBajbVsBqnvgU8">TaskFlow 不改变你任何既有的任务记录语法与查询逻辑，而是在任务列表之上，构建了一层动态的行动空间（Action Space）。它重新组织你的任务，通过时间、GTD 和场景三个维度降低选择成本，让行动更快发生。</p>
+
+        <div class="hero__meta">
+            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="最新版本" data-en="Latest version">最新版本</span><strong class="hero__meta-value" id="meta-version">1.2.1</strong></span>
+            <span class="hero__meta-sep" aria-hidden="true"></span>
+            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="插件市场" data-en="Community plugins">插件市场</span><strong class="hero__meta-value hero__meta-value--ok" data-zh="已上架" data-en="Listed">已上架</strong></span>
+            <span class="hero__meta-sep" aria-hidden="true"></span>
+            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="软件协议" data-en="License">软件协议</span><strong class="hero__meta-value">0BSD</strong></span>
+            <span class="hero__meta-sep" aria-hidden="true"></span>
+            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="下载次数" data-en="Downloads">下载次数</span><strong class="hero__meta-value" id="meta-downloads">1487</strong></span>
+        </div>
 
         <div class="btn-row" data-page-node-id="sN6B2Z4ARZwBCLWXGMQ2Fj">
             <a href="https://github.com/ichris007/taskflow" target="_blank" rel="noopener" class="btn btn--primary" data-page-node-id="qRx45YezYpRXGoY4bz1qZk">
@@ -578,6 +590,14 @@
         <h2 class="h2" data-zh="安装指南" data-en="Install Guide" data-page-node-id="ICF2xEifduoIRpjLi1VTPg">安装指南</h2>
         <p class="lead mb-8" data-zh="TaskFlow 已上架 Obsidian 官方社区插件中心，推荐直接在 Obsidian 内搜索安装；如果你想抢先体验最新版本，也可以用 BRAT 或手动安装。" data-en="TaskFlow is now on the official Obsidian community plugin directory — the recommended way is to search and install it inside Obsidian. Prefer the newest builds? Use BRAT or install manually." data-page-node-id="Ywq9NtrSMAse1NBT0mpDRH">TaskFlow 已上架 Obsidian 官方社区插件中心，推荐直接在 Obsidian 内搜索安装；如果你想抢先体验最新版本，也可以用 BRAT 或手动安装。</p>
 
+        <div class="install-tabs" data-install-tabs>
+            <div class="install-tabs__nav" role="tablist" aria-label="安装方式 / Install methods">
+                <button type="button" class="install-tab is-active" role="tab" id="tab-install-1" aria-controls="panel-install-1" aria-selected="true" data-tab="panel-install-1" data-zh="方式一 · 推荐" data-en="Method 1 · Recommended">方式一 · 推荐</button>
+                <button type="button" class="install-tab" role="tab" id="tab-install-2" aria-controls="panel-install-2" aria-selected="false" data-tab="panel-install-2" data-zh="方式二 · BRAT" data-en="Method 2 · BRAT">方式二 · BRAT</button>
+                <button type="button" class="install-tab" role="tab" id="tab-install-3" aria-controls="panel-install-3" aria-selected="false" data-tab="panel-install-3" data-zh="方式三 · 手动" data-en="Method 3 · Manual">方式三 · 手动</button>
+            </div>
+
+            <div class="install-tabs__panel is-active" role="tabpanel" id="panel-install-1" aria-labelledby="tab-install-1">
         <!-- 方式一：社区插件中心 -->
         <div class="card mb-8">
             <span class="method-tag method-tag--hot" data-zh="方式一 · 推荐" data-en="Method 1 · Recommended">方式一 · 推荐</span>
@@ -611,8 +631,9 @@
             <div class="tree"><a href="https://obsidian.md/plugins?id=taskflow" target="_blank" rel="noopener">https://obsidian.md/plugins?id=taskflow</a></div>
             <p class="note" data-zh="社区插件中心会随新版本发布推送更新提醒；也可以在网页端打开上面的插件主页查看版本与更新说明。" data-en="The directory notifies you when a new version ships. You can also open the plugin page above to check versions and release notes.">社区插件中心会随新版本发布推送更新提醒；也可以在网页端打开上面的插件主页查看版本与更新说明。</p>
         </div>
+            </div>
 
-        <div class="grid-2" data-page-node-id="jeDrCgIf2eKfrEm3w91Ro3">
+            <div class="install-tabs__panel" role="tabpanel" id="panel-install-2" aria-labelledby="tab-install-2" hidden>
             <!-- BRAT -->
             <div class="card" data-page-node-id="0rskt3DpfEzLY7uEW0Xz43">
                 <span class="method-tag" data-zh="方式二" data-en="Method 2" data-page-node-id="bXnXatzyyiAyQZ8pzNLVAL">方式二</span>
@@ -646,7 +667,9 @@
 
                 <p class="note" data-zh="之后每当仓库有新版本发布，BRAT 会自动提示或帮你更新，无需手动操作。" data-en="Whenever a new release ships, BRAT notifies you or updates automatically — no manual work." data-page-node-id="1AZ9I4f4xFzun3TMIsChNG">之后每当仓库有新版本发布，BRAT 会自动提示或帮你更新，无需手动操作。</p>
             </div>
+            </div>
 
+            <div class="install-tabs__panel" role="tabpanel" id="panel-install-3" aria-labelledby="tab-install-3" hidden>
             <!-- 手动 -->
             <div class="card" data-page-node-id="OuTspPTG0cFsSqAzxeGGif">
                 <span class="method-tag" data-zh="方式三" data-en="Method 3" data-page-node-id="jz6OhgwBV3qmnnG6lDhBNM">方式三</span>
@@ -686,6 +709,7 @@
                     </div>
                 </div>
             </div>
+            </div>
         </div>
     </div>
 </section>
@@ -723,9 +747,28 @@
             <a href="https://github.com/ichris007/taskflow" target="_blank" rel="noopener" data-page-node-id="YjzZyvmBTTMPBhYoltszAp">GitHub</a>
             <span data-page-node-id="c1yW0k6r9ELDHLoHKNYnx6"> • </span>
             <a href="https://lifein.vip" target="_blank" rel="noopener" data-page-node-id="RH3HkPkE5QugAWXB6buJED">LifeIn VIP</a>
+            <span> • </span>
+            <button type="button" class="qr-link" data-qr="dialog-community" data-zh="交流群" data-en="Community">交流群</button>
+            <span> • </span>
+            <button type="button" class="qr-link" data-qr="dialog-donate" data-zh="支持作者" data-en="Support">支持作者</button>
         </div>
     </div>
 </footer>
+
+<!-- 二维码弹窗：交流群 / 支持作者 -->
+<dialog id="dialog-community" class="qr-dialog" aria-labelledby="dialog-community-title">
+    <button type="button" class="qr-dialog__close" aria-label="关闭" data-zh="关闭" data-en="Close">关闭</button>
+    <h2 id="dialog-community-title" data-zh="加入交流群" data-en="Join the Community">加入交流群</h2>
+    <p data-zh="扫码加入交流群，一起交流 Obsidian 与效率工具" data-en="Scan to join the community and talk about Obsidian and productivity">扫码加入交流群，一起交流 Obsidian 与效率工具</p>
+    <img class="qr-dialog__img" loading="lazy" src="../assets/wechat-qr.webp" alt="交流群二维码" width="820" height="961">
+</dialog>
+
+<dialog id="dialog-donate" class="qr-dialog" aria-labelledby="dialog-donate-title">
+    <button type="button" class="qr-dialog__close" aria-label="关闭" data-zh="关闭" data-en="Close">关闭</button>
+    <h2 id="dialog-donate-title" data-zh="支持作者" data-en="Support the Author">支持作者</h2>
+    <p data-zh="如果这个项目帮到了你，可以扫码请作者喝杯咖啡" data-en="If this project helps you, scan to buy the author a coffee">如果这个项目帮到了你，可以扫码请作者喝杯咖啡</p>
+    <img class="qr-dialog__img" loading="lazy" src="../assets/wechat_donate.webp" alt="支持作者二维码" width="937" height="937">
+</dialog>
 
 <script>
     // 主题切换
@@ -762,6 +805,59 @@
             el.setAttribute('href', currentLang === 'ZH' ? el.getAttribute('data-zh-href') : el.getAttribute('data-en-href'));
         });
     });
+
+    // 安装方式 Tab 切换
+    document.querySelectorAll('[data-install-tabs]').forEach(function (root) {
+        var tabs = root.querySelectorAll('.install-tab');
+        var panels = root.querySelectorAll('.install-tabs__panel');
+        function activate(tab) {
+            tabs.forEach(function (t) {
+                var on = t === tab;
+                t.classList.toggle('is-active', on);
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            panels.forEach(function (p) {
+                var on = p.id === tab.getAttribute('data-tab');
+                p.classList.toggle('is-active', on);
+                p.hidden = !on;
+            });
+        }
+        tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () { activate(tab); });
+        });
+    });
+
+    // 二维码弹窗：交流群 / 支持作者（顶部与底部导航共用）
+    document.querySelectorAll('[data-qr]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var dlg = document.getElementById(btn.getAttribute('data-qr'));
+            if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+        });
+    });
+    document.querySelectorAll('.qr-dialog').forEach(function (dlg) {
+        var closeBtn = dlg.querySelector('.qr-dialog__close');
+        if (closeBtn) closeBtn.addEventListener('click', function () { dlg.close(); });
+        dlg.addEventListener('click', function (e) {
+            if (e.target !== dlg) return;
+            var r = dlg.getBoundingClientRect();
+            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+                dlg.close();
+            }
+        });
+    });
+
+    // 版本号自动更新：读取 GitHub 最新 Release 的 tag（失败则保留页面静态值）
+    (function () {
+        var el = document.getElementById('meta-version');
+        if (!el || !window.fetch) return;
+        fetch('https://api.github.com/repos/ichris007/taskflow/releases/latest')
+            .then(function (resp) { return resp.ok ? resp.json() : null; })
+            .then(function (data) {
+                var tag = data && data.tag_name;
+                if (tag && /^v?\d/.test(tag)) el.textContent = tag.replace(/^v/, '');
+            })
+            .catch(function () { /* 网络失败时保留静态版本号 */ });
+    })();
 </script>
 
 

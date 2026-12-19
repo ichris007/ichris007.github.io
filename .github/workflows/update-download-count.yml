@@ -1,0 +1,102 @@
+name: Update Line Actions download count
+
+# 每天北京时间 08:00（UTC 00:00）抓取 Obsidian 官网的插件下载数，
+# 写回独立页面并重新部署。数字与官网插件页显示完全一致。
+# 不修改源码仓库里的 index.html，本地文件不受影响、无冲突。
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache dependencies
+        uses: actions/cache@v5
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+      # v5 起插件需在构建前安装（npm 源插件已随 package.json 安装，
+      # 此步骤负责解析配置并链接本地/git 源插件）
+      - name: Cache Quartz plugins
+        uses: actions/cache@v5
+        with:
+          path: .quartz/plugins
+          key: ${{ runner.os }}-plugins-${{ hashFiles('quartz.lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-plugins-
+
+      # 关键步骤：从 Obsidian 官方目录接口读取真实下载数，
+      # 替换页面里 <strong id="meta-downloads"> 的内容。
+      # 服务端请求不受浏览器跨域限制，因此能拿到与官网一致的 245（或后续真实值）。
+      - name: Fetch real download count and patch page
+        id: dlcount
+        run: |
+          set -euo pipefail
+          FILE="web/line-actions/index.html"
+          API="https://community.obsidian.md/api/v1/plugins/line-actions"
+
+          COUNT="$(curl -fsSL --retry 3 "$API" | python3 -c 'import sys,json; print(int(json.load(sys.stdin)["downloads"]))')"
+          if ! [[ "$COUNT" =~ ^[0-9]+$ ]]; then
+            echo "Unexpected download count: $COUNT" >&2
+            exit 1
+          fi
+          echo "官网下载数: $COUNT"
+
+          python3 - "$FILE" "$COUNT" <<'PY'
+          import sys, re, pathlib
+          path, count = pathlib.Path(sys.argv[1]), sys.argv[2]
+          text = path.read_text(encoding="utf-8")
+          # 只替换 id="meta-downloads" 那个 strong 标签内的数字，保留其它内容
+          pattern = r'(<strong[^>]*\bid="meta-downloads"[^>]*>)[0-9]+(</strong>)'
+          updated, n = re.subn(pattern, lambda m: m.group(1) + count + m.group(2), text, count=1)
+          if n != 1:
+              raise SystemExit("Failed to locate #meta-downloads in index.html")
+          path.write_text(updated, encoding="utf-8")
+          print("已写入页面下载数:", count)
+          PY
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: Install Dependencies
+        run: npm ci
+      - name: Install Quartz plugins
+        run: npx quartz plugin install
+      - name: Build Quartz
+        run: npx quartz build
+      - name: Copy standalone web apps
+        run: |
+          cp -R web/* public/
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: update-and-deploy
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
