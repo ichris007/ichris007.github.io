@@ -28949,7 +28949,7 @@
   });
 
   // src/icons.generated.js
-  var ICONS = { "align-left": '<path d="M15 12H3" />\n  <path d="M17 18H3" />\n  <path d="M21 6H3" />', "arrow-down": '<path d="M12 5v14" />\n  <path d="m19 12-7 7-7-7" />', "arrow-down-to-line": '<path d="M12 17V3" />\n  <path d="m6 11 6 6 6-6" />\n  <path d="M19 21H5" />', "arrow-left": '<path d="m12 19-7-7 7-7" />\n  <path d="M19 12H5" />', "arrow-left-from-line": '<path d="m9 6-6 6 6 6" />\n  <path d="M3 12h14" />\n  <path d="M21 19V5" />', "arrow-left-to-line": '<path d="M3 19V5" />\n  <path d="m13 6-6 6 6 6" />\n  <path d="M7 12h14" />', "arrow-right-from-line": '<path d="M3 5v14" />\n  <path d="M21 12H7" />\n  <path d="m15 18 6-6-6-6" />', "arrow-up": '<path d="m5 12 7-7 7 7" />\n  <path d="M12 19V5" />', "arrow-up-to-line": '<path d="M5 3h14" />\n  <path d="m18 13-6-6-6 6" />\n  <path d="M12 7v14" />', "bold": '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />', "bug": '<path d="m8 2 1.88 1.88" />\n  <path d="M14.12 3.88 16 2" />\n  <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />\n  <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />\n  <path d="M12 20v-9" />\n  <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />\n  <path d="M6 13H2" />\n  <path d="M3 21c0-2.1 1.7-3.9 3.8-4" />\n  <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" />\n  <path d="M22 13h-4" />\n  <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" />', "calendar-days": '<path d="M8 2v4" />\n  <path d="M16 2v4" />\n  <rect width="18" height="18" x="3" y="4" rx="2" />\n  <path d="M3 10h18" />\n  <path d="M8 14h.01" />\n  <path d="M12 14h.01" />\n  <path d="M16 14h.01" />\n  <path d="M8 18h.01" />\n  <path d="M12 18h.01" />\n  <path d="M16 18h.01" />', "cat": '<path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z" />\n  <path d="M8 14v.5" />\n  <path d="M16 14v.5" />\n  <path d="M11.25 16.25h1.5L12 17l-.75-.75Z" />', "check": '<path d="M20 6 9 17l-5-5" />', "chevron-down": '<path d="m6 9 6 6 6-6" />', "chevron-left": '<path d="m15 18-6-6 6-6" />', "chevron-right": '<path d="m9 18 6-6-6-6" />', "chevron-up": '<path d="m18 15-6-6-6 6" />', "chevrons-down": '<path d="m7 6 5 5 5-5" />\n  <path d="m7 13 5 5 5-5" />', "chevrons-up": '<path d="m17 11-5-5-5 5" />\n  <path d="m17 18-5-5-5 5" />', "circle-check": '<circle cx="12" cy="12" r="10" />\n  <path d="m9 12 2 2 4-4" />', "clipboard-list": '<rect width="8" height="4" x="8" y="2" rx="1" ry="1" />\n  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />\n  <path d="M12 11h4" />\n  <path d="M12 16h4" />\n  <path d="M8 11h.01" />\n  <path d="M8 16h.01" />', "clipboard-pen-line": '<rect width="8" height="4" x="8" y="2" rx="1" />\n  <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.5" />\n  <path d="M16 4h2a2 2 0 0 1 1.73 1" />\n  <path d="M8 18h1" />\n  <path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />', "clock": '<circle cx="12" cy="12" r="10" />\n  <polyline points="12 6 12 12 16 14" />', "code": '<polyline points="16 18 22 12 16 6" />\n  <polyline points="8 6 2 12 8 18" />', "command": '<path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />', "copy": '<rect width="14" height="14" x="8" y="8" rx="2" ry="2" />\n  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />', "corner-down-left": '<polyline points="9 10 4 15 9 20" />\n  <path d="M20 4v7a4 4 0 0 1-4 4H4" />', "delete": '<path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z" />\n  <path d="m12 9 6 6" />\n  <path d="m18 9-6 6" />', "ellipsis": '<circle cx="12" cy="12" r="1" />\n  <circle cx="19" cy="12" r="1" />\n  <circle cx="5" cy="12" r="1" />', "eraser": '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />\n  <path d="M22 21H7" />\n  <path d="m5 11 9 9" />', "external-link": '<path d="M15 3h6v6" />\n  <path d="M10 14 21 3" />\n  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />', "eye": '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />\n  <circle cx="12" cy="12" r="3" />', "eye-off": '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />\n  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />\n  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />\n  <path d="m2 2 20 20" />', "file-text": '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />\n  <path d="M14 2v4a2 2 0 0 0 2 2h4" />\n  <path d="M10 9H8" />\n  <path d="M16 13H8" />\n  <path d="M16 17H8" />', "flame": '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />', "github": '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />\n  <path d="M9 18c-4.51 2-5-2-7-2" />', "grip-vertical": '<circle cx="9" cy="12" r="1" />\n  <circle cx="9" cy="5" r="1" />\n  <circle cx="9" cy="19" r="1" />\n  <circle cx="15" cy="12" r="1" />\n  <circle cx="15" cy="5" r="1" />\n  <circle cx="15" cy="19" r="1" />', "heading-1": '<path d="M4 12h8" />\n  <path d="M4 18V6" />\n  <path d="M12 18V6" />\n  <path d="m17 12 3-2v8" />', "heading-2": '<path d="M4 12h8" />\n  <path d="M4 18V6" />\n  <path d="M12 18V6" />\n  <path d="M21 18h-4c0-4 4-3 4-6 0-1.5-2-2.5-4-1" />', "heading-3": '<path d="M4 12h8" />\n  <path d="M4 18V6" />\n  <path d="M12 18V6" />\n  <path d="M17.5 10.5c1.7-1 3.5 0 3.5 1.5a2 2 0 0 1-2 2" />\n  <path d="M17 17.5c2 1.5 4 .3 4-1.5a2 2 0 0 0-2-2" />', "heading-4": '<path d="M12 18V6" />\n  <path d="M17 10v3a1 1 0 0 0 1 1h3" />\n  <path d="M21 10v8" />\n  <path d="M4 12h8" />\n  <path d="M4 18V6" />', "heading-5": '<path d="M4 12h8" />\n  <path d="M4 18V6" />\n  <path d="M12 18V6" />\n  <path d="M17 13v-3h4" />\n  <path d="M17 17.7c.4.2.8.3 1.3.3 1.5 0 2.7-1.1 2.7-2.5S19.8 13 18.3 13H17" />', "heading-6": '<path d="M4 12h8" />\n  <path d="M4 18V6" />\n  <path d="M12 18V6" />\n  <circle cx="19" cy="16" r="2" />\n  <path d="M20 10c-2 2-3 3.5-3 6" />', "highlighter": '<path d="m9 11-6 6v3h9l3-3" />\n  <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />', "image": '<rect width="18" height="18" x="3" y="3" rx="2" ry="2" />\n  <circle cx="9" cy="9" r="2" />\n  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />', "image-plus": '<path d="M16 5h6" />\n  <path d="M19 2v6" />\n  <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />\n  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />\n  <circle cx="9" cy="9" r="2" />', "indent-decrease": '<path d="M21 12H11" />\n  <path d="M21 18H11" />\n  <path d="M21 6H11" />\n  <path d="m7 8-4 4 4 4" />', "indent-increase": '<path d="M21 12H11" />\n  <path d="M21 18H11" />\n  <path d="M21 6H11" />\n  <path d="m3 8 4 4-4 4" />', "info": '<circle cx="12" cy="12" r="10" />\n  <path d="M12 16v-4" />\n  <path d="M12 8h.01" />', "italic": '<line x1="19" x2="10" y1="4" y2="4" />\n  <line x1="14" x2="5" y1="20" y2="20" />\n  <line x1="15" x2="9" y1="4" y2="20" />', "lightbulb": '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />\n  <path d="M9 18h6" />\n  <path d="M10 22h4" />', "link": '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />\n  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />', "link-2": '<path d="M9 17H7A5 5 0 0 1 7 7h2" />\n  <path d="M15 7h2a5 5 0 1 1 0 10h-2" />\n  <line x1="8" x2="16" y1="12" y2="12" />', "list": '<path d="M3 12h.01" />\n  <path d="M3 18h.01" />\n  <path d="M3 6h.01" />\n  <path d="M8 12h13" />\n  <path d="M8 18h13" />\n  <path d="M8 6h13" />', "list-checks": '<path d="m3 17 2 2 4-4" />\n  <path d="m3 7 2 2 4-4" />\n  <path d="M13 6h8" />\n  <path d="M13 12h8" />\n  <path d="M13 18h8" />', "list-ordered": '<path d="M10 12h11" />\n  <path d="M10 18h11" />\n  <path d="M10 6h11" />\n  <path d="M4 10h2" />\n  <path d="M4 6h1v4" />\n  <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />', "list-x": '<path d="M11 12H3" />\n  <path d="M16 6H3" />\n  <path d="M16 18H3" />\n  <path d="m19 10-4 4" />\n  <path d="m15 10 4 4" />', "maximize-2": '<polyline points="15 3 21 3 21 9" />\n  <polyline points="9 21 3 21 3 15" />\n  <line x1="21" x2="14" y1="3" y2="10" />\n  <line x1="3" x2="10" y1="21" y2="14" />', "message-square": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />', "message-square-quote": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />\n  <path d="M8 12a2 2 0 0 0 2-2V8H8" />\n  <path d="M14 12a2 2 0 0 0 2-2V8h-2" />', "minus": '<path d="M5 12h14" />', "move": '<path d="M12 2v20" />\n  <path d="m15 19-3 3-3-3" />\n  <path d="m19 9 3 3-3 3" />\n  <path d="M2 12h20" />\n  <path d="m5 9-3 3 3 3" />\n  <path d="m9 5 3-3 3 3" />', "move-left": '<path d="M6 8L2 12L6 16" />\n  <path d="M2 12H22" />', "move-right": '<path d="M18 8L22 12L18 16" />\n  <path d="M2 12H22" />', "pencil": '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />\n  <path d="m15 5 4 4" />', "percent": '<line x1="19" x2="5" y1="5" y2="19" />\n  <circle cx="6.5" cy="6.5" r="2.5" />\n  <circle cx="17.5" cy="17.5" r="2.5" />', "pilcrow": '<path d="M13 4v16" />\n  <path d="M17 4v16" />\n  <path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13" />', "plus": '<path d="M5 12h14" />\n  <path d="M12 5v14" />', "quote": '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />\n  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />', "redo": '<path d="M21 7v6h-6" />\n  <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7" />', "remove-formatting": '<path d="M4 7V4h16v3" />\n  <path d="M5 20h6" />\n  <path d="M13 4 8 20" />\n  <path d="m15 15 5 5" />\n  <path d="m20 15-5 5" />', "rotate-ccw": '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />\n  <path d="M3 3v5h5" />', "scissors": '<circle cx="6" cy="6" r="3" />\n  <path d="M8.12 8.12 12 12" />\n  <path d="M20 4 8.12 15.88" />\n  <circle cx="6" cy="18" r="3" />\n  <path d="M14.8 14.8 20 20" />', "scroll": '<path d="M19 17V5a2 2 0 0 0-2-2H4" />\n  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />', "search": '<circle cx="11" cy="11" r="8" />\n  <path d="m21 21-4.3-4.3" />', "settings": '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />\n  <circle cx="12" cy="12" r="3" />', "sigma": '<path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" />', "square-code": '<path d="M10 9.5 8 12l2 2.5" />\n  <path d="m14 9.5 2 2.5-2 2.5" />\n  <rect width="18" height="18" x="3" y="3" rx="2" />', "strikethrough": '<path d="M16 4H9a3 3 0 0 0-2.83 4" />\n  <path d="M14 12a4 4 0 0 1 0 8H6" />\n  <line x1="4" x2="20" y1="12" y2="12" />', "table": '<path d="M12 3v18" />\n  <rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M3 9h18" />\n  <path d="M3 15h18" />', "tag": '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />\n  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />', "terminal": '<polyline points="4 17 10 11 4 5" />\n  <line x1="12" x2="20" y1="19" y2="19" />', "text": '<path d="M15 18H3" />\n  <path d="M17 6H3" />\n  <path d="M21 12H3" />', "text-cursor-input": '<path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6" />\n  <path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" />\n  <path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" />\n  <path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1" />\n  <path d="M9 6v12" />', "text-quote": '<path d="M17 6H3" />\n  <path d="M21 12H8" />\n  <path d="M21 18H8" />\n  <path d="M3 12v6" />', "trash": '<path d="M3 6h18" />\n  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />\n  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />', "trash-2": '<path d="M3 6h18" />\n  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />\n  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />\n  <line x1="10" x2="10" y1="11" y2="17" />\n  <line x1="14" x2="14" y1="11" y2="17" />', "type": '<polyline points="4 7 4 4 20 4 20 7" />\n  <line x1="9" x2="15" y1="20" y2="20" />\n  <line x1="12" x2="12" y1="4" y2="20" />', "undo": '<path d="M3 7v6h6" />\n  <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />', "x": '<path d="M18 6 6 18" />\n  <path d="m6 6 12 12" />', "zap": '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />' };
+  var ICONS = { "align-left": '<path d="M15 12H3" />\n  <path d="M17 18H3" />\n  <path d="M21 6H3" />', "arrow-down": '<path d="M12 5v14" />\n  <path d="m19 12-7 7-7-7" />', "arrow-down-to-line": '<path d="M12 17V3" />\n  <path d="m6 11 6 6 6-6" />\n  <path d="M19 21H5" />', "arrow-left": '<path d="m12 19-7-7 7-7" />\n  <path d="M19 12H5" />', "arrow-left-from-line": '<path d="m9 6-6 6 6 6" />\n  <path d="M3 12h14" />\n  <path d="M21 19V5" />', "arrow-left-to-line": '<path d="M3 19V5" />\n  <path d="m13 6-6 6 6 6" />\n  <path d="M7 12h14" />', "arrow-right-from-line": '<path d="M3 5v14" />\n  <path d="M21 12H7" />\n  <path d="m15 18 6-6-6-6" />', "arrow-up": '<path d="m5 12 7-7 7 7" />\n  <path d="M12 19V5" />', "arrow-up-to-line": '<path d="M5 3h14" />\n  <path d="m18 13-6-6-6 6" />\n  <path d="M12 7v14" />', "bold": '<path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" />', "bug": '<path d="m8 2 1.88 1.88" />\n  <path d="M14.12 3.88 16 2" />\n  <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />\n  <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />\n  <path d="M12 20v-9" />\n  <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />\n  <path d="M6 13H2" />\n  <path d="M3 21c0-2.1 1.7-3.9 3.8-4" />\n  <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" />\n  <path d="M22 13h-4" />\n  <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" />', "calendar-days": '<path d="M8 2v4" />\n  <path d="M16 2v4" />\n  <rect width="18" height="18" x="3" y="4" rx="2" />\n  <path d="M3 10h18" />\n  <path d="M8 14h.01" />\n  <path d="M12 14h.01" />\n  <path d="M16 14h.01" />\n  <path d="M8 18h.01" />\n  <path d="M12 18h.01" />\n  <path d="M16 18h.01" />', "cat": '<path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z" />\n  <path d="M8 14v.5" />\n  <path d="M16 14v.5" />\n  <path d="M11.25 16.25h1.5L12 17l-.75-.75Z" />', "check": '<path d="M20 6 9 17l-5-5" />', "chevron-down": '<path d="m6 9 6 6 6-6" />', "chevron-left": '<path d="m15 18-6-6 6-6" />', "chevron-right": '<path d="m9 18 6-6-6-6" />', "chevron-up": '<path d="m18 15-6-6-6 6" />', "chevrons-down": '<path d="m7 6 5 5 5-5" />\n  <path d="m7 13 5 5 5-5" />', "chevrons-up": '<path d="m17 11-5-5-5 5" />\n  <path d="m17 18-5-5-5 5" />', "circle-check": '<circle cx="12" cy="12" r="10" />\n  <path d="m9 12 2 2 4-4" />', "clipboard-list": '<rect width="8" height="4" x="8" y="2" rx="1" ry="1" />\n  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />\n  <path d="M12 11h4" />\n  <path d="M12 16h4" />\n  <path d="M8 11h.01" />\n  <path d="M8 16h.01" />', "clipboard-pen-line": '<rect width="8" height="4" x="8" y="2" rx="1" />\n  <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.5" />\n  <path d="M16 4h2a2 2 0 0 1 1.73 1" />\n  <path d="M8 18h1" />\n  <path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />', "clock": '<circle cx="12" cy="12" r="10" />\n  <polyline points="12 6 12 12 16 14" />', "code": '<polyline points="16 18 22 12 16 6" />\n  <polyline points="8 6 2 12 8 18" />', "command": '<path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />', "copy": '<rect width="14" height="14" x="8" y="8" rx="2" ry="2" />\n  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />', "corner-down-left": '<polyline points="9 10 4 15 9 20" />\n  <path d="M20 4v7a4 4 0 0 1-4 4H4" />', "delete": '<path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z" />\n  <path d="m12 9 6 6" />\n  <path d="m18 9-6 6" />', "ellipsis": '<circle cx="12" cy="12" r="1" />\n  <circle cx="19" cy="12" r="1" />\n  <circle cx="5" cy="12" r="1" />', "eraser": '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />\n  <path d="M22 21H7" />\n  <path d="m5 11 9 9" />', "external-link": '<path d="M15 3h6v6" />\n  <path d="M10 14 21 3" />\n  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />', "eye": '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />\n  <circle cx="12" cy="12" r="3" />', "eye-off": '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />\n  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />\n  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />\n  <path d="m2 2 20 20" />', "file-text": '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />\n  <path d="M14 2v4a2 2 0 0 0 2 2h4" />\n  <path d="M10 9H8" />\n  <path d="M16 13H8" />\n  <path d="M16 17H8" />', "flame": '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />', "github": '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />\n  <path d="M9 18c-4.51 2-5-2-7-2" />', "grip-vertical": '<circle cx="9" cy="12" r="1" />\n  <circle cx="9" cy="5" r="1" />\n  <circle cx="9" cy="19" r="1" />\n  <circle cx="15" cy="12" r="1" />\n  <circle cx="15" cy="5" r="1" />\n  <circle cx="15" cy="19" r="1" />', "heading-1": '<path d="M4 12h8" />\n  <path d="M4 18V6" />\n  <path d="M12 18V6" />\n  <path d="m17 12 3-2v8" />', "heading-2": '<path d="M4 12h8" />\n  <path d="M4 18V6" />\n  <path d="M12 18V6" />\n  <path d="M21 18h-4c0-4 4-3 4-6 0-1.5-2-2.5-4-1" />', "heading-3": '<path d="M4 12h8" />\n  <path d="M4 18V6" />\n  <path d="M12 18V6" />\n  <path d="M17.5 10.5c1.7-1 3.5 0 3.5 1.5a2 2 0 0 1-2 2" />\n  <path d="M17 17.5c2 1.5 4 .3 4-1.5a2 2 0 0 0-2-2" />', "heading-4": '<path d="M12 18V6" />\n  <path d="M17 10v3a1 1 0 0 0 1 1h3" />\n  <path d="M21 10v8" />\n  <path d="M4 12h8" />\n  <path d="M4 18V6" />', "heading-5": '<path d="M4 12h8" />\n  <path d="M4 18V6" />\n  <path d="M12 18V6" />\n  <path d="M17 13v-3h4" />\n  <path d="M17 17.7c.4.2.8.3 1.3.3 1.5 0 2.7-1.1 2.7-2.5S19.8 13 18.3 13H17" />', "heading-6": '<path d="M4 12h8" />\n  <path d="M4 18V6" />\n  <path d="M12 18V6" />\n  <circle cx="19" cy="16" r="2" />\n  <path d="M20 10c-2 2-3 3.5-3 6" />', "highlighter": '<path d="m9 11-6 6v3h9l3-3" />\n  <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />', "image": '<rect width="18" height="18" x="3" y="3" rx="2" ry="2" />\n  <circle cx="9" cy="9" r="2" />\n  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />', "image-plus": '<path d="M16 5h6" />\n  <path d="M19 2v6" />\n  <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />\n  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />\n  <circle cx="9" cy="9" r="2" />', "indent-decrease": '<path d="M21 12H11" />\n  <path d="M21 18H11" />\n  <path d="M21 6H11" />\n  <path d="m7 8-4 4 4 4" />', "indent-increase": '<path d="M21 12H11" />\n  <path d="M21 18H11" />\n  <path d="M21 6H11" />\n  <path d="m3 8 4 4-4 4" />', "info": '<circle cx="12" cy="12" r="10" />\n  <path d="M12 16v-4" />\n  <path d="M12 8h.01" />', "italic": '<line x1="19" x2="10" y1="4" y2="4" />\n  <line x1="14" x2="5" y1="20" y2="20" />\n  <line x1="15" x2="9" y1="4" y2="20" />', "lightbulb": '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />\n  <path d="M9 18h6" />\n  <path d="M10 22h4" />', "link": '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />\n  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />', "link-2": '<path d="M9 17H7A5 5 0 0 1 7 7h2" />\n  <path d="M15 7h2a5 5 0 1 1 0 10h-2" />\n  <line x1="8" x2="16" y1="12" y2="12" />', "list": '<path d="M3 12h.01" />\n  <path d="M3 18h.01" />\n  <path d="M3 6h.01" />\n  <path d="M8 12h13" />\n  <path d="M8 18h13" />\n  <path d="M8 6h13" />', "list-checks": '<path d="m3 17 2 2 4-4" />\n  <path d="m3 7 2 2 4-4" />\n  <path d="M13 6h8" />\n  <path d="M13 12h8" />\n  <path d="M13 18h8" />', "list-ordered": '<path d="M10 12h11" />\n  <path d="M10 18h11" />\n  <path d="M10 6h11" />\n  <path d="M4 10h2" />\n  <path d="M4 6h1v4" />\n  <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />', "list-x": '<path d="M11 12H3" />\n  <path d="M16 6H3" />\n  <path d="M16 18H3" />\n  <path d="m19 10-4 4" />\n  <path d="m15 10 4 4" />', "maximize-2": '<polyline points="15 3 21 3 21 9" />\n  <polyline points="9 21 3 21 3 15" />\n  <line x1="21" x2="14" y1="3" y2="10" />\n  <line x1="3" x2="10" y1="21" y2="14" />', "message-square": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />', "message-square-quote": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />\n  <path d="M8 12a2 2 0 0 0 2-2V8H8" />\n  <path d="M14 12a2 2 0 0 0 2-2V8h-2" />', "minus": '<path d="M5 12h14" />', "move": '<path d="M12 2v20" />\n  <path d="m15 19-3 3-3-3" />\n  <path d="m19 9 3 3-3 3" />\n  <path d="M2 12h20" />\n  <path d="m5 9-3 3 3 3" />\n  <path d="m9 5 3-3 3 3" />', "move-left": '<path d="M6 8L2 12L6 16" />\n  <path d="M2 12H22" />', "move-right": '<path d="M18 8L22 12L18 16" />\n  <path d="M2 12H22" />', "option": '<path d="M3 3h6l6 18h6" />\n  <path d="M14 3h7" />', "pencil": '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />\n  <path d="m15 5 4 4" />', "percent": '<line x1="19" x2="5" y1="5" y2="19" />\n  <circle cx="6.5" cy="6.5" r="2.5" />\n  <circle cx="17.5" cy="17.5" r="2.5" />', "pilcrow": '<path d="M13 4v16" />\n  <path d="M17 4v16" />\n  <path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13" />', "pin": '<path d="M12 17v5" />\n  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />', "pin-off": '<path d="M12 17v5" />\n  <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />\n  <path d="m2 2 20 20" />\n  <path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11" />', "plus": '<path d="M5 12h14" />\n  <path d="M12 5v14" />', "quote": '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />\n  <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />', "redo": '<path d="M21 7v6h-6" />\n  <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7" />', "remove-formatting": '<path d="M4 7V4h16v3" />\n  <path d="M5 20h6" />\n  <path d="M13 4 8 20" />\n  <path d="m15 15 5 5" />\n  <path d="m20 15-5 5" />', "rotate-ccw": '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />\n  <path d="M3 3v5h5" />', "scissors": '<circle cx="6" cy="6" r="3" />\n  <path d="M8.12 8.12 12 12" />\n  <path d="M20 4 8.12 15.88" />\n  <circle cx="6" cy="18" r="3" />\n  <path d="M14.8 14.8 20 20" />', "scroll": '<path d="M19 17V5a2 2 0 0 0-2-2H4" />\n  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />', "search": '<circle cx="11" cy="11" r="8" />\n  <path d="m21 21-4.3-4.3" />', "settings": '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />\n  <circle cx="12" cy="12" r="3" />', "sigma": '<path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" />', "square-code": '<path d="M10 9.5 8 12l2 2.5" />\n  <path d="m14 9.5 2 2.5-2 2.5" />\n  <rect width="18" height="18" x="3" y="3" rx="2" />', "strikethrough": '<path d="M16 4H9a3 3 0 0 0-2.83 4" />\n  <path d="M14 12a4 4 0 0 1 0 8H6" />\n  <line x1="4" x2="20" y1="12" y2="12" />', "table": '<path d="M12 3v18" />\n  <rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M3 9h18" />\n  <path d="M3 15h18" />', "tag": '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />\n  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />', "terminal": '<polyline points="4 17 10 11 4 5" />\n  <line x1="12" x2="20" y1="19" y2="19" />', "text": '<path d="M15 18H3" />\n  <path d="M17 6H3" />\n  <path d="M21 12H3" />', "text-cursor-input": '<path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6" />\n  <path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" />\n  <path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" />\n  <path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1" />\n  <path d="M9 6v12" />', "text-quote": '<path d="M17 6H3" />\n  <path d="M21 12H8" />\n  <path d="M21 18H8" />\n  <path d="M3 12v6" />', "trash": '<path d="M3 6h18" />\n  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />\n  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />', "trash-2": '<path d="M3 6h18" />\n  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />\n  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />\n  <line x1="10" x2="10" y1="11" y2="17" />\n  <line x1="14" x2="14" y1="11" y2="17" />', "type": '<polyline points="4 7 4 4 20 4 20 7" />\n  <line x1="9" x2="15" y1="20" y2="20" />\n  <line x1="12" x2="12" y1="4" y2="20" />', "undo": '<path d="M3 7v6h6" />\n  <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />', "x": '<path d="M18 6 6 18" />\n  <path d="m6 6 12 12" />', "zap": '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />' };
 
   // src/live-preview.js
   var CALLOUT_ICON = {
@@ -29786,7 +29786,13 @@
     zh: {
       docTitle: "Line Actions \xB7 \u5728\u7EBF\u6F14\u793A",
       metaDesc: "Line Actions \u7684\u6D4F\u89C8\u5668\u5728\u7EBF\u6F14\u793A\uFF1A\u884C\u9996\u5DE5\u5177\u680F\u3001\u9009\u533A\u5DE5\u5177\u680F\u3001\u591A\u884C\u5757\u64CD\u4F5C\u3002",
-      sidebarSub: "\u5728\u7EBF\u6F14\u793A \xB7 v0.6.1",
+      sidebarSub: "\u5728\u7EBF\u6F14\u793A \xB7 v0.8.0",
+      metaVersion: "\u6700\u65B0\u7248\u672C",
+      metaMarketplace: "\u63D2\u4EF6\u5E02\u573A",
+      metaMarketplaceValue: "\u5DF2\u4E0A\u67B6",
+      metaLicense: "\u8F6F\u4EF6\u534F\u8BAE",
+      metaDownloads: "\u4E0B\u8F7D\u6B21\u6570",
+      metaDownloadsUnit: " \u6B21",
       vaultLabel: "\u4ED3\u5E93",
       tipsTitle: "\u8BD5\u8BD5\u8FD9\u4E9B",
       tips: [
@@ -29821,7 +29827,13 @@
     en: {
       docTitle: "Line Actions \xB7 Live Demo",
       metaDesc: "Line Actions live demo in the browser: line-start toolbar, selection toolbar and multi-line block actions.",
-      sidebarSub: "Live demo \xB7 v0.6.1",
+      sidebarSub: "Live demo \xB7 v0.8.0",
+      metaVersion: "Latest version",
+      metaMarketplace: "Marketplace",
+      metaMarketplaceValue: "Listed",
+      metaLicense: "License",
+      metaDownloads: "Downloads",
+      metaDownloadsUnit: "",
       vaultLabel: "Vault",
       tipsTitle: "Try this",
       tips: [
@@ -30532,6 +30544,9 @@
       } catch (e) {
         console.error("[modal] onOpen failed", e);
       }
+      for (const cls of ["la-edit-link-modal", "la-picker-modal"]) {
+        if (this.modalEl.classList.contains(cls)) this.containerEl.classList.add(cls);
+      }
     }
     close() {
       try {
@@ -30560,28 +30575,234 @@
       closeSettings();
     }
   }, true);
-  var Menu = class {
-    addItem(cb) {
-      cb({ setTitle() {
-        return this;
-      }, setIcon() {
-        return this;
-      }, onClick() {
-        return this;
-      }, setSection() {
-        return this;
-      }, setDisabled() {
-        return this;
-      } });
+  var MenuItem = class {
+    constructor() {
+      this.title = "";
+      this.icon = "";
+      this.section = "";
+      this.disabled = false;
+      this._cb = null;
+    }
+    setTitle(v) {
+      this.title = v;
       return this;
     }
-    showAtMouseEvent() {
+    setIcon(v) {
+      this.icon = v;
+      return this;
+    }
+    setSection(v) {
+      this.section = v;
+      return this;
+    }
+    setDisabled(v) {
+      this.disabled = !!v;
+      return this;
+    }
+    onClick(cb) {
+      this._cb = cb;
+      return this;
+    }
+  };
+  var Menu = class {
+    constructor() {
+      this.items = [];
+      this.el = null;
+      this._closeHandler = null;
+    }
+    addItem(cb) {
+      const item = new MenuItem();
+      cb(item);
+      this.items.push(item);
+      return this;
+    }
+    addSeparator() {
+      this.items.push({ separator: true });
+      return this;
+    }
+    showAtMouseEvent(e) {
+      this.showAt(e.clientX, e.clientY);
+    }
+    showAtPosition(x, y) {
+      this.showAt(x, y);
+    }
+    showAt(x, y) {
+      this.hide();
+      const el = mkEl("div", "la-context-menu", document.body);
+      Object.assign(el.style, {
+        position: "fixed",
+        left: `${Math.max(4, Math.min(x, innerWidth - 240))}px`,
+        top: `${Math.max(4, Math.min(y, innerHeight - this.items.length * 36 - 12))}px`,
+        zIndex: "10000"
+      });
+      for (const item of this.items) {
+        if (item.separator) {
+          mkEl("div", "la-context-separator", el);
+          continue;
+        }
+        const row = mkEl("button", "la-context-item", el);
+        row.type = "button";
+        row.disabled = !!item.disabled;
+        if (item.icon) setIcon(mkEl("span", "la-context-icon", row), item.icon);
+        mkEl("span", "la-context-title", row).textContent = item.title;
+        row.addEventListener("click", () => {
+          this.hide();
+          try {
+            item._cb?.();
+          } catch (err) {
+            console.warn("[menu]", err);
+          }
+        });
+      }
+      this.el = el;
+      this._closeHandler = (ev) => {
+        if (this.el && !this.el.contains(ev.target)) {
+          this.hide();
+          document.removeEventListener("mousedown", this._closeHandler, true);
+          this._closeHandler = null;
+        }
+      };
+      setTimeout(() => {
+        if (this._closeHandler) document.addEventListener("mousedown", this._closeHandler, true);
+      }, 0);
     }
     hide() {
+      this.el?.remove();
+      this.el = null;
+      if (this._closeHandler) {
+        document.removeEventListener("mousedown", this._closeHandler, true);
+        this._closeHandler = null;
+      }
     }
   };
-  var MenuItem = class {
+  var EditorSuggest = class {
+    constructor(appRef) {
+      this.app = appRef;
+      this.limit = 50;
+      this.instructions = [];
+      this.context = null;
+    }
+    setInstructions(v) {
+      this.instructions = v ?? [];
+      return this;
+    }
+    onTrigger() {
+      return null;
+    }
+    getSuggestions() {
+      return [];
+    }
+    renderSuggestion() {
+    }
+    selectSuggestion() {
+    }
+    getSuggestionType() {
+      return "line-actions-slash";
+    }
+    close() {
+      closeSuggestionUI();
+    }
   };
+  var registeredSuggests = [];
+  var suggestUI = null;
+  function closeSuggestionUI() {
+    if (!suggestUI) return;
+    suggestUI.el.remove();
+    suggestUI = null;
+  }
+  function markSuggestion(index) {
+    if (!suggestUI) return;
+    suggestUI.index = index;
+    suggestUI.rows.forEach((row, i) => row.classList.toggle("is-active", i === index));
+    suggestUI.rows[index]?.scrollIntoView({ block: "nearest" });
+  }
+  function renderSuggestionUI(view2, suggest, items) {
+    closeSuggestionUI();
+    const head = view2.state.selection.main.head;
+    const c = view2.coordsAtPos(head);
+    if (!c) return;
+    const el = mkEl("div", "suggestion-container la-slash-suggestion-container", document.body);
+    const left = Math.max(4, Math.min(c.left, innerWidth - 430));
+    const top2 = Math.min(c.bottom + 4, innerHeight - Math.min(420, items.length * 32 + 60) - 8);
+    Object.assign(el.style, { position: "fixed", left: `${left}px`, top: `${Math.max(4, top2)}px`, zIndex: "9999" });
+    const list = mkEl("div", "suggestion", el);
+    const rows = items.map((item, i) => {
+      const row = mkEl("div", "suggestion-item", list);
+      row.setAttribute("role", "option");
+      try {
+        suggest.renderSuggestion(item, row);
+      } catch (err) {
+        console.warn("[suggest] render failed", err);
+      }
+      row.addEventListener("mousedown", (e) => e.preventDefault());
+      row.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        markSuggestion(i);
+        commitSuggestion();
+      });
+      return row;
+    });
+    if (suggest.instructions?.length) {
+      const foot = mkEl("div", "suggestion-instruction", el);
+      for (const ins of suggest.instructions) {
+        const part = mkEl("span", "", foot);
+        mkEl("kbd", "", part).textContent = ins.command;
+        mkEl("span", "", part).textContent = " " + (ins.purpose ?? "");
+      }
+    }
+    suggestUI = { el, rows, items, suggest, index: 0 };
+    markSuggestion(0);
+  }
+  function refreshSuggestionUI(view2) {
+    const editor = editorFor(view2);
+    const cursor = editor.getCursor("from");
+    let active = null;
+    for (const s of registeredSuggests) {
+      try {
+        const ctx = s.onTrigger(cursor, editor, {});
+        if (ctx) {
+          active = { s, ctx };
+          break;
+        }
+      } catch (err) {
+        console.warn("[suggest] trigger failed", err);
+      }
+    }
+    if (!active) {
+      closeSuggestionUI();
+      return;
+    }
+    let items = [];
+    try {
+      items = active.s.getSuggestions({ query: active.ctx.query ?? "" }) ?? [];
+    } catch (err) {
+      console.warn("[suggest] query failed", err);
+    }
+    if (!items.length) {
+      closeSuggestionUI();
+      return;
+    }
+    active.s.context = { ...active.ctx, editor };
+    if (suggestUI && suggestUI.suggest === active.s && suggestUI.query === active.ctx.query && suggestUI.el.isConnected) return;
+    renderSuggestionUI(view2, active.s, items);
+    if (suggestUI) suggestUI.query = active.ctx.query;
+  }
+  function moveSuggestion(delta) {
+    if (!suggestUI?.items.length) return;
+    markSuggestion((suggestUI.index + delta + suggestUI.items.length) % suggestUI.items.length);
+  }
+  function commitSuggestion() {
+    if (!suggestUI) return;
+    const { suggest, items, index } = suggestUI;
+    const item = items[Math.min(index, items.length - 1)];
+    closeSuggestionUI();
+    try {
+      suggest.selectSuggestion(item, new MouseEvent("click"));
+    } catch (err) {
+      console.warn("[suggest] select failed", err);
+    }
+  }
   var MarkdownRenderChild = class extends Component {
     constructor(el) {
       super();
@@ -31034,6 +31255,9 @@ ${t2("tableHeaderRow")}
     registerEditorExtension(ext) {
       editorExtensions.push({ plugin: this.manifest.id, ext });
     }
+    registerEditorSuggest(suggest) {
+      registeredSuggests.push(suggest);
+    }
     registerMarkdownPostProcessor(fn) {
       return fn;
     }
@@ -31093,6 +31317,7 @@ ${t2("tableHeaderRow")}
     },
     Menu,
     MenuItem,
+    EditorSuggest,
     View: class View {
     },
     ItemView: class ItemView {
@@ -31239,6 +31464,7 @@ ${t2("tableHeaderRow")}
             source.set(note.path, u.state.doc.toString());
             updateStatus();
           }
+          if (u.docChanged || u.selectionSet) refreshSuggestionUI(u.view);
         }),
         // Live Preview：插件用 state.field(editorLivePreviewField) 判断自己是否在实时预览里
         editorLivePreviewField.init(() => true),
@@ -31248,6 +31474,23 @@ ${t2("tableHeaderRow")}
     });
     cmView = new EditorView({ parent: host, state });
     liveEditor = editorFor(cmView);
+    cmView.contentDOM.addEventListener("keydown", (e) => {
+      if (!suggestUI) return;
+      if (!["ArrowUp", "ArrowDown", "Enter", "Tab", "Escape"].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.key === "Escape") closeSuggestionUI();
+      else if (e.key === "Enter" || e.key === "Tab") commitSuggestion();
+      else moveSuggestion(e.key === "ArrowDown" ? 1 : -1);
+    }, true);
+    cmView.contentDOM.addEventListener("contextmenu", (e) => {
+      const menu = new Menu();
+      workspace.trigger("editor-menu", menu, liveEditor);
+      if (menu.items.length) {
+        e.preventDefault();
+        menu.showAtMouseEvent(e);
+      }
+    });
     requestAnimationFrame(() => {
       try {
         cmView?.requestMeasure();
@@ -31377,6 +31620,8 @@ ${t2("tableHeaderRow")}
     activeLeaf = leaf;
     await loadExternalNotes();
     const manifest = await (await fetch("plugins/line-actions/manifest.json")).json();
+    const versionEl = document.getElementById("meta-version-value");
+    if (versionEl && manifest.version) versionEl.textContent = manifest.version;
     const plugin2 = await loadPlugin({
       id: manifest.id,
       main: "plugins/line-actions/main.js",

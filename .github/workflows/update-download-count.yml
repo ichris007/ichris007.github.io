@@ -45,14 +45,14 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-plugins-
 
-      # 关键步骤：从 Obsidian 官方目录接口读取真实下载数，
-      # 替换页面里 <strong id="meta-downloads"> 的内容。
-      # 服务端请求不受浏览器跨域限制，因此能拿到与官网一致的 245（或后续真实值）。
-      - name: Fetch real download count and patch page
+      # 关键步骤：从 Obsidian 官方目录接口读取真实下载数，同时写回两处页面：
+      #   1) 独立介绍页 web/line-actions/index.html 的 <strong id="meta-downloads">
+      #   2) 在线演示页 web/line-actions/demo/index.html 的 <span id="meta-downloads-value">
+      # 服务端请求不受浏览器跨域限制，因此能拿到与官网一致的真实值。
+      - name: Fetch real download count and patch pages
         id: dlcount
         run: |
           set -euo pipefail
-          FILE="web/line-actions/index.html"
           API="https://community.obsidian.md/api/v1/plugins/line-actions"
 
           COUNT="$(curl -fsSL --retry 3 "$API" | python3 -c 'import sys,json; print(int(json.load(sys.stdin)["downloads"]))')"
@@ -62,17 +62,32 @@ jobs:
           fi
           echo "官网下载数: $COUNT"
 
-          python3 - "$FILE" "$COUNT" <<'PY'
+          python3 - "$COUNT" <<'PY'
           import sys, re, pathlib
-          path, count = pathlib.Path(sys.argv[1]), sys.argv[2]
-          text = path.read_text(encoding="utf-8")
-          # 只替换 id="meta-downloads" 那个 strong 标签内的数字，保留其它内容
-          pattern = r'(<strong[^>]*\bid="meta-downloads"[^>]*>)[0-9]+(</strong>)'
-          updated, n = re.subn(pattern, lambda m: m.group(1) + count + m.group(2), text, count=1)
-          if n != 1:
-              raise SystemExit("Failed to locate #meta-downloads in index.html")
-          path.write_text(updated, encoding="utf-8")
-          print("已写入页面下载数:", count)
+          from datetime import datetime, timezone, timedelta
+          count = sys.argv[1]
+          stamp = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+          patches = [
+              (pathlib.Path("web/line-actions/index.html"),
+               r'(<strong[^>]*\bid="meta-downloads"[^>]*>)[0-9]+(</strong>)'),
+              (pathlib.Path("web/line-actions/demo/index.html"),
+               r'(<span[^>]*\bid="meta-downloads-value"[^>]*>)[0-9]+(</span>)'),
+          ]
+          for path, pattern in patches:
+              text = path.read_text(encoding="utf-8")
+              updated, n = re.subn(pattern, lambda m: m.group(1) + count + m.group(2), text, count=1)
+              if n != 1:
+                  raise SystemExit(f"Failed to locate download-count marker in {path}")
+              # 演示页链接的悬停提示同步改为本次抓取时间，避免数字更新后时间还停在旧日期
+              if "demo" in path.parts:
+                  updated, n2 = re.subn(
+                      r'(title="Obsidian 官方插件页数据，截至 )[^"]*(")',
+                      lambda m: m.group(1) + stamp + " (UTC+8)" + m.group(2),
+                      updated, count=1)
+                  if n2 != 1:
+                      raise SystemExit(f"Failed to locate timestamp marker in {path}")
+              path.write_text(updated, encoding="utf-8")
+              print("已写入下载数:", path, count)
           PY
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
 

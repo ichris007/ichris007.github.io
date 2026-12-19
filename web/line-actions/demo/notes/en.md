@@ -2,7 +2,7 @@
 
 Move the mouse to the start of any line and a line badge appears (T / H1 / H2 / > / ·- / 1. / [ ] / </> / — / ▦ / !). **Click the badge**, or just hover it, to open the toolbar for that line.
 
-This is a hands-on tour of the plugin: a suggested demo route, a line-badge reference, ready-to-edit examples for all six categories, callout types and a cheat sheet. Everything lives in memory — reload to reset.
+This is a hands-on tour of the plugin: a suggested demo route, a line-badge reference, ready-to-edit examples for all six categories, callout types, the Slash command menu and right-click link editing, plus a cheat sheet. Everything lives in memory — reload to reset.
 
 ## Demo route
 
@@ -16,8 +16,8 @@ Walk through these ten steps to show every major feature (about 2–3 minutes):
 6. Insert → Insert callout and pick a type from the list.
 7. Select some text and use the selection toolbar: bold, highlight, then clear formatting.
 8. Select three lines and use Multiline blocks → Task list or Callout.
-9. Open the plugin settings from the gear icon and look at General, Commands and About.
-10. Reload the page (or press Reset in the top-right corner) to start over.
+9. Open the plugin settings from the gear icon and look at General, Commands, About and the new Slash menu options.
+10. Type `/` on an empty line to try the Slash menu, right-click a link to edit it; reload the page (or press Reset) to start over.
 
 ## Line badge reference
 
@@ -201,16 +201,35 @@ To do: update the docs
 
 Click the gear icon at the top-right of the toolbar (or "Open plugin settings" in the sidebar):
 
-- General: language, line-start toolbar (position, layout, gap), first/second-level menu trigger modes, command display, hover delay, selection toolbar
+- General: language, line-start toolbar (position, layout, gap), first/second-level menu trigger modes, command display, hover delay, selection toolbar, Slash menu (enable, empty-line hint, recent/pinned, fuzzy search, show category)
 - Commands: the six categories — enable/disable, reorder, change icons, and add custom commands (text snippet, code snippet, wrap, block, Obsidian command)
 - About: plugin info, version, GitHub link
 
 ## Cheat sheet
 
-- Hover a line start → click the badge to open the toolbar; **double-click an empty line** opens its toolbar too
+- Hover a line start → click the badge to open the toolbar; **double-click an empty line** opens its toolbar too; type `/` on an empty line for the Slash menu
 - The toolbar's first row has 6 categories, the second row has the current category's commands, and the gear at the top-right opens settings
-- Select text in the note → the selection toolbar pops up automatically
+- Select text in the note → the selection toolbar pops up automatically; right-click a link → "Edit Link (Line Actions)"
 - The three buttons under "Command palette" in the sidebar mirror the plugin's three commands in Obsidian's command palette
 - The top-right corner switches dark/light theme, 中文/English, and resets the note
 
 [^1]: A footnote definition; footnote references render as superscript in Live Preview.
+
+
+## Slash command menu (new in v0.7)
+
+Put the cursor at the start of the empty line below: a faint hint says "Press '/' for commands". Type `/` to open the searchable command menu — arrow keys navigate, Enter runs, Esc closes. Keep typing to fuzzy-search across categories, e.g. `/heading 1`.
+
+
+Recently used commands appear at the top; click the pin icon to keep favorites (counts and ordering are configurable in Settings). Commands with an Obsidian hotkey show it on the right. Line-prefix commands leave the cursor after the new marker so you can keep typing.
+
+> [!tip] Keyboard-only callout picker
+> When the callout type picker opens, use ↑ ↓ ← → to move the highlight (wrapping around), Home / End to jump to the first/last item, Enter to confirm and Esc to cancel; modified combinations (⌘ / Ctrl / Alt) are left to Obsidian. Opening the selection toolbar after Shift + Arrow selection is an optional setting, off by default.
+
+## Edit links from the context menu (new in v0.8)
+
+Put the cursor inside the [Markdown link](https://github.com/ichris007/line-actions) in the note above (or select the whole link), right-click and choose "Edit Link (Line Actions)" to replace just that link's text and URL. Empty the URL field and confirm to turn the link into plain text; an image link degrades to its alt text, dropping `!`, the size suffix and the title.
+
+The empty-line hint can be turned off under Settings → General → Slash menu → "Show hint on empty lines"; right-click link editing needs no extra setting.
+
+

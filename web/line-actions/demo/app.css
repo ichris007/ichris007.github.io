@@ -32,6 +32,7 @@ body.theme-dark {
   --text-accent-hover: #a39af7;
   --text-on-accent: #ffffff;
   --text-error: #fb464c;
+  --text-success: #3fb950;
   --interactive-accent: #7c6cf0;
   --interactive-accent-hover: #8d7ff5;
   --color-base-00: #1e1e1e;
@@ -86,6 +87,7 @@ body.theme-light {
   --text-accent-hover: #4a3fd6;
   --text-on-accent: #ffffff;
   --text-error: #e03131;
+  --text-success: #1a7f37;
   --interactive-accent: #5b4ee6;
   --interactive-accent-hover: #4a3fd6;
   --code-background: #f3f3f4;
@@ -138,6 +140,20 @@ body {
 }
 .sidebar-name { font-size: 14px; font-weight: 600; }
 .sidebar-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.sidebar-meta {
+  width: 100%; border-collapse: collapse; table-layout: fixed; margin: 4px 0 0;
+  font-size: 11px; line-height: 1.45; color: var(--text-muted);
+}
+.sidebar-meta td {
+  padding: 3px 4px; border-top: 1px solid var(--background-modifier-border);
+  vertical-align: middle; white-space: nowrap;
+}
+.sidebar-meta td:first-child { width: 42%; color: var(--text-muted); }
+.sidebar-meta td:last-child { width: 58%; color: var(--text-normal); font-weight: 600; }
+.sidebar-meta a { color: inherit; text-decoration: none; }
+.sidebar-meta a:hover { text-decoration: underline; }
+.sidebar-meta .meta-ok { color: var(--text-success); }
+.sidebar-meta .meta-version { color: var(--text-accent); }
 .sidebar-section-label { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.08em; padding: 0 6px; }
 .file-list { display: flex; flex-direction: column; gap: 2px; }
 .file-item {
@@ -379,6 +395,48 @@ body {
   position: fixed; left: 16px; bottom: 16px; z-index: 10000; max-width: 70vw; padding: 12px 14px; border-radius: 8px;
   background: #3a1d1d; color: #ffd7d7; font-size: 13px; white-space: pre-wrap;
 }
+
+/* ---------- Slash 命令菜单（模拟 Obsidian EditorSuggest 的容器） ---------- */
+.suggestion-container {
+  width: min(420px, 90vw); max-height: min(420px, 70vh); box-sizing: border-box; padding: 4px;
+  background: var(--background-primary); border: 1px solid var(--background-modifier-border);
+  border-radius: 8px; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-ui); overflow: hidden; color: var(--text-normal);
+}
+.suggestion-container .suggestion { max-height: 340px; overflow-y: auto; }
+.suggestion-container .suggestion-item { padding: 1px 2px; margin: 0; border-radius: 4px; cursor: pointer; }
+.suggestion-container .suggestion-item.is-active { background: var(--background-modifier-hover); }
+.suggestion-container .suggestion-instruction {
+  display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 8px 2px;
+  border-top: 1px solid var(--background-modifier-border); color: var(--text-muted); font-size: var(--font-ui-smaller);
+}
+.suggestion-container .suggestion-instruction kbd {
+  display: inline-block; min-width: 16px; padding: 0 4px; border: 1px solid var(--background-modifier-border);
+  border-radius: 3px; background: var(--background-secondary); color: var(--text-muted);
+  font-family: var(--font-monospace); font-size: 10px; text-align: center;
+}
+
+/* ---------- 编辑器右键菜单（editor-menu / 编辑链接） ---------- */
+.la-context-menu {
+  min-width: 200px; padding: 4px; border-radius: 8px; border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-ui); color: var(--text-normal);
+}
+.la-context-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 4px 8px;
+  border: none; border-radius: 4px; background: transparent; color: var(--text-normal);
+  font-family: inherit; font-size: var(--font-ui-small); text-align: left; cursor: pointer;
+}
+.la-context-item:hover { background: var(--background-modifier-hover); }
+.la-context-item:disabled { opacity: 0.5; cursor: default; }
+.la-context-icon { display: inline-flex; width: 16px; height: 16px; color: var(--text-muted); }
+.la-context-icon svg { width: 16px; height: 16px; }
+.la-context-separator { height: 1px; margin: 4px 6px; background: var(--background-modifier-border); }
+
+/* 插件给编辑链接弹窗设置的外框宽度要落到内层 .modal 上（Obsidian 原生会撑满） */
+.modal-container.la-edit-link-modal .modal,
+.modal-container.la-picker-modal .modal { width: 100%; max-width: none; }
+.la-edit-link-modal .modal-content { width: 100%; }
 
 /* ---------- 小屏 ---------- */
 @media (max-width: 860px) {
