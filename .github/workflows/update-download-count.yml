@@ -55,11 +55,18 @@ jobs:
           set -euo pipefail
           API="https://community.obsidian.md/api/v1/plugins/line-actions"
 
-          COUNT="$(curl -fsSL --retry 3 "$API" | python3 -c 'import sys,json; print(int(json.load(sys.stdin)["downloads"]))')"
+          # 官网接口带 CDN 缓存（s-maxage=86400 / stale-while-revalidate=86400），
+          # 直接请求可能命中边缘节点的旧副本（2026-12-19 曾写入 245 而实际为 269）。
+          # 用随机查询参数 + no-cache 头强制回源，并打印缓存状态便于排查。
+          COUNT="$(curl -fsSL --retry 3 \
+            -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+            "${API}?ts=$(date +%s)" \
+            | python3 -c 'import sys,json; print(int(json.load(sys.stdin)["downloads"]))')"
           if ! [[ "$COUNT" =~ ^[0-9]+$ ]]; then
             echo "Unexpected download count: $COUNT" >&2
             exit 1
           fi
+          echo "API 缓存状态: $(curl -sSI --max-time 15 -H 'Cache-Control: no-cache' "${API}?ts=$(date +%s)" | grep -iE '^(age|cf-cache-status|cache-control):' | tr '\n' ' ')"
           echo "官网下载数: $COUNT"
 
           python3 - "$COUNT" <<'PY'
