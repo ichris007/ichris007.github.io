@@ -1,8 +1,8 @@
 name: Update Obsidian plugin download counts
 
-# 每天北京时间 08:00（UTC 00:00）抓取 Obsidian 官网的插件下载数，
-# 写回 Line Actions / TaskFlow / Outline Rail 的落地页并重新部署。
-# 数字与官网插件页显示完全一致。
+# 每天北京时间 08:00（UTC 00:00）抓取 Obsidian 官网的插件 / 主题下载数，
+# 写回 Line Actions / TaskFlow / Outline Rail / Lifein 主题的落地页并重新部署。
+# 数字与官网插件页 / 主题页显示完全一致。
 # 不修改源码仓库里的 index.html，本地文件不受影响、无冲突。
 on:
   schedule:
@@ -46,16 +46,17 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-plugins-
 
-      # 关键步骤：从 Obsidian 官方目录接口读取真实下载数，写回三款插件的落地页：
-      #   - Line Actions：独立介绍页 + 在线演示页
-      #   - TaskFlow：独立介绍页
-      #   - Outline Rail：独立介绍页
+      # 关键步骤：从 Obsidian 官方目录接口读取真实下载数，写回各落地页：
+      #   - Line Actions：独立介绍页 + 在线演示页（/plugins/line-actions）
+      #   - TaskFlow：独立介绍页（/plugins/taskflow）
+      #   - Outline Rail：独立介绍页（/plugins/outline-rail）
+      #   - Lifein 主题：独立介绍页（/themes/lifein，主题与插件走不同接口路径）
       # 服务端请求不受浏览器跨域限制，因此能拿到与官网一致的真实值。
       - name: Fetch real download counts and patch pages
         id: dlcount
         run: |
           set -euo pipefail
-          BASE="https://community.obsidian.md/api/v1/plugins"
+          BASE="https://community.obsidian.md/api/v1"
 
           # 官网接口带 CDN 缓存（s-maxage=86400 / stale-while-revalidate=86400），
           # 直接请求可能命中边缘节点的旧副本（2026-12-19 曾写入 245 而实际为 269）。
@@ -77,14 +78,15 @@ jobs:
             echo "$COUNT"
           }
 
-          LINE_ACTIONS="$(fetch_count line-actions)"
-          TASKFLOW="$(fetch_count taskflow)"
-          OUTLINE_RAIL="$(fetch_count outline-rail)"
+          LINE_ACTIONS="$(fetch_count plugins/line-actions)"
+          TASKFLOW="$(fetch_count plugins/taskflow)"
+          OUTLINE_RAIL="$(fetch_count plugins/outline-rail)"
+          LIFEIN_THEME="$(fetch_count themes/lifein)"
 
-          python3 - "$LINE_ACTIONS" "$TASKFLOW" "$OUTLINE_RAIL" <<'PY'
+          python3 - "$LINE_ACTIONS" "$TASKFLOW" "$OUTLINE_RAIL" "$LIFEIN_THEME" <<'PY'
           import sys, re, pathlib
           from datetime import datetime, timezone, timedelta
-          line_actions, taskflow, outline_rail = sys.argv[1:4]
+          line_actions, taskflow, outline_rail, lifein_theme = sys.argv[1:5]
           stamp = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
           patches = [
               (pathlib.Path("web/line-actions/index.html"),
@@ -95,6 +97,8 @@ jobs:
                r'(<strong[^>]*\bid="meta-downloads"[^>]*>)[0-9]+(</strong>)', taskflow),
               (pathlib.Path("web/outline-rail/index.html"),
                r'(<strong[^>]*\bid="meta-downloads"[^>]*>)[0-9]+(</strong>)', outline_rail),
+              (pathlib.Path("web/lifein_theme/index.html"),
+               r'(<b[^>]*\bid="meta-downloads"[^>]*>)[0-9]+(</b>)', lifein_theme),
           ]
           for path, pattern, count in patches:
               text = path.read_text(encoding="utf-8")
