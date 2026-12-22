@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子 | Lifein</title>
-<meta name="description" content="不是程序员，但喜欢折腾。这里放着我制作和修改的 Obsidian 插件、Dataview / Datacore 脚本与 CSS Snippets：3 个成品库、6 个插件、2 组脚本、4 套样式，全部免费开源。">
+<meta name="description" content="不是程序员，但喜欢折腾。这里放着我制作和修改的 Obsidian 插件、Dataview / Datacore 脚本与 CSS Snippets：3 个成品库、7 个插件、2 组脚本、4 套样式，全部免费开源。">
 <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e12" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子">
-<meta property="og:description" content="3 个成品库、6 个插件、2 组脚本、4 套样式，全部免费开源。">
+<meta property="og:description" content="3 个成品库、7 个插件、2 组脚本、4 套样式，全部免费开源。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Lifein">
 <meta property="og:url" content="https://lifein.vip/lifein_ext/">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子">
-<meta name="twitter:description" content="3 个成品库、6 个插件、2 组脚本、4 套样式，全部免费开源。">
+<meta name="twitter:description" content="3 个成品库、7 个插件、2 组脚本、4 套样式，全部免费开源。">
 <meta name="twitter:image" content="https://lifein.vip/assets/share/og-lifein-ext.jpg">
 <link rel="stylesheet" href="/assets/share/share.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M11 8v14h10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -735,7 +735,45 @@ ul{ margin:0; padding:0; list-style:none; }
 .foot p{ font-size:.8rem; color:var(--faint); line-height:1.8; }
 .foot a{ color:var(--muted); }
 .foot a:hover{ color:var(--accent); }
-.foot-links{ display:flex; gap:1.2rem; font-size:.8rem; }
+.foot-links{ display:flex; gap:1.2rem; font-size:.8rem; flex-wrap:wrap; }
+
+/* 导航 / 页脚二维码按钮 & 弹窗 */
+.nav{ gap:1.35rem; }
+.nav .nav-qr{
+  position:relative; font:inherit; font-size:inherit; font-weight:inherit; color:inherit;
+  background:transparent; border:0; cursor:pointer; padding-block:.3rem;
+  white-space:nowrap; transition:color .2s;
+}
+.nav .nav-qr::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1.5px;
+  background:var(--accent); transform:scaleX(0); transform-origin:left;
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
+}
+.nav .nav-qr:hover{ color:var(--ink); }
+.nav .nav-qr:hover::after{ transform:scaleX(1); }
+.foot .foot-qr{
+  font:inherit; font-size:inherit; color:var(--muted); background:transparent;
+  border:0; padding:0; cursor:pointer; transition:color .2s;
+}
+.foot .foot-qr:hover{ color:var(--accent); }
+.qr-dialog{
+  position:fixed; margin:auto; text-align:center; width:min(420px,92vw); max-height:90vh; overflow:auto;
+  padding:1.75rem 1.5rem 1.5rem; border:1px solid var(--line); border-radius:18px;
+  background:var(--surface); color:var(--ink); box-shadow:0 24px 80px rgba(0,0,0,.45);
+}
+.qr-dialog::backdrop{ background:rgba(12,10,22,.7); backdrop-filter:blur(3px); }
+.qr-dialog h2{ margin:0 0 .4rem; font-size:1.3rem; }
+.qr-dialog p{ margin:0 0 1rem; font-size:.85rem; color:var(--muted); }
+.qr-dialog__img{ display:block; width:250px; height:auto; max-width:100%; margin:0 auto; object-fit:contain; }
+.qr-dialog__close{
+  position:absolute; top:.7rem; right:.9rem; font:inherit; font-size:.8rem; line-height:1;
+  cursor:pointer; color:var(--muted); background:transparent; border:0; padding:.25rem .4rem;
+}
+.qr-dialog__close:hover{ color:var(--accent); }
+@media(max-width:480px){
+  .qr-dialog{ padding:1.5rem 1.1rem 1.25rem; }
+  .qr-dialog__img{ width:230px; }
+}
 
 /* ==========================================================================
    Reveal
@@ -770,6 +808,8 @@ ul{ margin:0; padding:0; list-style:none; }
       <a href="#styles">样式</a>
       <a href="#use">怎么用</a>
       <a href="#about">关于</a>
+      <button type="button" class="nav-qr" data-qr="dialog-community">交流群</button>
+      <button type="button" class="nav-qr" data-qr="dialog-donate">支持作者</button>
     </nav>
 
     <div class="head-act">
@@ -820,7 +860,7 @@ ul{ margin:0; padding:0; list-style:none; }
 
     <div class="stats rv d3">
       <div class="stat"><b>3</b><span>个成品库</span></div>
-      <div class="stat"><b>6</b><span>个插件</span></div>
+      <div class="stat"><b>7</b><span>个插件</span></div>
       <div class="stat"><b>2</b><span>组脚本</span></div>
       <div class="stat"><b>4</b><span>套样式</span></div>
     </div>
@@ -1115,6 +1155,24 @@ ul{ margin:0; padding:0; list-style:none; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </div>
       </a>
+
+      <a class="pcard-l rv d3" href="../outline-rail/index.html" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16"/><path d="M10 6h10M10 10h7M10 14h10M10 18h6"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">Outline Rail <span class="pc-official">社区插件</span></div>
+            <div class="pc-meta">侧边大纲导航 · 悬停展开</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          编辑区边缘的一列短横线，悬停展开为完整大纲；支持搜索、折叠、当前章节跟随与点击跳转，右键标题还能复制、剪切或删除整章。缩放展开与波浪预览两种视觉随手切换。
+        </p>
+        <div class="pc-foot">插件详情页
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -1390,9 +1448,26 @@ ul{ margin:0; padding:0; list-style:none; }
       <a href="#plugins">插件</a>
       <a href="#scripts">脚本</a>
       <a href="#styles">样式</a>
+      <button type="button" class="foot-qr" data-qr="dialog-community">交流群</button>
+      <button type="button" class="foot-qr" data-qr="dialog-donate">支持作者</button>
     </div>
   </div>
 </footer>
+
+<!-- 二维码弹窗：交流群 / 支持作者 -->
+<dialog id="dialog-community" class="qr-dialog" aria-labelledby="dialog-community-title">
+  <button type="button" class="qr-dialog__close" aria-label="关闭">关闭</button>
+  <h2 id="dialog-community-title">加入交流群</h2>
+  <p>扫码加入交流群，一起交流 Obsidian 与效率工具</p>
+  <img class="qr-dialog__img" loading="lazy" src="../assets/wechat-qr.webp" alt="交流群二维码" width="820" height="961">
+</dialog>
+
+<dialog id="dialog-donate" class="qr-dialog" aria-labelledby="dialog-donate-title">
+  <button type="button" class="qr-dialog__close" aria-label="关闭">关闭</button>
+  <h2 id="dialog-donate-title">支持作者</h2>
+  <p>如果这个项目帮到了你，可以扫码请作者喝杯咖啡</p>
+  <img class="qr-dialog__img" loading="lazy" src="../assets/wechat_donate.webp" alt="支持作者二维码" width="937" height="937">
+</dialog>
 
 <script>
 (function(){
@@ -1448,9 +1523,26 @@ ul{ margin:0; padding:0; list-style:none; }
     }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
     secs.forEach(function(s){ io2.observe(s); });
   }
+
+  // ---- 交流群 / 支持作者 二维码弹窗 ----
+  document.querySelectorAll('[data-qr]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var dlg = document.getElementById(btn.getAttribute('data-qr'));
+      if(dlg && typeof dlg.showModal === 'function') dlg.showModal();
+    });
+  });
+  document.querySelectorAll('.qr-dialog').forEach(function(dlg){
+    var closeBtn = dlg.querySelector('.qr-dialog__close');
+    if(closeBtn) closeBtn.addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('click', function(e){
+      if(e.target !== dlg) return;
+      var r = dlg.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    });
+  });
 })();
 </script>
-<script>window.LIFEIN_SHARE={slug:'lifein-ext',slot:'.head-act',style:'icon',title:'插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子',posterTitle:'插件 · 脚本 · 样式',desc:'3 个成品库、6 个插件、2 组脚本、4 套样式，全部免费开源。'};</script>
+<script>window.LIFEIN_SHARE={slug:'lifein-ext',slot:'.head-act',style:'icon',title:'插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子',posterTitle:'插件 · 脚本 · 样式',desc:'3 个成品库、7 个插件、2 组脚本、4 套样式，全部免费开源。'};</script>
 <script src="/assets/share/share.js" defer></script>
 </body>
 </html>

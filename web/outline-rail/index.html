@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outline Rail — Obsidian 侧边大纲导航 | 让笔记大纲，触手可及</title>
+<meta name="description" content="Outline Rail 是 Obsidian 的侧边大纲导航插件。编辑区边缘的一列短横线，悬停展开为完整大纲，支持搜索、折叠、当前章节跟随与点击跳转；右键标题可复制、剪切或删除整章。提供缩放展开与波浪预览两种视觉，中英双语，本地运行。">
+<meta name="keywords" content="Obsidian 插件, Outline Rail, 大纲导航, 侧边大纲, 标题跳转, 章节操作, 复制章节, 删除章节, 波浪导轨, 章节预览卡, Obsidian plugin, 生产力工具">
+<meta name="theme-color" content="#0B0F19">
+<meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://lifein.vip/web/outline-rail/">
+<meta name="author" content="猎人科叔">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="alternate" hreflang="zh-CN" href="https://lifein.vip/web/outline-rail/">
+<link rel="alternate" hreflang="en" href="https://lifein.vip/web/outline-rail/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://lifein.vip/web/outline-rail/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EO%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Outline Rail — Obsidian 侧边大纲导航">
+<meta property="og:description" content="编辑区边缘的一列短横线，悬停展开为完整大纲。两种视觉、中英双语，右键标题还能复制、剪切或删除整章。">
+<meta property="og:image" content="https://lifein.vip/web/outline-rail/image/outline-rail-zoom.gif">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://lifein.vip/web/outline-rail/">
+<meta property="og:site_name" content="Outline Rail">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Outline Rail — Obsidian 侧边大纲导航">
+<meta name="twitter:description" content="一列短横线，展开就是完整大纲。缩放展开与波浪预览两种视觉，中英双语。">
+<meta name="twitter:image" content="https://lifein.vip/web/outline-rail/image/outline-rail-zoom.gif">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Outline Rail — Obsidian 侧边大纲导航",
+  "url": "https://lifein.vip/web/outline-rail/",
+  "inLanguage": "zh-CN",
+  "description": "编辑区边缘的一列短横线，悬停展开为完整大纲；支持搜索、折叠、当前章节跟随、点击跳转与整章复制/剪切/删除。",
+  "isPartOf": { "@type": "WebSite", "name": "Outline Rail", "url": "https://lifein.vip/web/outline-rail/" },
+  "primaryImageOfPage": { "@type": "ImageObject", "url": "https://lifein.vip/web/outline-rail/image/outline-rail-zoom.gif" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Outline Rail",
+  "alternateName": "Outline Rail for Obsidian",
+  "applicationCategory": "ProductivityApplication",
+  "applicationSubCategory": "Obsidian Plugin",
+  "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+  "version": "0.2.0",
+  "description": "Obsidian 侧边大纲导航插件。一列短横线贴在当前编辑区边缘，悬停展开为可搜索、可折叠的大纲；提供缩放展开与波浪预览两种视觉，并支持整章复制、剪切与删除。",
+  "url": "https://lifein.vip/web/outline-rail/",
+  "downloadUrl": "https://github.com/ichris007/outline-rail/releases",
+  "softwareRequirements": "Obsidian 1.4.0 或更高版本",
+  "image": "https://lifein.vip/web/outline-rail/image/outline-rail-zoom.gif",
+  "screenshot": [
+    "https://lifein.vip/web/outline-rail/image/outline-rail-zoom.gif",
+    "https://lifein.vip/web/outline-rail/image/outline-rail-wave.gif",
+    "https://lifein.vip/web/outline-rail/image/outline-rail-section.png"
+  ],
+  "featureList": [
+    "缩放展开：碰到触发条立即放大弹出大纲面板",
+    "波浪预览：Dock 式高斯波浪 + 章节预览卡，停住后滑出面板",
+    "大纲面板：搜索、单条/全部折叠、当前章节跟随、点击跳转",
+    "章节操作：右键标题复制、剪切或删除整章",
+    "可定制：层级、字号、级别标签、缩进竖线、折叠箭头、左右位置",
+    "普通与固定两种显示模式，导轨可平时隐藏",
+    "界面中英双语，默认跟随系统"
+  ],
+  "inLanguage": ["zh-CN", "en"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "猎人科叔", "url": "https://lifein.vip" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-CN",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Outline Rail 是什么？",
+      "acceptedAnswer": { "@type": "Answer", "text": "Outline Rail 是 Obsidian 的侧边大纲导航插件。编辑区边缘的一列细短横线对应笔记的各个标题，悬停即可展开为完整大纲，点击标题跳转，当前章节会跟随高亮。" }
+    },
+    {
+      "@type": "Question",
+      "name": "缩放展开和波浪预览有什么区别？",
+      "acceptedAnswer": { "@type": "Answer", "text": "缩放展开是鼠标碰到触发条立即放大弹出大纲面板，最快捷；波浪预览沿导轨滑动时激起 Dock 式高斯波浪，波峰显示章节预览卡，停住约 0.7 秒后才滑出面板，导轨保持可见可继续滑动刷选，点击短横线直接跳转。" }
+    },
+    {
+      "@type": "Question",
+      "name": "如何复制或删除整个章节？",
+      "acceptedAnswer": { "@type": "Answer", "text": "先在设置里打开「章节操作」开关（默认关），然后在大纲面板的标题上右键，选择复制章节、剪切章节或删除章节。范围从该标题延伸到下一个同级或更高级标题之前，包含所有子章节与正文；复制内容含标题本身。删除通过编辑器完成，可用 Ctrl/Cmd+Z 撤销，默认会先弹出确认框。" }
+    },
+    {
+      "@type": "Question",
+      "name": "大纲面板可以定制哪些内容？",
+      "acceptedAnswer": { "@type": "Answer", "text": "可以调整面板展开层级、字号、标题级别标签（H1–H6）、短横长度、最少标题数、停留延迟、缩进竖线、折叠箭头，以及平时是否隐藏导轨。导轨位置可选左侧或右侧，显示模式有普通与固定两种，面板宽度和最多显示标题数也可设置。" }
+    },
+    {
+      "@type": "Question",
+      "name": "支持移动端吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "支持。插件只需 Obsidian 1.4.0 或更高版本，桌面端与移动端均可使用，不依赖网络。" }
+    },
+    {
+      "@type": "Question",
+      "name": "如何安装 Outline Rail？",
+      "acceptedAnswer": { "@type": "Answer", "text": "推荐在 Obsidian 内安装：设置 → 第三方插件 → 浏览，搜索 Outline Rail，安装并启用。也可以从 GitHub Releases 下载 main.js、manifest.json、styles.css，放入 Vault 的 .obsidian/plugins/outline-rail/ 目录后启用。" }
+    },
+    {
+      "@type": "Question",
+      "name": "Outline Rail 是免费的吗？会联网或收集数据吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "是开源免费插件（MIT 许可证）。它不发起任何网络请求、不收集数据，只读当前笔记来生成大纲与章节预览，全部处理都在本地 Vault 内完成。" }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://lifein.vip/" },
+    { "@type": "ListItem", "position": 2, "name": "Outline Rail", "item": "https://lifein.vip/web/outline-rail/" }
+  ]
+}
+</script>
+<script>
+    (function () {
+        try {
+            var t = localStorage.getItem('theme');
+            var d = t === 'dark' || (!t && window.matchMedia && !window.matchMedia('(prefers-color-scheme: light)').matches);
+            document.documentElement.classList.toggle('dark', d);
+        } catch (e) { document.documentElement.classList.add('dark'); }
+        try {
+            if (new URLSearchParams(location.search).get('lang') === 'en') {
+                document.documentElement.lang = 'en';
+                window.__initialLang = 'en';
+            }
+        } catch (e) {}
+    })();
+</script>
+</head>
+<body>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+    <div class="wrap site-header__inner">
+        <div class="brand">
+            <span class="brand__logo" aria-hidden="true">O</span>
+            <span class="brand__name">Outline Rail</span>
+            <span class="brand__tag" data-zh="Obsidian 插件" data-en="Obsidian Plugin">Obsidian 插件</span>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+            <a href="#why" data-zh="为什么是它" data-en="Why">为什么是它</a>
+            <a href="#styles" data-zh="两种视觉" data-en="Visual Styles">两种视觉</a>
+            <a href="#outline" data-zh="大纲能力" data-en="Outline">大纲能力</a>
+            <a href="#sections" data-zh="章节操作" data-en="Section Actions">章节操作</a>
+            <a href="#custom" data-zh="可定制" data-en="Customize">可定制</a>
+            <a href="#install" data-zh="安装指南" data-en="Install">安装指南</a>
+            <button type="button" class="nav-qr" data-qr="dialog-community" data-zh="交流群" data-en="Community">交流群</button>
+            <button type="button" class="nav-qr" data-qr="dialog-donate" data-zh="支持作者" data-en="Support">支持作者</button>
+        </nav>
+
+        <div class="header-actions">
+            <button id="themeToggle" class="icon-btn" title="切换深色/浅色模式" aria-label="切换深色/浅色模式">
+                <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg>
+            </button>
+            <button id="langToggle" class="lang-btn">EN</button>
+            <a href="https://github.com/ichris007/outline-rail" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
+                <span>GitHub</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+    <div class="hero__glow"></div>
+    <div class="wrap-s hero__inner">
+        <div class="badge-pill">
+            <span data-zh="Obsidian 侧边大纲导航插件" data-en="A sidebar outline rail for Obsidian">Obsidian 侧边大纲导航插件</span>
+        </div>
+
+        <p class="hero__slogan" data-zh="A quiet rail, a full outline." data-en="A quiet rail, a full outline.">A quiet rail, a full outline.</p>
+
+        <h1 class="hero__title">
+            <span data-zh="让笔记大纲，" data-en="Your outline,">让笔记大纲，</span><br>
+            <span class="text-gradient" data-zh="触手可及。" data-en="right at the edge.">触手可及。</span>
+        </h1>
+
+        <p class="hero__lead" data-zh="编辑区边缘的一列细短横线，需要时展开成完整大纲。鼠标划过激起波浪与章节预览卡，停住即滑出面板；点击标题跳转，右键标题还能复制、剪切或删除整章。两套视觉、中英双语，全部在本地完成。" data-en="A slim column of ticks at the edge of your editor opens into a full outline when you need it. Slide along the rail for a dock-style wave and section cards, pause to reveal the panel, click a heading to jump — or right-click it to copy, cut, or delete the whole section. Two visual styles, bilingual UI, all local.">编辑区边缘的一列细短横线，需要时展开成完整大纲。鼠标划过激起波浪与章节预览卡，停住即滑出面板；点击标题跳转，右键标题还能复制、剪切或删除整章。两套视觉、中英双语，全部在本地完成。</p>
+
+        <div class="hero__meta">
+            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="最新版本" data-en="Latest version">最新版本</span><strong class="hero__meta-value" id="meta-version">0.2.0</strong></span>
+            <span class="hero__meta-sep" aria-hidden="true"></span>
+            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="插件市场" data-en="Community plugins">插件市场</span><strong class="hero__meta-value hero__meta-value--ok" data-zh="已上架" data-en="Listed">已上架</strong></span>
+            <span class="hero__meta-sep" aria-hidden="true"></span>
+            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="软件协议" data-en="License">软件协议</span><strong class="hero__meta-value">MIT</strong></span>
+            <span class="hero__meta-sep" aria-hidden="true"></span>
+            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="最低版本" data-en="Requires">最低版本</span><strong class="hero__meta-value">1.4.0</strong></span>
+        </div>
+
+        <div class="btn-row">
+            <a href="https://community.obsidian.md/plugins/outline-rail" target="_blank" rel="noopener" class="btn btn--primary">
+                <span data-zh="从社区插件市场安装" data-en="Install from Community Plugins">从社区插件市场安装</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+            <a href="#styles" class="btn btn--ghost">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span data-zh="看看两种视觉" data-en="See both styles">看看两种视觉</span>
+            </a>
+            <a href="#install" class="btn btn--ghost" data-zh="安装指南" data-en="Install Guide">安装指南</a>
+        </div>
+
+        <div class="principles">
+            <div class="principle">
+                <div class="principle__name" data-zh="Minimal · 克制" data-en="Minimal">Minimal · 克制</div>
+                <div class="principle__desc" data-zh="平时只是一列细短横线，几乎不占空间。" data-en="Just a slim column of ticks until you need it.">平时只是一列细短横线，几乎不占空间。</div>
+            </div>
+            <div class="principle">
+                <div class="principle__name" data-zh="Visual · 直观" data-en="Visual">Visual · 直观</div>
+                <div class="principle__desc" data-zh="缩放展开与波浪预览，两种视觉随手切换。" data-en="Zoom expand or wave preview — switch in one click.">缩放展开与波浪预览，两种视觉随手切换。</div>
+            </div>
+            <div class="principle">
+                <div class="principle__name" data-zh="Navigable · 好找" data-en="Navigable">Navigable · 好找</div>
+                <div class="principle__desc" data-zh="搜索、折叠、跟随高亮，点击标题即跳转。" data-en="Search, fold, follow, and jump to any heading.">搜索、折叠、跟随高亮，点击标题即跳转。</div>
+            </div>
+            <div class="principle">
+                <div class="principle__name" data-zh="Actionable · 能操作" data-en="Actionable">Actionable · 能操作</div>
+                <div class="principle__desc" data-zh="右键标题即可复制、剪切或删除整个章节。" data-en="Right-click a heading to copy, cut, or delete its section.">右键标题即可复制、剪切或删除整个章节。</div>
+            </div>
+        </div>
+
+        <div class="narrative">
+            <span class="hl" data-zh="核心：" data-en="Core:">核心：</span>
+            <span data-zh="一列短横线" data-en="a column of ticks">一列短横线</span>
+            <span data-zh="→" data-en="→">→</span>
+            <strong data-zh="贴身的大纲" data-en="an outline at hand">贴身的大纲</strong>
+            <span data-zh="→" data-en="→">→</span>
+            <span class="accent" data-zh="可操作的章节" data-en="actionable sections">可操作的章节</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ Demo ============ -->
+<div class="wrap">
+    <div class="video-block">
+        <img src="image/outline-rail-zoom.gif" alt="Outline Rail 缩放展开演示" loading="lazy">
+    </div>
+</div>
+<p class="video-cap" data-zh="缩放展开：碰到触发条立即弹出大纲，点击标题跳转" data-en="Zoom expand: touch the rail to open the outline, click a heading to jump">缩放展开：碰到触发条立即弹出大纲，点击标题跳转</p>
+
+<!-- ============ 01 为什么是它 ============ -->
+<section id="why" class="section section-t">
+    <div class="wrap-n">
+        <div class="eyebrow">01 / WHY OUTLINE RAIL</div>
+        <h2 class="h2" data-zh="大纲不必一直占着屏幕" data-en="An outline that doesn't take over your screen">大纲不必一直占着屏幕</h2>
+        <p class="lead mb-8" data-zh="侧边大纲常见两种尴尬：常驻时挤占写作空间，收起时又要点开才能用。Outline Rail 把大纲藏进编辑区边缘的一列短横线里——需要时展开，不需要时几乎看不见。它贴着当前分屏窗口，双栏写作时也在你手边。" data-en="Side outlines tend to either eat your writing space or hide behind a click. Outline Rail tucks the outline into a slim column of ticks at the edge of the editor — there when you need it, nearly invisible when you don't. It follows the active pane, so it stays at hand in split views.">侧边大纲常见两种尴尬：常驻时挤占写作空间，收起时又要点开才能用。Outline Rail 把大纲藏进编辑区边缘的一列短横线里——需要时展开，不需要时几乎看不见。它贴着当前分屏窗口，双栏写作时也在你手边。</p>
+
+        <div class="grid-2 mb-8">
+            <div class="glass-card">
+                <h3 class="feat__title mb-2 muted" data-zh="固定侧栏的问题" data-en="The problem with a fixed sidebar">固定侧栏的问题</h3>
+                <p><span data-zh="大纲常驻，正文被挤窄；关掉之后，想跳转标题又要重新打开面板。" data-en="A permanent outline squeezes the text; once closed, jumping to a heading means reopening it.">大纲常驻，正文被挤窄；关掉之后，想跳转标题又要重新打开面板。</span><strong data-zh="要么占地方，要么多一步。" data-en="Either it takes space, or it takes a click.">要么占地方，要么多一步。</strong></p>
+            </div>
+            <div class="glass-card card-brand">
+                <h3 class="feat__title mb-2" style="color: var(--c-brand);" data-zh="Outline Rail 的做法" data-en="The Outline Rail way">Outline Rail 的做法</h3>
+                <p><span data-zh="每个标题对应一根短横线，当前章节那根高亮变长。悬停即展开完整大纲，移开就收起；也可以固定住，让它像浮层一样停着。" data-en="Each heading is a tick; the current section's tick is longer and highlighted. Hover to open the full outline, move away to close — or pin it to keep it floating.">每个标题对应一根短横线，当前章节那根高亮变长。悬停即展开完整大纲，移开就收起；也可以固定住，让它像浮层一样停着。</span><strong data-zh="导航随手可得，空间留给了写作。" data-en="Navigation at hand, space left for writing.">导航随手可得，空间留给了写作。</strong></p>
+            </div>
+        </div>
+
+        <div class="quote-strip">
+            <span data-zh="从" data-en="From">从</span>
+            <strong data-zh="「在侧栏里找标题」" data-en="“finding a heading in a sidebar”">「在侧栏里找标题」</strong>
+            <span data-zh="变为" data-en="to">变为</span>
+            <span class="accent" data-zh="「在边缘扫一眼就跳过去」" data-en="“glancing at the edge and jumping”">「在边缘扫一眼就跳过去」</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 02 两种视觉 ============ -->
+<section id="styles" class="section section-t-alt">
+    <div class="wrap">
+        <div class="eyebrow">02 / VISUAL STYLES</div>
+        <h2 class="h2" data-zh="两种视觉，按心情切换" data-en="Two visual styles, switch anytime">两种视觉，按心情切换</h2>
+        <p class="lead mb-8" data-zh="在设置里选一种：想要最快跳转，用「缩放展开」；想要一点仪式感和章节预览，用「波浪预览」。两者共用同一套大纲数据与操作。" data-en="Pick one in settings: Zoom expand for the fastest jump, or Wave preview for a dock-like feel with section cards. Both share the same outline data and actions.">在设置里选一种：想要最快跳转，用「缩放展开」；想要一点仪式感和章节预览，用「波浪预览」。两者共用同一套大纲数据与操作。</p>
+
+        <div class="entry-grid">
+            <div class="entry-card entry-card--own">
+                <div class="entry-card__body">
+                    <span class="entry-card__kicker" data-zh="方案一 · 快捷" data-en="Style 1 · Quick">方案一 · 快捷</span>
+                    <h3 class="entry-card__title" data-zh="缩放展开" data-en="Zoom expand">缩放展开</h3>
+                    <div class="entry-card__sub" data-zh="碰到即弹出" data-en="Touch to open">碰到即弹出</div>
+                    <p class="entry-card__desc" data-zh="鼠标移到短横线上，触发条立刻放大长成大纲面板，盖住原来的位置，右侧留一点间隙。标题按层级缩进，右侧横线随普通、悬停、当前三种状态变化；点击标题平滑跳转。" data-en="Move onto a tick and the rail scales into the outline panel, covering its old spot with a small gap beside it. Headings indent by level; the line at the right grows for hover and current states. Click to jump.">鼠标移到短横线上，触发条立刻放大长成大纲面板，盖住原来的位置，右侧留一点间隙。标题按层级缩进，右侧横线随普通、悬停、当前三种状态变化；点击标题平滑跳转。</p>
+                    <ul class="entry-card__list">
+                        <li data-zh="悬停立即展开，零等待" data-en="Opens instantly on hover">悬停立即展开，零等待</li>
+                        <li data-zh="当前标题横线高亮，滚动跟随" data-en="Current heading highlighted, follows scroll">当前标题横线高亮，滚动跟随</li>
+                        <li data-zh="支持搜索、折叠与所有定制项" data-en="Search, folding, and all settings supported">支持搜索、折叠与所有定制项</li>
+                    </ul>
+                </div>
+                <img class="entry-card__shot" src="image/outline-rail-zoom.gif" alt="Zoom expand style" loading="lazy">
+            </div>
+
+            <div class="entry-card entry-card--own">
+                <div class="entry-card__body">
+                    <span class="entry-card__kicker" data-zh="方案二 · 沉浸" data-en="Style 2 · Immersive">方案二 · 沉浸</span>
+                    <h3 class="entry-card__title" data-zh="波浪预览" data-en="Wave preview">波浪预览</h3>
+                    <div class="entry-card__sub" data-zh="滑动预览，停住展开" data-en="Slide to preview, pause to open">滑动预览，停住展开</div>
+                    <p class="entry-card__desc" data-zh="鼠标沿导轨滑动时，附近的短横线按距离呈高斯衰减变长变粗，像 Dock 图标一样鼓起。波峰所在标题浮出一张章节预览卡，显示标题与开头正文；停住约 0.7 秒，卡片收起、面板滑出，导轨仍可见可继续刷选。" data-en="Sliding along the rail makes nearby ticks swell like a Dock — a gaussian wave of length and thickness. A card shows the crest heading and its opening text. Pause about 0.7s and the panel slides out while the rail stays visible for scrubbing.">鼠标沿导轨滑动时，附近的短横线按距离呈高斯衰减变长变粗，像 Dock 图标一样鼓起。波峰所在标题浮出一张章节预览卡，显示标题与开头正文；停住约 0.7 秒，卡片收起、面板滑出，导轨仍可见可继续刷选。</p>
+                    <ul class="entry-card__list">
+                        <li data-zh="Dock 式高斯波浪，停留延迟可调" data-en="Dock-style gaussian wave, adjustable dwell">Dock 式高斯波浪，停留延迟可调</li>
+                        <li data-zh="章节预览卡显示标题与正文节选" data-en="Section card shows heading and text excerpt">章节预览卡显示标题与正文节选</li>
+                        <li data-zh="点短横线直接跳转，导轨 76% 自适应高" data-en="Click a tick to jump; rail adapts to 76% height">点短横线直接跳转，导轨 76% 自适应高</li>
+                    </ul>
+                </div>
+                <img class="entry-card__shot" src="image/outline-rail-wave.gif" alt="Wave preview style" loading="lazy">
+            </div>
+        </div>
+
+        <div class="shared-band">
+            <div class="shared-band__label" data-zh="共享底座" data-en="Shared foundation">共享底座</div>
+            <div class="shared-band__flow" data-zh="缩放展开 + 波浪预览 → 同一套大纲、搜索、折叠与章节操作" data-en="Zoom expand + wave preview → one outline, search, folding, and section actions">缩放展开 + 波浪预览 → 同一套大纲、搜索、折叠与章节操作</div>
+            <div class="shared-band__sub" data-zh="换的是交互与观感，不换你熟悉的数据与操作。" data-en="The interaction changes; your outline and actions stay the same.">换的是交互与观感，不换你熟悉的数据与操作。</div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 03 大纲能力 ============ -->
+<section id="outline" class="section section-t">
+    <div class="wrap-n">
+        <div class="eyebrow">03 / THE OUTLINE</div>
+        <h2 class="h2" data-zh="大纲本身，也要好用" data-en="An outline that's actually useful">大纲本身，也要好用</h2>
+        <p class="lead mb-8" data-zh="展开之后是一块可搜索、可折叠、会跟随的大纲面板，而不是一张静态目录。" data-en="What opens is a searchable, foldable panel that follows where you are — not a static table of contents.">展开之后是一块可搜索、可折叠、会跟随的大纲面板，而不是一张静态目录。</p>
+
+        <div class="grid-2 mb-8">
+            <div class="glass-card">
+                <h3 class="feat__title mb-4" data-zh="找得到" data-en="Find it">找得到</h3>
+                <ul class="list-dash">
+                    <li data-zh="搜索框按空格分词，全部命中，命中处高亮" data-en="Multi-word search, all terms must match, with highlights">搜索框按空格分词，全部命中，命中处高亮</li>
+                    <li data-zh="搜索时保留上下文行，层级关系不断" data-en="Context rows stay visible so hierarchy survives">搜索时保留上下文行，层级关系不断</li>
+                    <li data-zh="H1–H6 级别标签、缩进竖线，结构一眼看清" data-en="H1–H6 tags and indent guides make structure clear">H1–H6 级别标签、缩进竖线，结构一眼看清</li>
+                </ul>
+            </div>
+            <div class="glass-card card-brand">
+                <h3 class="feat__title mb-4" style="color: var(--c-brand);" data-zh="跟得上" data-en="Keep up">跟得上</h3>
+                <ul class="list-dash">
+                    <li data-zh="滚动正文时，当前章节自动高亮" data-en="The current section highlights as you scroll">滚动正文时，当前章节自动高亮</li>
+                    <li data-zh="单条折叠 / 展开，或一键折叠全部、展开全部" data-en="Fold a single branch, or fold / unfold all">单条折叠 / 展开，或一键折叠全部、展开全部</li>
+                    <li data-zh="点击标题平滑跳转，光标落在标题行首" data-en="Click to jump smoothly, cursor lands at the heading">点击标题平滑跳转，光标落在标题行首</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pipeline">
+            <div class="pipeline__label" data-zh="从导航来说" data-en="For navigation">从导航来说</div>
+            <div class="pipeline__flow" data-zh="看到结构 → 找到标题 → 一键到达" data-en="See the structure → find the heading → jump once">看到结构 → 找到标题 → 一键到达</div>
+            <p class="pipeline__sub" data-zh="折叠状态、当前高亮与搜索结果在面板重新打开时保持一致" data-en="Fold state, current highlight, and results persist across reopens">折叠状态、当前高亮与搜索结果在面板重新打开时保持一致</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 04 章节操作 ============ -->
+<section id="sections" class="section section-t-alt">
+    <div class="wrap">
+        <div class="eyebrow">04 / SECTION ACTIONS</div>
+        <h2 class="h2" data-zh="从「跳过去」到「操作它」" data-en="From jumping there to working with it">从「跳过去」到「操作它」</h2>
+        <p class="lead mb-8" data-zh="0.2.0 起，大纲不只是导航入口。在标题上右键，就能对整章内容进行操作——不必先在正文里费力选中一大段。" data-en="Since 0.2.0 the outline is more than navigation. Right-click a heading to act on the whole section — no need to select a long block in the editor first.">0.2.0 起，大纲不只是导航入口。在标题上右键，就能对整章内容进行操作——不必先在正文里费力选中一大段。</p>
+
+        <figure class="figure figure--sm">
+            <div class="figure__frame">
+                <img src="image/outline-rail-section.png" alt="Right-click section actions menu" loading="lazy">
+            </div>
+            <figcaption class="figure__cap" data-zh="在大纲标题上右键：复制 / 剪切 / 删除整个章节" data-en="Right-click a heading: copy / cut / delete the whole section">在大纲标题上右键：复制 / 剪切 / 删除整个章节</figcaption>
+        </figure>
+
+        <div class="grid-2 mb-8">
+            <div class="glass-card">
+                <h3 class="feat__title mb-4" data-zh="三个动作" data-en="Three actions">三个动作</h3>
+                <ul class="list-dash">
+                    <li data-zh="复制章节：标题与下属全部内容进入剪贴板" data-en="Copy section: heading and everything under it to clipboard">复制章节：标题与下属全部内容进入剪贴板</li>
+                    <li data-zh="剪切章节：先复制成功再删除，失败不会误删" data-en="Cut section: delete only after a successful copy">剪切章节：先复制成功再删除，失败不会误删</li>
+                    <li data-zh="删除章节：前后章节完整保留，可 Ctrl/Cmd+Z 撤销" data-en="Delete section: neighbours stay intact, undo with Ctrl/Cmd+Z">删除章节：前后章节完整保留，可 Ctrl/Cmd+Z 撤销</li>
+                </ul>
+            </div>
+            <div class="glass-card card-brand">
+                <h3 class="feat__title mb-4" style="color: var(--c-brand);" data-zh="边界怎么定" data-en="Where it ends">边界怎么定</h3>
+                <p><span data-zh="范围从选中标题开始，到" data-en="The range starts at the chosen heading and ends before ">范围从选中标题开始，到</span><strong data-zh="下一个同级或更高级标题" data-en="the next same-or-higher level heading">下一个同级或更高级标题</strong><span data-zh="之前结束，而不是简单到下一个标题。因此所有层级的子标题和正文都会包含进来，前后的兄弟章节不受影响。" data-en=" — not merely the next heading. All nested subheadings and text are included, while sibling sections stay untouched.">之前结束，而不是简单到下一个标题。因此所有层级的子标题和正文都会包含进来，前后的兄弟章节不受影响。</span></p>
+                <p class="mt-6" data-zh="为避免误触，「章节操作」默认关闭，需到设置里打开；「删除前确认」默认开启。" data-en="To avoid accidents, section actions are off by default, and confirmation before deleting is on by default.">为避免误触，「章节操作」默认关闭，需到设置里打开；「删除前确认」默认开启。</p>
+            </div>
+        </div>
+
+        <div class="quote-strip">
+            <span data-zh="复制结果" data-en="Copied result">复制结果</span>
+            <strong data-zh="含标题本身的完整 Markdown 章节" data-en="a complete Markdown section, heading included">含标题本身的完整 Markdown 章节</strong>
+            <span data-zh="→ 粘到别处可直接用" data-en="→ paste anywhere and it works">→ 粘到别处可直接用</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 05 可定制 ============ -->
+<section id="custom" class="section section-t">
+    <div class="wrap">
+        <div class="eyebrow">05 / CUSTOMIZE</div>
+        <h2 class="h2" data-zh="让导轨长成你习惯的样子" data-en="Shape the rail to fit you">让导轨长成你习惯的样子</h2>
+        <p class="lead mb-8" data-zh="外观、密度与交互节奏都可以在设置里调，两套视觉共用这些选项。" data-en="Appearance, density, and pacing are all adjustable — and both styles share the same settings.">外观、密度与交互节奏都可以在设置里调，两套视觉共用这些选项。</p>
+
+        <div class="grid-2 mb-8">
+            <div class="card">
+                <span class="method-tag method-tag--hot" data-zh="大纲外观" data-en="Outline look">大纲外观</span>
+                <h3 class="feat__title mb-4" data-zh="看得清楚" data-en="Make it readable">看得清楚</h3>
+                <div class="steps">
+                    <div class="step"><div class="step__dot">1</div><div class="step__body"><strong data-zh="展开层级与字号" data-en="Depth and font size">展开层级与字号</strong><span data-zh="控制面板显示到第几级标题，字号 11–18px 可调。" data-en="Choose the deepest heading level shown and a font size from 11–18px.">控制面板显示到第几级标题，字号 11–18px 可调。</span></div></div>
+                    <div class="step"><div class="step__dot">2</div><div class="step__body"><strong data-zh="级别标签与缩进竖线" data-en="Level tags and guides">级别标签与缩进竖线</strong><span data-zh="H1–H6 标签、层级引导线、折叠箭头都能单独开关。" data-en="H1–H6 tags, indent guides, and fold arrows toggle independently.">H1–H6 标签、层级引导线、折叠箭头都能单独开关。</span></div></div>
+                    <div class="step"><div class="step__dot">3</div><div class="step__body"><strong data-zh="面板宽度" data-en="Panel width">面板宽度</strong><span data-zh="200–600px 可调，长标题自动省略，不会撑破布局。" data-en="200–600px, with long titles ellipsized so the layout never breaks.">200–600px 可调，长标题自动省略，不会撑破布局。</span></div></div>
+                </div>
+            </div>
+            <div class="card">
+                <span class="method-tag" data-zh="触发与位置" data-en="Trigger &amp; position">触发与位置</span>
+                <h3 class="feat__title mb-4" data-zh="用得顺手" data-en="Make it feel right">用得顺手</h3>
+                <div class="steps">
+                    <div class="step"><div class="step__dot">1</div><div class="step__body"><strong data-zh="左右位置与显示模式" data-en="Side and display mode">左右位置与显示模式</strong><span data-zh="导轨放左放右自选；普通模式移开即收，固定模式浮在正文上。" data-en="Pick a side; normal closes on leave, pinned floats above the text.">导轨放左放右自选；普通模式移开即收，固定模式浮在正文上。</span></div></div>
+                    <div class="step"><div class="step__dot">2</div><div class="step__body"><strong data-zh="停留延迟" data-en="Dwell delay">停留延迟</strong><span data-zh="波浪预览下需要停住多久才展开，默认 700ms，可自行调整。" data-en="How long to pause before opening in wave preview — 700ms by default, adjustable.">波浪预览下需要停住多久才展开，默认 700ms，可自行调整。</span></div></div>
+                    <div class="step"><div class="step__dot">3</div><div class="step__body"><strong data-zh="平时隐藏导轨" data-en="Auto-hide rail">平时隐藏导轨</strong><span data-zh="导轨平时不可见，鼠标靠近该侧边缘时才浮出来。" data-en="Keep the rail hidden until the pointer approaches that edge.">导轨平时不可见，鼠标靠近该侧边缘时才浮出来。</span></div></div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="h2 mb-6" style="font-size:1.5rem;" data-zh="同一套设置，两种视觉共用" data-en="One set of settings, both styles">同一套设置，两种视觉共用</h3>
+        <div class="type-grid mb-8">
+            <div class="type-item"><div class="type-item__name" data-zh="缩放展开 Zoom expand" data-en="Zoom expand">缩放展开 Zoom expand</div><div class="type-item__desc" data-zh="碰到触发条立即放大弹出，最快到达。" data-en="Scales out on touch — the fastest route.">碰到触发条立即放大弹出，最快到达。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="波浪预览 Wave preview" data-en="Wave preview">波浪预览 Wave preview</div><div class="type-item__desc" data-zh="波浪 + 章节卡，停住滑出面板。" data-en="Wave + section card, panel slides out on pause.">波浪 + 章节卡，停住滑出面板。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="普通 / 固定模式" data-en="Normal / Pinned">普通 / 固定模式</div><div class="type-item__desc" data-zh="移开收起，或钉在正文上持续可见。" data-en="Close on leave, or keep it pinned in place.">移开收起，或钉在正文上持续可见。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="中英双语" data-en="Bilingual UI">中英双语</div><div class="type-item__desc" data-zh="默认跟随系统语言，也可在设置里手动切换。" data-en="Follows the system language by default, or choose manually.">默认跟随系统语言，也可在设置里手动切换。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="章节操作" data-en="Section actions">章节操作</div><div class="type-item__desc" data-zh="右键复制 / 剪切 / 删除整章，可关可确认。" data-en="Right-click to copy / cut / delete a section, toggleable.">右键复制 / 剪切 / 删除整章，可关可确认。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="导轨自适应" data-en="Adaptive rail">导轨自适应</div><div class="type-item__desc" data-zh="标题过多时只放高层级并压密间距。" data-en="Keeps higher levels and tightens spacing when there are many headings.">标题过多时只放高层级并压密间距。</div></div>
+            <div class="type-item"><div class="type-item__name" data-zh="贴当前分屏" data-en="Follows the pane">贴当前分屏</div><div class="type-item__desc" data-zh="导轨挂在激活的编辑窗格上，不跑偏。" data-en="Anchored to the active editor pane, even in split views.">导轨挂在激活的编辑窗格上，不跑偏。</div></div>
+            <div class="type-item" style="display:flex;flex-direction:column;justify-content:center;">
+                <div class="type-item__desc" data-zh="所有选项都保存在本地 data.json；切换视觉不会丢失已有配置。" data-en="All settings are stored locally in data.json; switching styles keeps your configuration.">所有选项都保存在本地 data.json；切换视觉不会丢失已有配置。</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 06 交互体验 ============ -->
+<section id="interaction" class="section section-t-alt">
+    <div class="wrap-n">
+        <div class="eyebrow">06 / INTERACTION</div>
+        <h2 class="h2" data-zh="安静地待在边缘" data-en="Quiet at the edge">安静地待在边缘</h2>
+        <p class="lead mb-8" data-zh="从触发方式到多窗格行为，细节都围绕「少打扰」来设计。" data-en="Triggers and multi-pane behaviour are designed around one idea: stay out of the way.">从触发方式到多窗格行为，细节都围绕「少打扰」来设计。</p>
+
+        <div class="grid-2">
+            <div class="glass-card feat feat--purple">
+                <div class="feat__num">01</div>
+                <div><h3 class="feat__title" data-zh="跟随分屏" data-en="Split views">跟随分屏</h3><p class="feat__desc" data-zh="导轨挂在当前激活的编辑窗格上，左右分栏各有一列，互不干扰。" data-en="The rail attaches to the active editor pane, so each split has its own.">导轨挂在当前激活的编辑窗格上，左右分栏各有一列，互不干扰。</p></div>
+            </div>
+            <div class="glass-card feat feat--indigo">
+                <div class="feat__num">02</div>
+                <div><h3 class="feat__title" data-zh="防误关" data-en="No accidental closes">防误关</h3><p class="feat__desc" data-zh="搜索、菜单与折叠期间会钉住面板；几何收缩造成的被动移开不会误触关闭。" data-en="Search, menus, and folding pin the panel; passive mouseleave from shrinking won't close it.">搜索、菜单与折叠期间会钉住面板；几何收缩造成的被动移开不会误触关闭。</p></div>
+            </div>
+            <div class="glass-card feat feat--blue">
+                <div class="feat__num">03</div>
+                <div><h3 class="feat__title" data-zh="隐藏导轨" data-en="Hidden rail">隐藏导轨</h3><p class="feat__desc" data-zh="需要极简时让导轨平时消失，鼠标靠近该侧边缘再浮出。" data-en="For a minimal setup, hide it until the pointer nears that edge.">需要极简时让导轨平时消失，鼠标靠近该侧边缘再浮出。</p></div>
+            </div>
+            <div class="glass-card feat feat--green">
+                <div class="feat__num">04</div>
+                <div><h3 class="feat__title" data-zh="当前跟随" data-en="Follow current">当前跟随</h3><p class="feat__desc" data-zh="滚动正文时高亮自动移到当前章节；面板隐藏期间的变化会在下次展开时补算。" data-en="Highlight follows your scroll; changes while hidden are recalculated on open.">滚动正文时高亮自动移到当前章节；面板隐藏期间的变化会在下次展开时补算。</p></div>
+            </div>
+            <div class="glass-card feat feat--amber">
+                <div class="feat__num">05</div>
+                <div><h3 class="feat__title" data-zh="键盘友好" data-en="Keyboard friendly">键盘友好</h3><p class="feat__desc" data-zh="搜索框可直接输入过滤，方向键与回车完成选择与跳转。" data-en="Type to filter in the search box, then use arrow keys and Enter.">搜索框可直接输入过滤，方向键与回车完成选择与跳转。</p></div>
+            </div>
+            <div class="glass-card feat feat--rose">
+                <div class="feat__num">06</div>
+                <div><h3 class="feat__title" data-zh="减弱动效" data-en="Reduced motion">减弱动效</h3><p class="feat__desc" data-zh="系统开启「减弱动效」时自动跳过面板入场动画。" data-en="Panel entrance animation is skipped when reduced motion is enabled.">系统开启「减弱动效」时自动跳过面板入场动画。</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 07 安装 ============ -->
+<section id="install" class="section section-t">
+    <div class="wrap">
+        <div class="eyebrow">07 / INSTALL</div>
+        <h2 class="h2" data-zh="安装指南" data-en="Install Guide">安装指南</h2>
+        <p class="lead mb-8" data-zh="Outline Rail 已上架 Obsidian 社区插件中心，推荐直接在 Obsidian 内搜索安装；也可从 GitHub 手动安装。" data-en="Outline Rail is on the Obsidian Community Plugins directory — the recommended route is to search and install it inside Obsidian. Manual installation from GitHub is also available.">Outline Rail 已上架 Obsidian 社区插件中心，推荐直接在 Obsidian 内搜索安装；也可从 GitHub 手动安装。</p>
+
+        <div class="install-tabs" data-install-tabs>
+            <div class="install-tabs__nav" role="tablist" aria-label="安装方式 / Install methods">
+                <button type="button" class="install-tab is-active" role="tab" id="tab-install-1" aria-controls="panel-install-1" aria-selected="true" data-tab="panel-install-1" data-zh="方式一 · 推荐" data-en="Method 1 · Recommended">方式一 · 推荐</button>
+                <button type="button" class="install-tab" role="tab" id="tab-install-2" aria-controls="panel-install-2" aria-selected="false" data-tab="panel-install-2" data-zh="方式二 · 手动" data-en="Method 2 · Manual">方式二 · 手动</button>
+            </div>
+
+            <div class="install-tabs__panel is-active" role="tabpanel" id="panel-install-1" aria-labelledby="tab-install-1">
+                <div class="card">
+                    <h3 class="feat__title mb-4" data-zh="从 Obsidian 社区插件中心安装" data-en="Install from the Community Plugins directory">从 Obsidian 社区插件中心安装</h3>
+                    <div class="steps steps--row">
+                        <div class="step">
+                            <div class="step__dot">1</div>
+                            <div class="step__body">
+                                <strong data-zh="打开第三方插件设置" data-en="Open Community plugins settings">打开第三方插件设置</strong>
+                                <span data-zh="设置 → 第三方插件。若首次使用社区插件，需先关闭「安全模式」。" data-en="Settings → Community plugins. Turn off Restricted mode first if this is your first community plugin.">设置 → 第三方插件。若首次使用社区插件，需先关闭「安全模式」。</span>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step__dot">2</div>
+                            <div class="step__body">
+                                <strong data-zh="搜索并安装 Outline Rail" data-en="Search and install Outline Rail">搜索并安装 Outline Rail</strong>
+                                <span data-zh="点击「浏览」，搜索 Outline Rail，找到后点击「安装」。" data-en="Click Browse, search for Outline Rail, then click Install.">点击「浏览」，搜索 Outline Rail，找到后点击「安装」。</span>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step__dot">3</div>
+                            <div class="step__body">
+                                <strong data-zh="启用插件" data-en="Enable the plugin">启用插件</strong>
+                                <span data-zh="回到已安装插件列表，打开 Outline Rail 开关即可使用。" data-en="Back in Installed plugins, toggle Outline Rail on — you're ready to go.">回到已安装插件列表，打开 Outline Rail 开关即可使用。</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tree"><a href="https://community.obsidian.md/plugins/outline-rail" target="_blank" rel="noopener">https://community.obsidian.md/plugins/outline-rail</a></div>
+                </div>
+            </div>
+
+            <div class="install-tabs__panel" role="tabpanel" id="panel-install-2" aria-labelledby="tab-install-2" hidden>
+                <div class="card">
+                    <h3 class="feat__title mb-4" data-zh="手动安装" data-en="Manual install">手动安装</h3>
+                    <div class="steps">
+                        <div class="step"><div class="step__dot">1</div><div class="step__body"><strong data-zh="下载插件文件" data-en="Download the plugin files">下载插件文件</strong><span data-zh="从仓库 Releases 下载最新版本的 main.js、manifest.json、styles.css。" data-en="Download main.js, manifest.json, and styles.css from the latest GitHub release.">从仓库 Releases 下载最新版本的 main.js、manifest.json、styles.css。</span><div class="tree"><a href="https://github.com/ichris007/outline-rail/releases" target="_blank" rel="noopener">https://github.com/ichris007/outline-rail/releases</a></div></div></div>
+                        <div class="step"><div class="step__dot">2</div><div class="step__body"><strong data-zh="创建插件文件夹并放入文件" data-en="Create the plugin folder">创建插件文件夹并放入文件</strong><span data-zh="在 Vault 的 .obsidian/plugins/ 下新建 outline-rail 文件夹，放入三个文件。" data-en="Create an outline-rail folder under your vault's .obsidian/plugins/ and place the three files inside.">在 Vault 的 .obsidian/plugins/ 下新建 outline-rail 文件夹，放入三个文件。</span><div class="tree">.obsidian/plugins/outline-rail/<br>├── main.js<br>├── manifest.json<br>└── styles.css</div></div></div>
+                        <div class="step"><div class="step__dot">3</div><div class="step__body"><strong data-zh="启用插件" data-en="Enable the plugin">启用插件</strong><span data-zh="重新加载 Obsidian，在第三方插件中启用 Outline Rail。" data-en="Reload Obsidian and enable Outline Rail under Community plugins.">重新加载 Obsidian，在第三方插件中启用 Outline Rail。</span></div></div>
+                    </div>
+                    <p class="note" data-zh="若使用「章节操作」，安装后请到插件设置里打开该开关（默认关闭）。" data-en="To use section actions, turn on the setting after installation — it's off by default.">若使用「章节操作」，安装后请到插件设置里打开该开关（默认关闭）。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 08 隐私与兼容 ============ -->
+<section id="privacy" class="section section-t-alt">
+    <div class="wrap-n">
+        <div class="eyebrow">08 / PRIVACY &amp; COMPATIBILITY</div>
+        <h2 class="h2" data-zh="隐私与兼容性" data-en="Privacy &amp; compatibility">隐私与兼容性</h2>
+        <div class="grid-2">
+            <div class="glass-card">
+                <h3 class="feat__title mb-4" data-zh="隐私" data-en="Privacy">隐私</h3>
+                <ul class="list-dash">
+                    <li data-zh="不发起任何网络请求。" data-en="No network requests.">不发起任何网络请求。</li>
+                    <li data-zh="不收集、不上传任何使用数据。" data-en="No telemetry or data collection.">不收集、不上传任何使用数据。</li>
+                    <li data-zh="只读当前笔记来生成大纲与章节预览。" data-en="Only reads the current note to build the outline and previews.">只读当前笔记来生成大纲与章节预览。</li>
+                    <li data-zh="设置保存在本地 data.json 中。" data-en="Settings are stored locally in data.json.">设置保存在本地 data.json 中。</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <h3 class="feat__title mb-4" data-zh="兼容性" data-en="Compatibility">兼容性</h3>
+                <ul class="list-dash">
+                    <li data-zh="需要 Obsidian 1.4.0 或更高版本。" data-en="Requires Obsidian 1.4.0 or later.">需要 Obsidian 1.4.0 或更高版本。</li>
+                    <li data-zh="桌面端与移动端均可使用。" data-en="Works on desktop and mobile.">桌面端与移动端均可使用。</li>
+                    <li data-zh="界面默认跟随系统语言，可手动切换中英。" data-en="UI follows the system language, with manual Chinese / English switching.">界面默认跟随系统语言，可手动切换中英。</li>
+                    <li data-zh="开源免费，MIT 许可证。" data-en="Open source and free, under the MIT license.">开源免费，MIT 许可证。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 关于作者 ============ -->
+<section id="author" class="section section-t">
+    <div class="wrap-n">
+        <div class="author-card">
+            <div class="author__avatar">Lifein</div>
+            <div>
+                <h3 class="author__name" data-zh="猎人科叔" data-en="Chris (Hunter Uncle)">猎人科叔</h3>
+                <p class="author__bio">
+                    <span data-zh="科技行业人才专家，15 年老猎头，互联网 / AI / 机器人，面试超万人。" data-en="Tech talent expert, 15+ years headhunting across Internet, AI &amp; Robotics; 10,000+ interviews.">科技行业人才专家，15 年老猎头，互联网 / AI / 机器人，面试超万人。</span><br>
+                    <span data-zh="生产力系统专家，专注 16 年+，打造高效工作和成长体系。" data-en="Productivity systems specialist (16+ years), building frameworks for work and growth.">生产力系统专家，专注 16 年+，打造高效工作和成长体系。</span><br>
+                    <span data-zh="自媒体全网同名：猎人科叔。" data-en="Content creator, same handle everywhere: 猎人科叔.">自媒体全网同名：猎人科叔。</span>
+                </p>
+                <a class="author__link" href="https://lifein.vip" target="_blank" rel="noopener">
+                    <span data-zh="探索科叔的 Obsidian 生产力与知识管理实践（lifein.vip）" data-en="Explore Chris's Obsidian productivity and PKM practice (lifein.vip)">探索科叔的 Obsidian 生产力与知识管理实践（lifein.vip）</span>
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 致谢 ============ -->
+<section id="credits" class="section section-t-alt">
+    <div class="wrap-n">
+        <div class="eyebrow">ACKNOWLEDGEMENTS</div>
+        <h2 class="h2" data-zh="致谢" data-en="Acknowledgements">致谢</h2>
+        <p class="lead" data-zh="波浪导轨与章节预览卡的交互，借鉴了 gogoga-outline（github.com/jackweigogoga/gogoga-outline）与 WorkBuddy「对话列表的悬停预览卡片」。在此表示感谢——本项目所有代码均为独立编写。" data-en="The wave rail and section preview card were inspired by gogoga-outline (github.com/jackweigogoga/gogoga-outline) and WorkBuddy's conversation-list hover preview cards. Thanks to both — all code in this project is independently written.">波浪导轨与章节预览卡的交互，借鉴了 gogoga-outline（github.com/jackweigogoga/gogoga-outline）与 WorkBuddy「对话列表的悬停预览卡片」。在此表示感谢——本项目所有代码均为独立编写。</p>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="wrap site-footer__inner">
+        <div>
+            <strong>Outline Rail</strong>
+            <span data-zh=" — 让笔记大纲，触手可及。" data-en=" — your outline, right at the edge."> — 让笔记大纲，触手可及。</span>
+        </div>
+        <div>
+            <a href="https://github.com/ichris007/outline-rail" target="_blank" rel="noopener">GitHub</a>
+            <span> • </span>
+            <a href="https://community.obsidian.md/plugins/outline-rail" target="_blank" rel="noopener" data-zh="社区插件" data-en="Community Plugins">社区插件</a>
+            <span> • </span>
+            <a href="https://lifein.vip" target="_blank" rel="noopener">LifeIn</a>
+            <span> • </span>
+            <button type="button" class="qr-link" data-qr="dialog-community" data-zh="交流群" data-en="Community">交流群</button>
+            <span> • </span>
+            <button type="button" class="qr-link" data-qr="dialog-donate" data-zh="支持作者" data-en="Support">支持作者</button>
+        </div>
+    </div>
+</footer>
+
+<!-- 二维码弹窗：交流群 / 支持作者 -->
+<dialog id="dialog-community" class="qr-dialog" aria-labelledby="dialog-community-title">
+    <button type="button" class="qr-dialog__close" aria-label="关闭" data-zh="关闭" data-en="Close">关闭</button>
+    <h2 id="dialog-community-title" data-zh="加入交流群" data-en="Join the Community">加入交流群</h2>
+    <p data-zh="扫码加入交流群，一起交流 Obsidian 与效率工具" data-en="Scan to join the community and talk about Obsidian and productivity">扫码加入交流群，一起交流 Obsidian 与效率工具</p>
+    <img class="qr-dialog__img" loading="lazy" src="image/wechat-qr.webp" alt="交流群二维码" width="820" height="961">
+</dialog>
+
+<dialog id="dialog-donate" class="qr-dialog" aria-labelledby="dialog-donate-title">
+    <button type="button" class="qr-dialog__close" aria-label="关闭" data-zh="关闭" data-en="Close">关闭</button>
+    <h2 id="dialog-donate-title" data-zh="支持作者" data-en="Support the Author">支持作者</h2>
+    <p data-zh="如果这个项目帮到了你，可以扫码请作者喝杯咖啡" data-en="If this project helps you, scan to buy the author a coffee">如果这个项目帮到了你，可以扫码请作者喝杯咖啡</p>
+    <img class="qr-dialog__img" loading="lazy" src="image/wechat_donate.webp" alt="支持作者二维码" width="937" height="937">
+</dialog>
+
+<script>
+    // 主题切换
+    var themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // 中英切换
+    var currentLang = window.__initialLang === 'en' ? 'EN' : 'ZH';
+    var langToggle = document.getElementById('langToggle');
+    function applyLang() {
+        langToggle.textContent = currentLang === 'ZH' ? 'EN' : 'ZH';
+        document.documentElement.lang = currentLang === 'ZH' ? 'zh-CN' : 'en';
+        document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+            var text = currentLang === 'ZH' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+            if (!text) return;
+            if (el.children.length === 0) {
+                el.innerHTML = text;
+            } else {
+                el.childNodes.forEach(function (node) {
+                    if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() !== '') {
+                        node.nodeValue = text;
+                    }
+                });
+            }
+        });
+    }
+    langToggle.addEventListener('click', function () {
+        currentLang = currentLang === 'ZH' ? 'EN' : 'ZH';
+        applyLang();
+    });
+    applyLang();
+
+    // 安装方式 Tab 切换
+    document.querySelectorAll('[data-install-tabs]').forEach(function (root) {
+        var tabs = root.querySelectorAll('.install-tab');
+        var panels = root.querySelectorAll('.install-tabs__panel');
+        function activate(tab) {
+            tabs.forEach(function (t) {
+                var on = t === tab;
+                t.classList.toggle('is-active', on);
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            panels.forEach(function (p) {
+                var on = p.id === tab.getAttribute('data-tab');
+                p.classList.toggle('is-active', on);
+                p.hidden = !on;
+            });
+        }
+        tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () { activate(tab); });
+        });
+    });
+
+    // 版本号自动更新：读取 GitHub 最新 Release 的 tag（失败则保留页面静态值）
+    (function () {
+        var el = document.getElementById('meta-version');
+        if (!el || !window.fetch) return;
+        fetch('https://api.github.com/repos/ichris007/outline-rail/releases/latest')
+            .then(function (resp) { return resp.ok ? resp.json() : null; })
+            .then(function (data) {
+                var tag = data && data.tag_name;
+                if (tag && /^v?\d/.test(tag)) el.textContent = tag.replace(/^v/, '');
+            })
+            .catch(function () { /* 网络失败时保留静态版本号 */ });
+    })();
+
+    // 二维码弹窗：交流群 / 支持作者（顶部与底部导航共用）
+    document.querySelectorAll('[data-qr]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var dlg = document.getElementById(btn.getAttribute('data-qr'));
+            if (dlg && typeof dlg.showModal === 'function') dlg.showModal();
+        });
+    });
+    document.querySelectorAll('.qr-dialog').forEach(function (dlg) {
+        var closeBtn = dlg.querySelector('.qr-dialog__close');
+        if (closeBtn) closeBtn.addEventListener('click', function () { dlg.close(); });
+        dlg.addEventListener('click', function (e) {
+            if (e.target !== dlg) return;
+            var r = dlg.getBoundingClientRect();
+            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+                dlg.close();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

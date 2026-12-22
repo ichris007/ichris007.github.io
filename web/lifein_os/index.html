@@ -81,6 +81,8 @@
       <li><a href="#suite">05 Lifein Suite</a></li>
       <li><a href="#install">06 开始使用</a></li>
       <li><a href="#about">07 关于科叔</a></li>
+      <li><button type="button" class="toc-qr" data-qr="dialog-community">交流群</button></li>
+      <li><button type="button" class="toc-qr" data-qr="dialog-donate">支持作者</button></li>
     </ol>
   </div>
 </nav>
@@ -275,9 +277,28 @@
   <div class="wrap footer-inner">
     <span>Lifein · 栖身 · 精进</span>
     <span>基于 Obsidian 的生产力系统 &amp; 人生管理系统</span>
-    <a href="#top">回到顶部 ↑</a>
+    <div class="footer-links">
+      <button type="button" class="foot-qr" data-qr="dialog-community">交流群</button>
+      <button type="button" class="foot-qr" data-qr="dialog-donate">支持作者</button>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
   </div>
 </footer>
+
+<!-- 二维码弹窗：交流群 / 支持作者 -->
+<dialog id="dialog-community" class="qr-dialog" aria-labelledby="dialog-community-title">
+  <button type="button" class="qr-dialog__close" aria-label="关闭">关闭</button>
+  <h2 id="dialog-community-title">加入交流群</h2>
+  <p>扫码加入交流群，一起交流 Obsidian 与效率工具</p>
+  <img class="qr-dialog__img" loading="lazy" src="../assets/wechat-qr.webp" alt="交流群二维码" width="820" height="961">
+</dialog>
+
+<dialog id="dialog-donate" class="qr-dialog" aria-labelledby="dialog-donate-title">
+  <button type="button" class="qr-dialog__close" aria-label="关闭">关闭</button>
+  <h2 id="dialog-donate-title">支持作者</h2>
+  <p>如果这个项目帮到了你，可以扫码请作者喝杯咖啡</p>
+  <img class="qr-dialog__img" loading="lazy" src="../assets/wechat_donate.webp" alt="支持作者二维码" width="937" height="937">
+</dialog>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-label="图片预览">
   <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭图片预览">×</button>
@@ -328,6 +349,23 @@
   closeBtn.addEventListener('click', close);
   lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) close(); });
+
+  // 交流群 / 支持作者 二维码弹窗
+  document.querySelectorAll('[data-qr]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var dlg = document.getElementById(btn.getAttribute('data-qr'));
+      if(dlg && typeof dlg.showModal === 'function') dlg.showModal();
+    });
+  });
+  document.querySelectorAll('.qr-dialog').forEach(function(dlg){
+    var closeBtn = dlg.querySelector('.qr-dialog__close');
+    if(closeBtn) closeBtn.addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('click', function(e){
+      if(e.target !== dlg) return;
+      var r = dlg.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    });
+  });
 })();
 </script>
 <script>window.LIFEIN_SHARE={slug:'lifein-os',slot:'.toolbar',style:'icon',title:'Lifein 人生管理系统 — 把知识、关系与数据收拢到一起',posterTitle:'Lifein 人生管理系统',desc:'基于 Obsidian 的生产力系统 & 人生管理系统示例库：日记与周回顾、项目、任务、习惯、人脉与知识管理，开箱即用。'};</script>
