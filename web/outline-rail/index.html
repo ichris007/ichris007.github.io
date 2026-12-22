@@ -307,7 +307,10 @@
                         <li data-zh="支持搜索、折叠与所有定制项" data-en="Search, folding, and all settings supported">支持搜索、折叠与所有定制项</li>
                     </ul>
                 </div>
-                <img class="entry-card__shot" src="image/outline-rail-zoom.gif" alt="Zoom expand style" loading="lazy">
+                <div class="entry-card__shot-wrap">
+                    <img class="entry-card__shot zoomable" src="image/outline-rail-zoom.gif" alt="缩放展开演示" loading="lazy" role="button" tabindex="0" data-zh-aria="点击放大查看缩放展开演示" data-en-aria="Click to enlarge zoom expand demo" aria-label="点击放大查看缩放展开演示" data-zh-caption="缩放展开 · 碰到触发条立即放大弹出大纲面板" data-en-caption="Zoom expand · scales out on touch">
+                    <span class="zoom-hint" aria-hidden="true" data-zh="点击放大" data-en="Click to zoom">点击放大<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></span>
+                </div>
             </div>
 
             <div class="entry-card entry-card--own">
@@ -322,7 +325,10 @@
                         <li data-zh="点短横线直接跳转，导轨 76% 自适应高" data-en="Click a tick to jump; rail adapts to 76% height">点短横线直接跳转，导轨 76% 自适应高</li>
                     </ul>
                 </div>
-                <img class="entry-card__shot" src="image/outline-rail-wave.gif" alt="Wave preview style" loading="lazy">
+                <div class="entry-card__shot-wrap">
+                    <img class="entry-card__shot zoomable" src="image/outline-rail-wave.gif" alt="波浪预览演示" loading="lazy" role="button" tabindex="0" data-zh-aria="点击放大查看波浪预览演示" data-en-aria="Click to enlarge wave preview demo" aria-label="点击放大查看波浪预览演示" data-zh-caption="波浪预览 · 沿导轨滑动激起高斯波浪与章节预览卡" data-en-caption="Wave preview · dock-style wave with section cards">
+                    <span class="zoom-hint" aria-hidden="true" data-zh="点击放大" data-en="Click to zoom">点击放大<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></span>
+                </div>
             </div>
         </div>
 
@@ -639,6 +645,13 @@
     <img class="qr-dialog__img" loading="lazy" src="image/wechat_donate.webp" alt="支持作者二维码" width="937" height="937">
 </dialog>
 
+<!-- 图片点击放大预览 -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="关闭预览" data-zh="关闭预览" data-en="Close preview">×</button>
+    <img class="lightbox__img" id="lightbox-img" alt="">
+    <div class="lightbox__caption" id="lightbox-caption"></div>
+</div>
+
 <script>
     // 主题切换
     var themeToggle = document.getElementById('themeToggle');
@@ -665,6 +678,9 @@
                     }
                 });
             }
+        });
+        document.querySelectorAll('[data-zh-aria][data-en-aria]').forEach(function (el) {
+            el.setAttribute('aria-label', currentLang === 'ZH' ? el.getAttribute('data-zh-aria') : el.getAttribute('data-en-aria'));
         });
     }
     langToggle.addEventListener('click', function () {
@@ -725,6 +741,45 @@
             }
         });
     });
+
+    // 两种视觉图片：点击放大预览
+    (function () {
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lightbox-img');
+        var lbCaption = document.getElementById('lightbox-caption');
+        var closeBtn = document.getElementById('lightbox-close');
+        if (!lb || !lbImg) return;
+
+        function open(img) {
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lbCaption.textContent = currentLang === 'ZH'
+                ? (img.getAttribute('data-zh-caption') || img.alt)
+                : (img.getAttribute('data-en-caption') || img.alt);
+            lb.hidden = false;
+            closeBtn.focus();
+        }
+        function close() {
+            lb.hidden = true;
+            lbImg.removeAttribute('src');
+            lbCaption.textContent = '';
+        }
+
+        document.querySelectorAll('.entry-card__shot.zoomable').forEach(function (img) {
+            img.addEventListener('click', function () { open(img); });
+            img.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    open(img);
+                }
+            });
+        });
+        closeBtn.addEventListener('click', close);
+        lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !lb.hidden) close();
+        });
+    })();
 </script>
 
 </body>
