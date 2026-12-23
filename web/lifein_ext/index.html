@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子 | Lifein</title>
-<meta name="description" content="不是程序员，但喜欢折腾。这里放着我制作和修改的 Obsidian 插件、Dataview / Datacore 脚本与 CSS Snippets：3 个成品库、7 个插件、2 组脚本、4 套样式，全部免费开源。">
+<meta name="description" content="不是程序员，但喜欢折腾。这里放着我制作和修改的 Obsidian 插件、Dataview / Datacore 脚本与 CSS Snippets：3 个成品库、7 个插件、2 组脚本、5 套样式，全部免费开源。">
 <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e12" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子">
-<meta property="og:description" content="3 个成品库、7 个插件、2 组脚本、4 套样式，全部免费开源。">
+<meta property="og:description" content="3 个成品库、7 个插件、2 组脚本、5 套样式，全部免费开源。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Lifein">
 <meta property="og:url" content="https://lifein.vip/lifein_ext/">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子">
-<meta name="twitter:description" content="3 个成品库、7 个插件、2 组脚本、4 套样式，全部免费开源。">
+<meta name="twitter:description" content="3 个成品库、7 个插件、2 组脚本、5 套样式，全部免费开源。">
 <meta name="twitter:image" content="https://lifein.vip/assets/share/og-lifein-ext.jpg">
 <link rel="stylesheet" href="/assets/share/share.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M11 8v14h10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -667,6 +667,22 @@ ul{ margin:0; padding:0; list-style:none; }
 .d-bases .tr.h{ color:var(--faint); font-family:var(--mono); font-size:.5rem; letter-spacing:.06em; }
 .d-bases .tr span:last-child{ text-align:right; color:var(--accent); }
 
+/* 通栏样式卡（单行独卡时横跨整行，左文右图） */
+.snip--wide{ grid-column:1 / -1; }
+.snip--wide .snip__demo .hero-shot-img{
+  display:block; width:100%; max-width:21rem; height:auto;
+  border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+@media(min-width:700px){
+  .snip--wide{ grid-template-columns:1.15fr .85fr; grid-template-rows:1fr; align-items:stretch; }
+  .snip--wide .snip__txt{ order:1; padding:1.7rem 1.9rem; justify-content:center; }
+  .snip--wide .snip__txt p{ max-width:34rem; }
+  .snip--wide .snip__demo{
+    order:2; border-bottom:0; border-left:1px solid var(--line);
+    min-height:0; padding:1.5rem;
+  }
+}
+
 /* ==========================================================================
    How-to / paths
    ========================================================================== */
@@ -786,11 +802,35 @@ ul{ margin:0; padding:0; list-style:none; }
   .rv{ opacity:1 !important; transform:none !important; transition:none !important; }
   *{ animation:none !important; }
 }
+
+/* ==========================================================================
+   Bilingual (ZH / EN) — pure CSS toggle
+   ========================================================================== */
+.lang-radio{ position:fixed; top:0; left:0; width:1px; height:1px; opacity:0; pointer-events:none; }
+.lang-shell{ display:none; }
+body:has(#lang-zh:checked) .lang-shell[data-lang="zh"],
+body:has(#lang-en:checked) .lang-shell[data-lang="en"]{ display:block; }
+.lang-switch{
+  display:inline-flex; align-items:center; gap:2px; padding:2px;
+  border:1px solid var(--line); border-radius:999px; background:var(--bg-2); flex:none;
+}
+.lang-switch label{
+  cursor:pointer; font-family:var(--mono); font-size:.64rem; font-weight:700;
+  letter-spacing:.04em; padding:.24rem .52rem; border-radius:999px; color:var(--muted);
+  line-height:1.2; transition:background-color .18s, color .18s; user-select:none;
+}
+.lang-switch label:hover{ color:var(--ink); }
+body:has(#lang-zh:checked) .lang-switch label[for="lang-zh"],
+body:has(#lang-en:checked) .lang-switch label[for="lang-en"]{ background:var(--accent); color:#fff; }
+@media(max-width:560px){ .lang-switch label{ padding:.24rem .4rem; font-size:.6rem; } }
+
 </style>
 </head>
 <body>
 <noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
-
+<input class="lang-radio" type="radio" name="lang" id="lang-zh" checked>
+<input class="lang-radio" type="radio" name="lang" id="lang-en">
+<div class="lang-shell" data-lang="zh">
 <!-- ===================== HEADER ===================== -->
 <header class="site-head" id="head">
   <div class="wrap head-in">
@@ -821,6 +861,7 @@ ul{ margin:0; padding:0; list-style:none; }
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
         <span>GitHub</span>
       </a>
+      <span class="lang-switch" role="group" aria-label="Language / 语言"><label for="lang-zh">中文</label><label for="lang-en">EN</label></span>
     </div>
   </div>
 </header>
@@ -862,7 +903,7 @@ ul{ margin:0; padding:0; list-style:none; }
       <div class="stat"><b>3</b><span>个成品库</span></div>
       <div class="stat"><b>7</b><span>个插件</span></div>
       <div class="stat"><b>2</b><span>组脚本</span></div>
-      <div class="stat"><b>4</b><span>套样式</span></div>
+      <div class="stat"><b>5</b><span>套样式</span></div>
     </div>
 
     <div class="hero-index" aria-label="页面索引">
@@ -1354,6 +1395,22 @@ ul{ margin:0; padding:0; list-style:none; }
           <span class="card-more">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
       </a>
+
+      <a class="snip snip--wide rv d1" href="https://lifein.vip/lifein_print/index.html" target="_blank" rel="noopener" aria-label="Lifein Print · PDF 打印样式 — 查看详情">
+        <div class="snip__demo">
+          <img class="hero-shot-img" src="data:image/jpeg;base64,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" alt="Lifein Print · A4 PDF 排版效果预览">
+        </div>
+        <div class="snip__txt">
+          <h3>Lifein Print · PDF 打印样式</h3>
+          <p>专为 Obsidian 原生「导出 PDF」打造的纯 CSS 片段。只管打印、不打扰日常写作，把默认导出变成可直接交付的排版稿。展示页附中英文真实分页预览、5 套配色实时模拟与完整源码。</p>
+          <ul>
+            <li>A4 版心、自动页码、中英分设排版</li>
+            <li>5 套出版级配色 + Style Settings 可视化调节</li>
+            <li>表格、脚注、公式与手动分页全面适配</li>
+          </ul>
+          <span class="card-more">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -1450,6 +1507,7 @@ ul{ margin:0; padding:0; list-style:none; }
       <a href="#styles">样式</a>
       <button type="button" class="foot-qr" data-qr="dialog-community">交流群</button>
       <button type="button" class="foot-qr" data-qr="dialog-donate">支持作者</button>
+      <span class="lang-switch" role="group" aria-label="Language / 语言"><label for="lang-zh">中文</label><label for="lang-en">EN</label></span>
     </div>
   </div>
 </footer>
@@ -1469,10 +1527,707 @@ ul{ margin:0; padding:0; list-style:none; }
   <img class="qr-dialog__img" loading="lazy" src="../assets/wechat_donate.webp" alt="支持作者二维码" width="937" height="937">
 </dialog>
 
+
+</div>
+<div class="lang-shell" data-lang="en">
+<!-- ===================== HEADER ===================== -->
+<header class="site-head" id="en-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#en-top">
+      <span class="brand-mark">L</span>
+      <span class="brand-name">Lifein</span>
+      <span class="brand-sep"></span>
+      <span class="brand-sub">Plugins · Scripts · Styles</span>
+    </a>
+
+    <nav class="nav" id="en-nav">
+      <a href="#en-vaults">Vaults</a>
+      <a href="#en-plugins">Plugins</a>
+      <a href="#en-scripts">Scripts</a>
+      <a href="#en-styles">Styles</a>
+      <a href="#en-use">How to Use</a>
+      <a href="#en-about">About</a>
+      <button type="button" class="nav-qr" data-qr="en-dialog-community">Community</button>
+      <button type="button" class="nav-qr" data-qr="en-dialog-donate">Support</button>
+    </nav>
+
+    <div class="head-act">
+      <button class="icon-btn" id="en-themeBtn" aria-label="Toggle dark / light" title="Toggle dark / light">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn--ghost btn--sm" href="https://github.com/ichris007" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <span class="lang-switch" role="group" aria-label="Language / 语言"><label for="lang-zh">中文</label><label for="lang-en">EN</label></span>
+    </div>
+  </div>
+</header>
+
+<main id="en-top">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-bg"><div class="grid-lines"></div></div>
+
+  <div class="wrap hero-in">
+    <div class="pill rv">
+      <b>Not a programmer, but loves tinkering</b>
+      <i>FREE / OPEN SOURCE</i>
+    </div>
+
+    <h1 class="rv d1">
+      Make Obsidian<br>
+      <span class="g">feel like yours.</span>
+    </h1>
+
+    <p class="hero-lead rv d2">
+      Plugins, scripts, and <b>CSS snippets</b> I made and tweaked myself—not a tutorial roundup, but things you can drop straight into your vault.
+      From complete starter vaults to a single copy-paste style, pick the piece you're missing.
+    </p>
+
+    <div class="hero-cta rv d2">
+      <a class="btn btn--primary" href="#en-vaults">
+        Explore the toolkit
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="https://github.com/ichris007" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        All repositories
+      </a>
+    </div>
+
+    <div class="stats rv d3">
+      <div class="stat"><b>3</b><span>starter vaults</span></div>
+      <div class="stat"><b>7</b><span>plugins</span></div>
+      <div class="stat"><b>2</b><span>script sets</span></div>
+      <div class="stat"><b>5</b><span>styles</span></div>
+    </div>
+
+    <div class="hero-index" aria-label="Page index">
+      <div class="hi-h">INDEX</div>
+      <a class="hi-row" href="#en-vaults"><em>01</em>Vaults<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hi-row" href="#en-plugins"><em>02</em>Plugins<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hi-row" href="#en-scripts"><em>03</em>Scripts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hi-row" href="#en-styles"><em>04</em>Styles<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="hi-row" href="#en-use"><em>05</em>How to Use<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+
+  <!-- mock window -->
+  <div class="wrap mock-zone rv d3">
+    <div class="mock-glow"></div>
+    <div class="window" aria-hidden="true">
+      <div class="win-bar">
+        <span class="win-dots"><i></i><i></i><i></i></span>
+        <span class="win-tab">Today · 2026-12-04</span>
+        <span class="win-badge">LIFEIN OS</span>
+      </div>
+      <div class="win-body">
+        <div class="ribbon">
+          <span class="rb on"></span><span class="rb"></span><span class="rb"></span>
+          <span class="rb"></span><span class="rb"></span><span class="rb"></span>
+        </div>
+
+        <div class="side">
+          <div class="side-h">Files</div>
+          <div class="file on"><span></span>Today</div>
+          <div class="file"><span></span>Weekly Review</div>
+          <div class="file"><span></span>Tasks · Action</div>
+          <div class="file"><span></span>Habit Tracker</div>
+          <div class="side-gap"></div>
+          <div class="side-h">Views</div>
+          <div class="file"><span></span>Knowledge Dashboard</div>
+          <div class="file"><span></span>Project Overview</div>
+        </div>
+
+        <div class="note">
+          <div class="note-h">Today · Dec 4 <span class="note-tag">#journal</span></div>
+          <div class="props">
+            <div class="prop">Weather <b>Sunny</b></div>
+            <div class="prop">Mood <b>Focused</b></div>
+            <div class="prop">Energy <b>78</b></div>
+          </div>
+          <div class="callout"><b>Only one thing today:</b> finish the setup guide; everything else can wait.</div>
+          <div class="tasklist">
+            <div class="task done"><span class="box"></span><span>Sort plugin list</span></div>
+            <div class="task"><span class="box"></span><span>Write installation guide</span><span class="due">in 2 days</span></div>
+            <div class="task"><span class="box"></span><span>Screenshots + optimize</span></div>
+            <div class="task"><span class="box"></span><span>Send an update email</span><span class="due">Today</span></div>
+            <div class="task"><span class="box"></span><span>Organize asset library</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h">Action Space <b>TaskFlow</b></div>
+          <div class="pgrp">
+            <span class="pk">NEXT</span>
+            <div class="pcard">Finish installation guide<i>25 min</i></div>
+            <div class="pcard">Check screenshot sizes<i>10 min</i></div>
+          </div>
+          <div class="pgrp">
+            <span class="pk b">TODAY</span>
+            <div class="pcard">Send update email<i>15 min</i></div>
+          </div>
+          <div class="pgrp">
+            <span class="pk g">@Desktop</span>
+            <div class="pcard">Organize asset library<i>30 min</i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 01 VAULTS ===================== -->
+<section class="section section--tint" id="en-vaults">
+  <div class="wrap">
+    <div class="sec-kicker rv">Vaults</div>
+    <div class="sec-head rv">
+      <span class="sec-num">01</span>
+      <h2>Starter vaults: download, open, move in</h2>
+    </div>
+    <p class="sec-lede rv">
+      Not a pile of loose templates, but complete vaults already up and running. <b>Download → open the folder in Obsidian → make it yours</b>,
+      skipping the weeks of building structure from scratch.
+    </p>
+
+    <div class="sec-rule rv"></div>
+
+    <div class="vaults">
+      <a class="vcard rv" href="../lifein_os/index.html" target="_blank" rel="noopener">
+        <div class="vcard__top">
+          <span class="vcard__label"><i></i>Vault</span>
+          <span class="vcard__idx">01</span>
+        </div>
+        <div class="vcard__body">
+          <h3>Lifein OS</h3>
+          <div class="vcard__sub">Productivity &amp; life management</div>
+          <p class="vcard__desc">
+            A complete example vault built in Obsidian: tasks, daily notes, goals, reviews, and projects connected in one line.
+            The structure isn't for display—it grew out of how it's actually used every day.
+          </p>
+          <div class="vcard__tags">
+            <span class="tag">Ready to use</span>
+            <span class="tag">Fully local</span>
+            <span class="tag">Regularly updated</span>
+          </div>
+        </div>
+        <div class="vcard__foot">
+          Overview · UI &amp; features
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="vcard vcard--b rv d1" href="../lifein_ats/index.html" target="_blank" rel="noopener">
+        <div class="vcard__top">
+          <span class="vcard__label"><i></i>Vault</span>
+          <span class="vcard__idx">02</span>
+        </div>
+        <div class="vcard__body">
+          <h3>Lifein ATS</h3>
+          <div class="vcard__sub">Fully local candidate management</div>
+          <p class="vcard__desc">
+            A knowledge-driven recruiting system. Jobs, candidates, interview notes, and follow-up rhythm all live in the vault,
+            with original résumés right beside your own notes—your data never leaves your machine.
+          </p>
+          <div class="vcard__tags">
+            <span class="tag">Data stays local</span>
+            <span class="tag">Full hiring flow</span>
+            <span class="tag">Knowledge-driven</span>
+          </div>
+        </div>
+        <div class="vcard__foot">
+          Overview · UI &amp; features
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="vcard vcard--c rv d2" href="https://github.com/ichris007/Obsidian-Habit-Tracker" target="_blank" rel="noopener">
+        <div class="vcard__top">
+          <span class="vcard__label"><i></i>Vault</span>
+          <span class="vcard__idx">03</span>
+        </div>
+        <div class="vcard__body">
+          <h3>Habit Tracker</h3>
+          <div class="vcard__sub">A check-in vault running on Datacore</div>
+          <p class="vcard__desc">
+            Daily check-ins go straight into each day's note frontmatter, with a visual dashboard alongside.
+            Your records stay in your Markdown, not on someone else's app server.
+          </p>
+          <div class="vcard__tags">
+            <span class="tag">frontmatter storage</span>
+            <span class="tag">Visual dashboard</span>
+            <span class="tag">No external services</span>
+          </div>
+        </div>
+        <div class="vcard__foot">
+          github.com/ichris007/Obsidian-Habit-Tracker
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 PLUGINS ===================== -->
+<section class="section" id="en-plugins">
+  <div class="wrap">
+    <div class="sec-kicker rv">Plugins</div>
+    <div class="sec-head rv">
+      <span class="sec-num">02</span>
+      <h2>Plugins: filling the gaps in Obsidian</h2>
+    </div>
+    <p class="sec-lede rv">
+      All of these are things I use every day. The bar is simple: <b>don't change how you already take notes</b>.
+      Install one and get an extra view; turn it off and leave no trace.
+    </p>
+
+    <div class="sec-rule rv"></div>
+
+    <div class="plugins">
+      <a class="pcard-l pcard-l--wide rv" href="../taskflow/index.html" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7M4 12h5M4 18h6"/><path d="M14 8l2.5 2.5L21 6"/><path d="M14 17l2.5 2.5L21 15"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">TaskFlow Action Workspace <span class="pc-official">Community plugin</span></div>
+            <div class="pc-meta">Built on Obsidian Tasks · zero migration</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          Leaves your existing task syntax and queries untouched, adding an <b>Action Space</b> on top:
+          reorganize tasks by time, GTD, and context, turning "what should I do?" into "do this one".
+        </p>
+        <div class="pc-foot">Plugin details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="pcard-l rv d1" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/%E9%9A%8F%E6%89%8B%E8%AE%B0%EF%BC%88jot%EF%BC%89" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico v2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">Quick Jot</div>
+            <div class="pc-meta">Fast capture · fleeting notes</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          A landing pad for ideas. Nested tags, attachment uploads, calendar view, and full-text search—so even fleeting notes can be found again.
+        </p>
+        <div class="pc-foot">View details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="pcard-l rv d1" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/%E7%94%9F%E6%97%A5%E6%8F%90%E9%86%92" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico v3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20V9h14v11"/><path d="M12 9V5"/><path d="M9 5h6"/><path d="M5 13h14"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">Birthday Reminder</div>
+            <div class="pc-meta">Solar / lunar calendar · smart calendar</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          Automatic solar-to-lunar conversion, with Chinese zodiac and star sign shown too. A smart calendar view that fits both the sidebar and the main window.
+        </p>
+        <div class="pc-foot">View details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="pcard-l rv d2" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/nav-dock%E2%80%94%E2%80%94ribbon%E5%B8%B8%E7%94%A8%E5%AF%BC%E8%88%AA%E9%A1%B5" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico v4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="2"/><path d="M14 8h7M14 12h7M14 16h5"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">Nav Dock</div>
+            <div class="pc-meta">Floating navigation beside the Ribbon</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          Pin frequently used navigation pages, cheat sheets, and notes beside the Ribbon. Hover or click to view them in a floating panel without opening another tab.
+        </p>
+        <div class="pc-foot">View details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="pcard-l rv d2" href="https://lifein.vip/%E6%8F%92%E4%BB%B6/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%85%B3%E6%8F%92%E4%BB%B6" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico v5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">Quick Toggle</div>
+            <div class="pc-meta">Flip plugin states in seconds</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          Turn plugins on or off right from a custom list without opening Settings. Handy when troubleshooting conflicts or temporarily disabling a plugin.
+        </p>
+        <div class="pc-foot">View details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="pcard-l pcard-l--wide rv d3" href="../line-actions/index.html" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico v6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="3" height="3" rx="1"/><rect x="3" y="10.5" width="3" height="3" rx="1"/><rect x="3" y="16" width="3" height="3" rx="1"/><path d="M10 6.5h11M10 12h11M10 17.5h7"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">Line Actions <span class="pc-official">Community plugin</span></div>
+            <div class="pc-meta">Contextual actions · line-start &amp; selection entries</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          Not another toolbar, but a <b>configurable action system</b>. Line-start and selection toolbars share one set of categories, commands, and execution logic,
+          with custom commands, native Obsidian commands, and <b>multi-line block editing</b>—so editing actions happen right where you are.
+        </p>
+        <div class="pc-foot">Plugin details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="pcard-l rv d3" href="../outline-rail/index.html" target="_blank" rel="noopener">
+        <div class="pc-head">
+          <span class="pc-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16"/><path d="M10 6h10M10 10h7M10 14h10M10 18h6"/></svg>
+          </span>
+          <div>
+            <div class="pc-title">Outline Rail <span class="pc-official">Community plugin</span></div>
+            <div class="pc-meta">Side outline navigation · hover to expand</div>
+          </div>
+        </div>
+        <p class="pc-desc">
+          A slim column of dashes along the editor edge that expands into a full outline on hover. Supports search, collapsing, current-section following, and click-to-jump;
+          right-click a heading to copy, cut, or delete a whole section. Switch between zoom expand and wave preview on the fly.
+        </p>
+        <div class="pc-foot">Plugin details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 SCRIPTS ===================== -->
+<section class="section section--tint" id="en-scripts">
+  <div class="wrap">
+    <div class="sec-kicker rv">Scripts</div>
+    <div class="sec-head rv">
+      <span class="sec-num">03</span>
+      <h2>Scripts: copy a snippet, paste it into a note</h2>
+    </div>
+    <p class="sec-lede rv">
+      The parts not packaged as plugins live right in your notes via Dataview / Datacore.
+      <b>Change two paths and they run</b>; delete them if something breaks—no data is harmed.
+    </p>
+
+    <div class="sec-rule rv"></div>
+
+    <div class="scripts">
+      <a class="scard rv" href="https://lifein.vip/%E8%84%9A%E6%9C%AC/dataview%E4%BB%A3%E7%A0%81" target="_blank" rel="noopener" aria-label="Dataview Snippets — View details">
+        <div class="scard__head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <b>dataview</b> / Snippet <span>DATAVIEWJS</span>
+        </div>
+        <div class="scard__body">
+          <h3>Dataview Snippets</h3>
+          <p>
+            Use DataviewJS to render the Tasks plugin's native task list as a card-style panel;
+            plus a pixel-grid year countdown for your home page so you can see how much of the year is left at a glance.
+          </p>
+          <div class="sitems">
+            <div class="sitem">Card-style task panel <i>dataviewjs</i></div>
+            <div class="sitem">Year countdown · pixel grid <i>dataviewjs</i></div>
+          </div>
+          <div class="card-foot">
+            <span class="snote-txt">Pure DataviewJS—paste into any note, change two paths and go.</span>
+            <span class="card-more">View details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </a>
+
+      <a class="scard rv d1" href="https://lifein.vip/%E8%84%9A%E6%9C%AC/datacore%E4%BB%A3%E7%A0%81" target="_blank" rel="noopener" aria-label="Datacore Snippets — View details">
+        <div class="scard__head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <b>datacore</b> / Snippet <span>DCS</span>
+        </div>
+        <div class="scard__body">
+          <h3>Datacore Snippets</h3>
+          <p>
+            Three dashboards built on Datacore: vault statistics, an interactive overview (note heatmap + memory dashboard),
+            and the same habit tracker that ships with the starter vault.
+          </p>
+          <div class="sitems">
+            <div class="sitem">VaultInsight stats dashboard <i>Stats</i></div>
+            <div class="sitem">Overview · heatmap + dashboard <i>Visual</i></div>
+            <div class="sitem">Habit Tracker <i>Check-in</i></div>
+          </div>
+          <div class="card-foot">
+            <span class="snote-txt">All three share one set of style variables, so colors follow your vault.</span>
+            <span class="card-more">View details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 STYLES ===================== -->
+<section class="section" id="en-styles">
+  <div class="wrap">
+    <div class="sec-kicker rv">Snippets</div>
+    <div class="sec-head rv">
+      <span class="sec-num">04</span>
+      <h2>Styles: change the look, never the data</h2>
+    </div>
+    <p class="sec-lede rv">
+      Pure CSS. Drop into <b>.obsidian/snippets/</b>, flip the switch, and it takes effect. Don't like it? Turn it off—
+      not a single note gets damaged.
+    </p>
+
+    <div class="sec-rule rv"></div>
+
+    <div class="snips">
+      <a class="snip rv" href="https://lifein.vip/%E6%A0%B7%E5%BC%8F/%E6%97%A5%E8%AE%B0%E6%A8%A1%E6%9D%BF" target="_blank" rel="noopener" aria-label="Daily Note Template — View details">
+        <div class="snip__demo">
+          <div class="d-diary">
+            <div class="dh"><b>Dec 4 · Thu</b><i>Skin 03</i></div>
+            <div class="d-line l"></div>
+            <div class="d-line m"></div>
+            <div class="d-line s"></div>
+          </div>
+        </div>
+        <div class="snip__txt">
+          <h3>Daily Note Template</h3>
+          <p>A smart, structured, visual daily journal that rotates a fresh "daily skin" each day so writing never gets stale.</p>
+          <ul>
+            <li>Structured fields, fill as you go</li>
+            <li>Skin rotates by date</li>
+          </ul>
+          <span class="card-more">View details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
+      <a class="snip rv d1" href="https://lifein.vip/%E6%A0%B7%E5%BC%8F/callout%E6%A0%B7%E5%BC%8F" target="_blank" rel="noopener" aria-label="Callout Styles — View details">
+        <div class="snip__demo">
+          <div class="d-callout">
+            <div class="c"><b>Sidenote · Right</b><span></span><span style="width:70%"></span></div>
+            <div class="c alt"><b>Sidenote · Both sides</b><span></span><span style="width:55%"></span></div>
+          </div>
+        </div>
+        <div class="snip__txt">
+          <h3>Callout Styles</h3>
+          <p>Turn callouts into sidenotes beside the body text, right-side or double-sided, so you don't have to jump back and forth while reading long articles.</p>
+          <ul>
+            <li>Right-side sidenotes</li>
+            <li>Double / single sided</li>
+          </ul>
+          <span class="card-more">View details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
+      <a class="snip rv d1" href="https://lifein.vip/%E6%A0%B7%E5%BC%8F/tasks%E7%9B%B8%E5%85%B3" target="_blank" rel="noopener" aria-label="Tasks Styling — View details">
+        <div class="snip__demo">
+          <div class="d-task">
+            <div class="row on"><span class="bx"></span><em>Sort plugin list</em></div>
+            <div class="row"><span class="bx"></span><em>Write installation guide</em><span class="cap">Due in 2 days</span></div>
+            <div class="row"><span class="bx"></span><em>Send update email</em><span class="cap red">Overdue</span></div>
+          </div>
+        </div>
+        <div class="snip__txt">
+          <h3>Tasks Styling</h3>
+          <p>Toolbar beautification and deep style customization; replace due-date icons with readable capsule labels like "Due in 2 days".</p>
+          <ul>
+            <li>Toolbar beautification</li>
+            <li>Due dates as capsule labels</li>
+          </ul>
+          <span class="card-more">View details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
+      <a class="snip rv d2" href="https://lifein.vip/%E6%A0%B7%E5%BC%8F/bases%E6%A0%B7%E5%BC%8F%E4%BC%98%E5%8C%96" target="_blank" rel="noopener" aria-label="Bases Styling — View details">
+        <div class="snip__demo">
+          <div class="d-bases">
+            <div class="tb"><i></i><i></i><i></i><i></i></div>
+            <div class="tr h"><span>Note</span><span>Type</span><span>Updated</span></div>
+            <div class="tr"><span>TaskFlow Guide</span><span>Doc</span><span>12-04</span></div>
+            <div class="tr"><span>Weekly Review</span><span>Journal</span><span>12-03</span></div>
+            <div class="tr"><span>Plugin List</span><span>Index</span><span>11-28</span></div>
+          </div>
+        </div>
+        <div class="snip__txt">
+          <h3>Bases Styling</h3>
+          <p>Hide the toolbar until hover. A cleaner database view so a row of buttons doesn't distract from your table.</p>
+          <ul>
+            <li>Hide toolbar / reveal on hover</li>
+            <li>Works in the sidebar too</li>
+          </ul>
+          <span class="card-more">View details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
+      <a class="snip snip--wide rv d1" href="https://lifein.vip/lifein_print/index.html" target="_blank" rel="noopener" aria-label="Lifein Print · PDF Print Styles — View details">
+        <div class="snip__demo">
+          <img class="hero-shot-img" src="data:image/jpeg;base64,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" alt="Lifein Print · A4 PDF layout preview">
+        </div>
+        <div class="snip__txt">
+          <h3>Lifein Print · PDF Print Styles</h3>
+          <p>A pure CSS snippet built for Obsidian's native "Export PDF". Print only—never disturbing daily writing—turning default exports into a publication-ready manuscript. Its showcase includes real Chinese &amp; English pagination previews, live 5-palette simulation, and full source code.</p>
+          <ul>
+            <li>A4 page box, auto page numbers, separate Chinese &amp; English typography</li>
+            <li>5 publication-grade palettes + Style Settings controls</li>
+            <li>Full support for tables, footnotes, math, and manual page breaks</li>
+          </ul>
+          <span class="card-more">View details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 HOW TO USE ===================== -->
+<section class="section section--tint" id="en-use">
+  <div class="wrap">
+    <div class="sec-kicker rv">Get started</div>
+    <div class="sec-head rv">
+      <span class="sec-num">05</span>
+      <h2>Three paths—pick one to start</h2>
+    </div>
+    <p class="sec-lede rv">
+      Want the easy route? Grab a starter vault. Missing just one feature? Install a plugin. Only want a fresh look? Copy a CSS snippet.
+    </p>
+
+    <div class="sec-rule rv"></div>
+
+    <div class="paths">
+      <div class="path rv">
+        <div class="path__k">Path A · Vault</div>
+        <h3>Use a starter vault</h3>
+        <p>For starting a system from scratch, or starting over.</p>
+        <ol>
+          <li>Download the whole vault from GitHub (or clone it)</li>
+          <li>In Obsidian, choose "Open folder as vault"</li>
+          <li>Edit it to fit your habits—get it running first</li>
+        </ol>
+      </div>
+
+      <div class="path rv d1">
+        <div class="path__k">Path B · Plugin</div>
+        <h3>Install a plugin</h3>
+        <p>You already have a vault and want to add one capability.</p>
+        <ol>
+          <li>Settings → Community plugins → turn off Restricted mode</li>
+          <li>Browse, search the plugin name, install and enable</li>
+          <li>To follow the latest release, add the repo address via BRAT</li>
+        </ol>
+      </div>
+
+      <div class="path rv d2">
+        <div class="path__k">Path C · Snippet</div>
+        <h3>Paste a script / style</h3>
+        <p>Lowest cost—just delete it if something breaks.</p>
+        <ol>
+          <li>Put CSS in <code>.obsidian/snippets/</code></li>
+          <li>Enable it under Appearance settings</li>
+          <li>Paste Dataview / Datacore code straight into a note</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 AUTHOR ===================== -->
+<section class="section" id="en-about">
+  <div class="wrap narrow">
+    <div class="author rv">
+      <div class="avatar">C</div>
+      <div>
+        <h3>Chris · 科叔</h3>
+        <p>
+          Not a programmer, but loves tinkering. Recruiting by day, Obsidian by night, with work and life in the same vault.
+          Everything here was something I used and smoothed out myself first—<b>no features that exist just to show off</b>.
+        </p>
+        <div class="author__links">
+          <a class="chip" href="https://lifein.vip" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18Z"/></svg>
+            lifein.vip
+          </a>
+          <a class="chip" href="https://github.com/ichris007" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>
+      © 2026 Lifein · Content curated from <a href="https://lifein.vip" target="_blank" rel="noopener">lifein.vip</a><br>
+      All free and open source—use as you like; just credit the source when reposting.
+    </p>
+    <div class="foot-links">
+      <a href="#en-vaults">Vaults</a>
+      <a href="#en-plugins">Plugins</a>
+      <a href="#en-scripts">Scripts</a>
+      <a href="#en-styles">Styles</a>
+      <button type="button" class="foot-qr" data-qr="en-dialog-community">Community</button>
+      <button type="button" class="foot-qr" data-qr="en-dialog-donate">Support</button>
+      <span class="lang-switch" role="group" aria-label="Language / 语言"><label for="lang-zh">中文</label><label for="lang-en">EN</label></span>
+    </div>
+  </div>
+</footer>
+
+<!-- QR dialogs: Community / Support -->
+<dialog id="en-dialog-community" class="qr-dialog" aria-labelledby="en-dialog-community-title">
+  <button type="button" class="qr-dialog__close" aria-label="Close">Close</button>
+  <h2 id="en-dialog-community-title">Join the Community</h2>
+  <p>Scan to join the community and talk Obsidian &amp; productivity tools</p>
+  <img class="qr-dialog__img" loading="lazy" src="../assets/wechat-qr.webp" alt="Community QR code" width="820" height="961">
+</dialog>
+
+<dialog id="en-dialog-donate" class="qr-dialog" aria-labelledby="en-dialog-donate-title">
+  <button type="button" class="qr-dialog__close" aria-label="Close">Close</button>
+  <h2 id="en-dialog-donate-title">Support the Author</h2>
+  <p>If this project helped you, scan to buy the author a coffee</p>
+  <img class="qr-dialog__img" loading="lazy" src="../assets/wechat_donate.webp" alt="Donation QR code" width="937" height="937">
+</dialog>
+
+
+</div>
 <script>
+
 (function(){
   var root = document.documentElement;
   var KEY = 'lifein-tools-theme';
+  var LANG_KEY = 'lifein-tools-lang';
+  var META = {
+    zh: {
+      title: '插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子 | Lifein',
+      desc: '3 个成品库、7 个插件、2 组脚本、5 套样式，全部免费开源。',
+      poster: '插件 · 脚本 · 样式'
+    },
+    en: {
+      title: 'Plugins · Scripts · Styles — Make Obsidian feel like yours | Lifein',
+      desc: '3 starter vaults, 7 plugins, 2 script sets, 5 styles—all free and open source.',
+      poster: 'Plugins · Scripts · Styles'
+    }
+  };
 
   // ---- theme ----
   var saved = null;
@@ -1481,19 +2236,61 @@ ul{ margin:0; padding:0; list-style:none; }
   else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     root.setAttribute('data-theme', 'dark');
   }
-  var btn = document.getElementById('themeBtn');
-  btn.addEventListener('click', function(){
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem(KEY, next); } catch(e){}
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#0c0d11' : '#faf9f7');
+  document.querySelectorAll('.icon-btn[id$="themeBtn"]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEY, next); } catch(e){}
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', next === 'dark' ? '#0c0d11' : '#faf9f7');
+    });
   });
 
+  // ---- language ----
+  var langZh = document.getElementById('lang-zh');
+  var langEn = document.getElementById('lang-en');
+  function applyLang(){
+    var isEn = langEn.checked;
+    var k = isEn ? 'en' : 'zh';
+    var m = META[k];
+    root.lang = isEn ? 'en' : 'zh-CN';
+    document.title = m.title;
+    var descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', m.desc);
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', m.title);
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', m.desc);
+    var twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute('content', m.title);
+    var twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute('content', m.desc);
+    try { localStorage.setItem(LANG_KEY, k); } catch(e){}
+    if (window.LIFEIN_SHARE) {
+      window.LIFEIN_SHARE.title = m.title;
+      window.LIFEIN_SHARE.posterTitle = m.poster;
+      window.LIFEIN_SHARE.desc = m.desc;
+    }
+    var shell = document.querySelector('.lang-shell[data-lang="' + k + '"]');
+    if (shell) {
+      shell.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+      var shareBtn = document.querySelector('.share-root');
+      var slot = shell.querySelector('.head-act');
+      if (shareBtn && slot && shareBtn.parentNode !== slot) slot.appendChild(shareBtn);
+    }
+  }
+  if (langZh && langEn) {
+    langZh.addEventListener('change', applyLang);
+    langEn.addEventListener('change', applyLang);
+    try { if (localStorage.getItem(LANG_KEY) === 'en') langEn.checked = true; } catch(e){}
+    applyLang();
+    window.addEventListener('load', applyLang);
+  }
+
   // ---- sticky header shadow ----
-  var head = document.getElementById('head');
+  var heads = document.querySelectorAll('.site-head');
   var onScroll = function(){
-    head.classList.toggle('is-stuck', window.scrollY > 8);
+    heads.forEach(function(h){ h.classList.toggle('is-stuck', window.scrollY > 8); });
   };
   onScroll();
   window.addEventListener('scroll', onScroll, {passive:true});
@@ -1512,19 +2309,22 @@ ul{ margin:0; padding:0; list-style:none; }
   }
 
   // ---- nav active state ----
-  var links = [].slice.call(document.querySelectorAll('#nav a'));
-  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
-  if ('IntersectionObserver' in window && secs.length) {
-    var io2 = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (!en.isIntersecting) return;
-        links.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id); });
-      });
-    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
-    secs.forEach(function(s){ io2.observe(s); });
-  }
+  document.querySelectorAll('.lang-shell .nav').forEach(function(nav){
+    var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var shell = nav.closest('.lang-shell');
+    var secs = links.map(function(a){ return shell.querySelector(a.getAttribute('href')); }).filter(Boolean);
+    if ('IntersectionObserver' in window && secs.length) {
+      var io2 = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (!en.isIntersecting) return;
+          links.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id); });
+        });
+      }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+      secs.forEach(function(s){ io2.observe(s); });
+    }
+  });
 
-  // ---- 交流群 / 支持作者 二维码弹窗 ----
+  // ---- QR dialogs ----
   document.querySelectorAll('[data-qr]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var dlg = document.getElementById(btn.getAttribute('data-qr'));
@@ -1541,8 +2341,9 @@ ul{ margin:0; padding:0; list-style:none; }
     });
   });
 })();
+
 </script>
-<script>window.LIFEIN_SHARE={slug:'lifein-ext',slot:'.head-act',style:'icon',title:'插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子',posterTitle:'插件 · 脚本 · 样式',desc:'3 个成品库、7 个插件、2 组脚本、4 套样式，全部免费开源。'};</script>
+<script>window.LIFEIN_SHARE={slug:'lifein-ext',slot:'.head-act',style:'icon',title:'插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子 | Lifein',posterTitle:'插件 · 脚本 · 样式',desc:'3 个成品库、7 个插件、2 组脚本、5 套样式，全部免费开源。'};</script>
 <script src="/assets/share/share.js" defer></script>
 </body>
 </html>
