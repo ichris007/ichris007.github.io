@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子 | Lifein</title>
-<meta name="description" content="不是程序员，但喜欢折腾。这里放着我制作和修改的 Obsidian 插件、Dataview / Datacore 脚本与 CSS Snippets：3 个成品库、7 个插件、2 组脚本、5 套样式，全部免费开源。">
+<meta name="description" content="不是程序员，但喜欢折腾。这里放着我制作和修改的 Obsidian 插件、Dataview / Datacore 脚本与 CSS Snippets：3 个成品库、1 套主题、7 个插件、2 组脚本、5 套样式，全部免费开源。">
 <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d0e12" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子">
-<meta property="og:description" content="3 个成品库、7 个插件、2 组脚本、5 套样式，全部免费开源。">
+<meta property="og:description" content="3 个成品库、1 套主题、7 个插件、2 组脚本、5 套样式，全部免费开源。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="Lifein">
 <meta property="og:url" content="https://lifein.vip/lifein_ext/">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子">
-<meta name="twitter:description" content="3 个成品库、7 个插件、2 组脚本、5 套样式，全部免费开源。">
+<meta name="twitter:description" content="3 个成品库、1 套主题、7 个插件、2 组脚本、5 套样式，全部免费开源。">
 <meta name="twitter:image" content="https://lifein.vip/assets/share/og-lifein-ext.jpg">
 <link rel="stylesheet" href="/assets/share/share.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M11 8v14h10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -265,9 +265,9 @@ ul{ margin:0; padding:0; list-style:none; }
 .stats{
   display:grid; grid-template-columns:repeat(2,1fr); gap:0;
   margin-top:3.2rem; border-top:1px solid var(--line);
-  max-width:40rem;
+  max-width:48rem;
 }
-@media(min-width:640px){ .stats{ grid-template-columns:repeat(4,1fr); } }
+@media(min-width:640px){ .stats{ grid-template-columns:repeat(5,1fr); } }
 .stat{ padding:1.15rem 0 0; position:relative; }
 .stat + .stat{ padding-left:1.25rem; }
 @media(min-width:640px){ .stat + .stat{ border-left:1px solid var(--line); } }
@@ -277,6 +277,7 @@ ul{ margin:0; padding:0; list-style:none; }
   .stat + .stat{ padding-left:0; border-left:0; }
   .stat:nth-child(2n){ border-left:1px solid var(--line); padding-left:1.25rem; }
   .stat:nth-child(n+3){ border-top:1px solid var(--line); padding-top:1.1rem; }
+  .stat:nth-child(5){ grid-column:1 / -1; border-left:0; padding-left:0; }
 }
 
 .stat b{
@@ -604,7 +605,7 @@ ul{ margin:0; padding:0; list-style:none; }
 }
 .snip:hover{ transform:translateY(-3px); box-shadow:var(--sh-2); border-color:var(--accent-line); }
 .snip__txt{ padding:1.3rem 1.35rem; display:flex; flex-direction:column; }
-.snip__txt h3{ font-size:1rem; margin-bottom:.4rem; display:flex; align-items:center; }
+.snip__txt h3{ font-size:1rem; margin-bottom:.4rem; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; }
 .snip__txt p{ font-size:.83rem; color:var(--muted); line-height:1.75; }
 .snip__txt ul{ margin-top:.75rem; display:flex; flex-direction:column; gap:.3rem; }
 .snip__txt li{ font-size:.78rem; color:var(--ink-2); padding-left:.9rem; position:relative; }
@@ -904,6 +905,7 @@ body:has(#lang-en:checked) .lang-switch label[for="lang-en"]{ background:var(--a
 
     <div class="stats rv d3">
       <div class="stat"><b>3</b><span>个成品库</span></div>
+      <div class="stat"><b>1</b><span>套主题</span></div>
       <div class="stat"><b>7</b><span>个插件</span></div>
       <div class="stat"><b>2</b><span>组脚本</span></div>
       <div class="stat"><b>5</b><span>套样式</span></div>
@@ -1095,12 +1097,12 @@ body:has(#lang-en:checked) .lang-switch label[for="lang-en"]{ background:var(--a
           <div class="hero-shot-img hero-shot-img--theme" role="img" aria-label="Lifein 主题暗色主界面全景"></div>
         </div>
         <div class="snip__txt">
-          <h3>Lifein Theme · Obsidian 主题</h3>
+          <h3>Lifein Theme · Obsidian 主题 <span class="pc-official">已上架官方主题市场</span></h3>
           <p>不是简单换色，而是一整套可调的界面系统：配色、布局、侧栏、排版、属性面板与插件外观，全部收进同一个 Style Settings 面板。想极简就极简，想有质感就有质感。</p>
           <ul>
             <li>225 个可调参数 · 9 套成品配色 · 4 种整体布局</li>
             <li>悬浮侧栏、玻璃质感、Banner 与属性面板深度打磨</li>
-            <li>已上架 Obsidian 主题市场，MIT 协议开源</li>
+            <li>MIT 协议开源，持续迭代</li>
           </ul>
           <span class="card-more">查看详情<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
@@ -1639,6 +1641,7 @@ body:has(#lang-en:checked) .lang-switch label[for="lang-en"]{ background:var(--a
 
     <div class="stats rv d3">
       <div class="stat"><b>3</b><span>starter vaults</span></div>
+      <div class="stat"><b>1</b><span>theme</span></div>
       <div class="stat"><b>7</b><span>plugins</span></div>
       <div class="stat"><b>2</b><span>script sets</span></div>
       <div class="stat"><b>5</b><span>styles</span></div>
@@ -1831,12 +1834,12 @@ body:has(#lang-en:checked) .lang-switch label[for="lang-en"]{ background:var(--a
           <div class="hero-shot-img hero-shot-img--theme" role="img" aria-label="Lifein Theme dark workspace overview"></div>
         </div>
         <div class="snip__txt">
-          <h3>Lifein Theme · Obsidian Theme</h3>
+          <h3>Lifein Theme · Obsidian Theme <span class="pc-official">Listed in the Official Theme Market</span></h3>
           <p>More than a color swap—a configurable interface system. Colors, layouts, sidebars, typography, properties and plugin styling all live in one Style Settings panel. Minimal or richly textured, it is up to you.</p>
           <ul>
             <li>225 adjustable settings · 9 curated color schemes · 4 overall layouts</li>
             <li>Hover sidebars, glass finishes, banners and enhanced properties</li>
-            <li>Listed in the Obsidian Community Themes, open source under MIT</li>
+            <li>Open source under MIT, actively maintained</li>
           </ul>
           <span class="card-more">View details<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
@@ -2294,12 +2297,12 @@ body:has(#lang-en:checked) .lang-switch label[for="lang-en"]{ background:var(--a
   var META = {
     zh: {
       title: '插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子 | Lifein',
-      desc: '3 个成品库、7 个插件、2 组脚本、5 套样式，全部免费开源。',
+      desc: '3 个成品库、1 套主题、7 个插件、2 组脚本、5 套样式，全部免费开源。',
       poster: '插件 · 脚本 · 样式'
     },
     en: {
       title: 'Plugins · Scripts · Styles — Make Obsidian feel like yours | Lifein',
-      desc: '3 starter vaults, 7 plugins, 2 script sets, 5 styles—all free and open source.',
+      desc: '3 starter vaults, 1 theme, 7 plugins, 2 script sets, 5 styles—all free and open source.',
       poster: 'Plugins · Scripts · Styles'
     }
   };
@@ -2418,7 +2421,7 @@ body:has(#lang-en:checked) .lang-switch label[for="lang-en"]{ background:var(--a
 })();
 
 </script>
-<script>window.LIFEIN_SHARE={slug:'lifein-ext',slot:'.head-act',style:'icon',title:'插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子 | Lifein',posterTitle:'插件 · 脚本 · 样式',desc:'3 个成品库、7 个插件、2 组脚本、5 套样式，全部免费开源。'};</script>
+<script>window.LIFEIN_SHARE={slug:'lifein-ext',slot:'.head-act',style:'icon',title:'插件 · 脚本 · 样式 — 把 Obsidian 改成趁手的样子 | Lifein',posterTitle:'插件 · 脚本 · 样式',desc:'3 个成品库、1 套主题、7 个插件、2 组脚本、5 套样式，全部免费开源。'};</script>
 <script src="/assets/share/share.js" defer></script>
 </body>
 </html>
