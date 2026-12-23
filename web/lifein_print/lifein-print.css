@@ -1,0 +1,1231 @@
+/* ========================================
+   Lifein Print · Obsidian PDF 打印样式
+   官网与使用说明：https://lifein.vip
+   配合 Lifein Theme 使用更好：https://lifein.vip/lifein_theme/index.html
+   ======================================== */
+
+/* @settings
+
+name: Lifein Print
+name.zh: Lifein 打印样式
+id: lifein-print
+settings:
+
+    -
+        id: typography
+        title: Typography
+        title.zh: 排版
+        type: heading
+        level: 1
+        collapsed: true
+
+    -
+        id: lp-font-body
+        title: Body font
+        title.zh: 正文字体
+        type: variable-text
+        default: "Noto Serif SC, Source Han Serif SC, Songti SC, Georgia, serif"
+
+    -
+        id: lp-font-heading
+        title: Heading font
+        title.zh: 标题字体
+        type: variable-text
+        default: "Inter, Helvetica Neue, Arial, sans-serif"
+
+    -
+        id: lp-font-code
+        title: Code font
+        title.zh: 代码字体
+        type: variable-text
+        default: "SFMono-Regular, Consolas, Menlo, monospace"
+
+    -
+        id: lp-size-body
+        title: Body font size
+        title.zh: 正文字号
+        type: variable-number-slider
+        default: 10.5
+        min: 8
+        max: 14
+        step: 0.5
+        format: pt
+
+    -
+        id: lp-line-height
+        title: Body line height
+        title.zh: 正文行高
+        type: variable-number-slider
+        default: 1.75
+        min: 1.2
+        max: 2.2
+        step: 0.05
+
+    -
+        id: lp-paragraph-gap
+        title: Paragraph spacing
+        title.zh: 段落间距
+        type: variable-number-slider
+        default: 7
+        min: 0
+        max: 16
+        step: 1
+        format: pt
+
+    -
+        id: headings
+        title: Heading sizes
+        title.zh: 标题字号
+        type: heading
+        level: 1
+        collapsed: true
+
+    -
+        id: lp-size-h1
+        title: H1 size
+        title.zh: 一级标题字号
+        type: variable-number-slider
+        default: 25
+        min: 18
+        max: 32
+        step: 1
+        format: pt
+
+    -
+        id: lp-size-h2
+        title: H2 size
+        title.zh: 二级标题字号
+        type: variable-number-slider
+        default: 17
+        min: 13
+        max: 24
+        step: 0.5
+        format: pt
+
+    -
+        id: lp-size-h3
+        title: H3 size
+        title.zh: 三级标题字号
+        type: variable-number-slider
+        default: 13
+        min: 11
+        max: 18
+        step: 0.5
+        format: pt
+
+    -
+        id: lp-size-h4
+        title: H4 size
+        title.zh: 四级标题字号
+        type: variable-number-slider
+        default: 11.5
+        min: 10
+        max: 16
+        step: 0.5
+        format: pt
+
+    -
+        id: lists
+        title: Lists
+        title.zh: 列表
+        type: heading
+        level: 1
+        collapsed: true
+
+    -
+        id: lp-list-indent
+        title: List indentation
+        title.zh: 列表缩进
+        type: variable-number-slider
+        default: 1.25
+        min: 0.75
+        max: 2
+        step: 0.05
+        format: em
+
+    -
+        id: lp-list-nested-indent
+        title: Nested list indentation
+        title.zh: 嵌套列表缩进
+        type: variable-number-slider
+        default: 1.15
+        min: 0.75
+        max: 2
+        step: 0.05
+        format: em
+
+    -
+        id: lp-list-item-gap
+        title: List item spacing
+        title.zh: 列表项间距
+        type: variable-number-slider
+        default: 3
+        min: 0
+        max: 8
+        step: 0.5
+        format: pt
+
+    -
+        id: components
+        title: Components
+        title.zh: 组件
+        type: heading
+        level: 1
+        collapsed: true
+
+    -
+        id: lp-size-table
+        title: Table font size
+        title.zh: 表格字号
+        type: variable-number-slider
+        default: 9.5
+        min: 8
+        max: 12
+        step: 0.5
+        format: pt
+
+    -
+        id: lp-size-code
+        title: Code font size
+        title.zh: 代码字号
+        type: variable-number-slider
+        default: 8.5
+        min: 7
+        max: 11
+        step: 0.5
+        format: pt
+
+    -
+        id: lp-callout-padding
+        title: Callout padding
+        title.zh: Callout 内边距
+        type: variable-number-slider
+        default: 9
+        min: 4
+        max: 16
+        step: 1
+        format: px
+
+    -
+        id: lp-code-padding
+        title: Code block padding
+        title.zh: 代码块内边距
+        type: variable-number-slider
+        default: 10
+        min: 4
+        max: 20
+        step: 1
+        format: px
+
+    -
+        id: colors
+        title: Color schemes
+        title.zh: 配色方案
+        type: heading
+        level: 1
+        collapsed: false
+
+    -
+        id: lp-color-preset
+        title: Color scheme
+        title.zh: 配色方案
+        description: "Choose a palette for PDF export; the selected scheme's short description is shown below."
+        description.zh: "选择 PDF 导出配色；下方只显示当前选中方案的简短说明。"
+        type: class-select
+        allowEmpty: false
+        default: lp-palette-editorial
+        options:
+            -
+                label: Editorial — Warm Paper
+                label.zh: 编辑风 · 暖纸 / Editorial — Warm Paper
+                value: lp-palette-editorial
+            -
+                label: Swiss — Minimal
+                label.zh: 瑞士风 · 极简 / Swiss — Minimal
+                value: lp-palette-swiss
+            -
+                label: Natural — Organic
+                label.zh: 自然风 · 有机 / Natural — Organic
+                value: lp-palette-natural
+            -
+                label: Academic — Blue Gray
+                label.zh: 学术风 · 蓝灰 / Academic — Blue Gray
+                value: lp-palette-academic
+            -
+                label: Monochrome — Black & White
+                label.zh: 单色 · 黑白 / Monochrome — Black & White
+                value: lp-palette-monochrome
+
+    -
+        id: page
+        title: Page and footer
+        title.zh: 页面与页脚
+        type: heading
+        level: 1
+        collapsed: true
+
+    -
+        id: lp-footer-size
+        title: Footer font size
+        title.zh: 页脚字号
+        type: variable-number-slider
+        default: 8
+        min: 6
+        max: 10
+        step: 0.5
+        format: pt
+
+*/
+
+/* ========================================
+   1. Global Variables
+   ======================================== */
+
+:root {
+    --lp-font-body: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+    --lp-font-heading: Inter, "Helvetica Neue", Arial, sans-serif;
+    --lp-font-code: "SFMono-Regular", Consolas, Menlo, monospace;
+
+    --lp-size-body: 10.5pt;
+    --lp-line-height: 1.75;
+    --lp-paragraph-gap: 7pt;
+
+    --lp-size-h1: 25pt;
+    --lp-size-h2: 17pt;
+    --lp-size-h3: 13pt;
+    --lp-size-h4: 11.5pt;
+
+    --lp-list-indent: 1.25em;
+    --lp-list-nested-indent: 1.15em;
+    --lp-list-item-gap: 3pt;
+
+    --lp-size-table: 9.5pt;
+    --lp-size-code: 8.5pt;
+    --lp-callout-padding: 9px;
+    --lp-code-padding: 10px;
+
+    --lp-footer-size: 8pt;
+
+    /* Default palette */
+    --lp-color-ink: #252525;
+    --lp-color-secondary: #66615A;
+    --lp-color-accent: #8B7355;
+    --lp-color-rule: #D8D3CA;
+    --lp-color-soft: #F6F4EF;
+}
+
+/* ========================================
+   2. Color Schemes
+   IMPORTANT:
+   Style Settings class-select adds the
+   selected option as a class on <body>.
+   注意：CSS Paged Media 的 @page margin box 从 :root 继承变量，
+   **不继承 body 上的变量**。所以调色板必须同时在 :root:has(body…) 上
+   定义一份，否则页脚等边距盒永远只能拿到下面的 :root 默认色，
+   换方案时看起来「完全没有变化」。
+   ======================================== */
+
+/* Editorial — Warm Paper */
+
+body.lp-palette-editorial {
+    --lp-color-ink: #252525;
+    --lp-color-secondary: #66615A;
+    --lp-color-accent: #8B7355;
+    --lp-color-rule: #D8D3CA;
+    --lp-color-soft: #F6F4EF;
+}
+
+/* Swiss — Minimal */
+
+body.lp-palette-swiss {
+    --lp-color-ink: #171717;
+    --lp-color-secondary: #626A73;
+    --lp-color-accent: #2563A6;
+    --lp-color-rule: #D9DDE3;
+    --lp-color-soft: #FFFFFF;
+}
+
+/* Natural — Organic */
+
+body.lp-palette-natural {
+    --lp-color-ink: #302D28;
+    --lp-color-secondary: #716B60;
+    --lp-color-accent: #66765C;
+    --lp-color-rule: #D8D2C5;
+    --lp-color-soft: #F3F0E8;
+}
+
+/* Academic — Blue Gray */
+
+body.lp-palette-academic {
+    --lp-color-ink: #1F2D3A;
+    --lp-color-secondary: #536878;
+    --lp-color-accent: #2C6478;
+    --lp-color-rule: #C6D2DC;
+    --lp-color-soft: #E8EEF2;
+}
+
+/* Monochrome — Black & White */
+
+body.lp-palette-monochrome {
+    --lp-color-ink: #111111;
+    --lp-color-secondary: #666666;
+    --lp-color-accent: #B3261E;
+    --lp-color-rule: #E0E0E0;
+    --lp-color-soft: #FFFFFF;
+}
+
+/* 把每个调色板镜像到 :root，供 @page 边距盒继承。
+   Electron 43 / Chromium 支持 :has()；不支持时回落到上面的 :root 默认色。 */
+:root:has(body.lp-palette-editorial) {
+    --lp-color-ink: #252525;
+    --lp-color-secondary: #66615A;
+    --lp-color-accent: #8B7355;
+    --lp-color-rule: #D8D3CA;
+    --lp-color-soft: #F6F4EF;
+}
+
+:root:has(body.lp-palette-swiss) {
+    --lp-color-ink: #171717;
+    --lp-color-secondary: #626A73;
+    --lp-color-accent: #2563A6;
+    --lp-color-rule: #D9DDE3;
+    --lp-color-soft: #FFFFFF;
+}
+
+:root:has(body.lp-palette-natural) {
+    --lp-color-ink: #302D28;
+    --lp-color-secondary: #716B60;
+    --lp-color-accent: #66765C;
+    --lp-color-rule: #D8D2C5;
+    --lp-color-soft: #F3F0E8;
+}
+
+:root:has(body.lp-palette-academic) {
+    --lp-color-ink: #1F2D3A;
+    --lp-color-secondary: #536878;
+    --lp-color-accent: #2C6478;
+    --lp-color-rule: #C6D2DC;
+    --lp-color-soft: #E8EEF2;
+}
+
+:root:has(body.lp-palette-monochrome) {
+    --lp-color-ink: #111111;
+    --lp-color-secondary: #666666;
+    --lp-color-accent: #B3261E;
+    --lp-color-rule: #E0E0E0;
+    --lp-color-soft: #FFFFFF;
+}
+
+/* Style Settings 面板里的配色说明与预览（不参与打印）：
+   1. 说明文字只显示当前选中的那一套；
+   2. 元素标签紧贴对应色块，中间不再被下拉框隔开。 */
+
+/* 隐藏 YAML 里的通用兜底说明，用 CSS 按当前方案注入短说明。
+   Obsidian 会把 html.lang 设为 localStorage.language，所以 :lang(zh) 可判中文。 */
+body[class*="lp-palette-"] .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description {
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+body[class*="lp-palette-"] .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description::before {
+    content: var(--lp-desc, "");
+    display: block;
+    font-size: var(--font-ui-small, 12px) !important;
+    line-height: var(--line-height-tight, 1.4) !important;
+}
+
+/* 英文说明（默认） */
+body.lp-palette-editorial .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description { --lp-desc: "Editorial — warm paper, for long-form reading."; }
+body.lp-palette-swiss .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description { --lp-desc: "Swiss — clean minimal, for reports."; }
+body.lp-palette-natural .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description { --lp-desc: "Natural — soft organic, for journals."; }
+body.lp-palette-academic .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description { --lp-desc: "Academic — blue gray, for papers."; }
+body.lp-palette-monochrome .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description { --lp-desc: "Monochrome — high contrast, for grayscale printing."; }
+
+/* 中文说明（界面语言为简体中文时自动显示） */
+html:lang(zh) body.lp-palette-editorial .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description { --lp-desc: "编辑风：暖纸感，适合长文阅读。"; }
+html:lang(zh) body.lp-palette-swiss .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description { --lp-desc: "瑞士风：简洁克制，适合报告。"; }
+html:lang(zh) body.lp-palette-natural .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description { --lp-desc: "自然风：柔和自然，适合日记。"; }
+html:lang(zh) body.lp-palette-academic .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description { --lp-desc: "学术风：冷静蓝灰，适合论文。"; }
+html:lang(zh) body.lp-palette-monochrome .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-description { --lp-desc: "单色：高对比，适合灰阶打印。"; }
+
+/* 顺序：下拉框 → 元素标签 → 色块，保证文字紧贴颜色。 */
+body[class*="lp-palette-"] .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+body[class*="lp-palette-"] .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-control > select {
+    order: 0;
+}
+
+body[class*="lp-palette-"] .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-control::before {
+    content: "正文　次要　强调　边框　底色";
+    order: 1;
+    display: block;
+    flex: 0 0 100%;
+    margin-top: 4px;
+    font-size: 9px;
+    line-height: 1.3;
+    color: var(--lp-color-secondary);
+    text-align-last: justify;
+}
+
+body[class*="lp-palette-"] .style-settings-container .setting-item:has(option[value="lp-palette-editorial"]) .setting-item-control::after {
+    content: "";
+    order: 2;
+    display: block;
+    flex: 0 0 100%;
+    height: 14px;
+    margin-top: 3px;
+    border-radius: 3px;
+    border: 1px solid var(--lp-color-rule);
+    background: linear-gradient(90deg,
+        var(--lp-color-ink) 0 18%, transparent 18% 20%,
+        var(--lp-color-secondary) 20% 38%, transparent 38% 40%,
+        var(--lp-color-accent) 40% 58%, transparent 58% 60%,
+        var(--lp-color-rule) 60% 78%, transparent 78% 80%,
+        var(--lp-color-soft) 80% 98%, transparent 98%);
+}
+
+/* ========================================
+   3. Print Color Application
+   原版在 @media print 之外给阅读视图上色，会把 Reading view 的
+   mark/callout/pre 等一起改掉（==高亮== 会变成近乎白底不可见）。
+   这里改为仅打印生效；如确实想让阅读视图预览打印色，请自行把
+   下面的规则移出 @media print。
+   注意：Lifein 主题自带
+   `.print .markdown-preview-view :is(pre, code, blockquote, .callout, table, th, td)`
+   （0,3,0 + !important），所以打印调色必须用
+   `.print .markdown-preview-view.markdown-rendered …`（0,3,1+）才能压过。
+   ======================================== */
+
+@media print {
+
+    .print .markdown-preview-view.markdown-rendered {
+        color: var(--lp-color-ink) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+        color: var(--lp-color-ink) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered a,
+    .print .markdown-preview-view.markdown-rendered a.internal-link,
+    .print .markdown-preview-view.markdown-rendered a.external-link {
+        color: var(--lp-color-accent) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered blockquote {
+        border-left-color: var(--lp-color-accent) !important;
+        color: var(--lp-color-secondary) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered hr {
+        border-color: var(--lp-color-rule) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered .callout {
+        background: var(--lp-color-soft) !important;
+        border-color: var(--lp-color-rule) !important;
+        border-left-color: var(--lp-color-accent) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered th {
+        background: var(--lp-color-soft) !important;
+        border-color: var(--lp-color-rule) !important;
+        color: var(--lp-color-ink) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered td {
+        border-color: var(--lp-color-rule) !important;
+        color: var(--lp-color-ink) !important;
+        background: transparent !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered pre {
+        background: var(--lp-color-soft) !important;
+        border-color: var(--lp-color-rule) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered code {
+        color: var(--lp-color-accent) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered mark {
+        background: color-mix(in srgb, var(--lp-color-accent) 22%, transparent) !important;
+        color: var(--lp-color-ink) !important;
+    }
+}
+
+/* ========================================
+   4. Print Page
+   ======================================== */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 20mm 19mm 22mm 19mm;
+
+        @bottom-center {
+            content: counter(page) " / " counter(pages);
+            font-family: var(--lp-font-heading);
+            font-size: var(--lp-footer-size);
+            color: var(--lp-color-secondary);
+        }
+    }
+
+    /* 若希望首页不显示页码：@page :first { @bottom-center { content: none; } } */
+
+    @page :first {
+        margin-top: 17mm;
+    }
+
+    /* ====================================
+       5. Print Global
+       ==================================== */
+
+    html,
+    body,
+    body .print,
+    body .markdown-preview-view,
+    body .markdown-rendered {
+        --font-print: var(--lp-font-body) !important;
+        --font-text: var(--lp-font-body) !important;
+        --font-text-override: var(--lp-font-body) !important;
+        --font-print-override: var(--lp-font-body) !important;
+        --font-text-size: var(--lp-size-body) !important;
+
+        font-family: var(--lp-font-body) !important;
+        font-size: var(--lp-size-body) !important;
+        line-height: var(--lp-line-height) !important;
+        color: var(--lp-color-ink) !important;
+        background: #fff !important;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Obsidian 的 .markdown-preview-view 默认是 overflow-y:auto，打印时彻底放开 */
+    .print,
+    .print .markdown-preview-view {
+        overflow: visible !important;
+    }
+
+    .markdown-preview-view,
+    .markdown-rendered {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* ====================================
+       6. Headings
+       ==================================== */
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--lp-font-heading) !important;
+        color: var(--lp-color-ink) !important;
+        line-height: 1.35 !important;
+        font-weight: 650 !important;
+
+        break-after: avoid-page;
+        page-break-after: avoid;
+    }
+
+    h1 {
+        font-size: var(--lp-size-h1) !important;
+        font-weight: 700 !important;
+        margin-top: 18pt !important;
+        margin-bottom: 20pt !important;
+        letter-spacing: -0.035em;
+    }
+
+    /* 文首标题（含「导出时包含文件名」生成的 h1）才取消上边距 */
+    .print .markdown-preview-view > h1:first-child,
+    .print .markdown-preview-view > div:first-child > h1 {
+        margin-top: 0 !important;
+    }
+
+    /* Lifein 主题启用了 h1/h2/h3-divider-on，@media print 里会给标题加
+       ::after 渐变线；heading-accent 还会在标题前加 ::before 竖向色条。
+       用户要求标题前不加任何符号，打印时两者都关掉。 */
+    body.h1-divider-on .print h1::after,
+    body.h2-divider-on .print h2::after,
+    body.h3-divider-on .print h3::after,
+    body.h4-divider-on .print h4::after,
+    body.h5-divider-on .print h5::after,
+    body.h6-divider-on .print h6::after,
+    body.heading-accent .print h1::before,
+    body.heading-accent .print h2::before,
+    body.heading-accent .print h3::before,
+    body.heading-accent .print h4::before,
+    body.heading-accent .print h5::before,
+    body.heading-accent .print h6::before,
+    .print .markdown-preview-view.markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+        content: none !important;
+        display: none !important;
+    }
+
+    h2 {
+        font-size: var(--lp-size-h2) !important;
+        margin-top: 25pt !important;
+        margin-bottom: 10pt !important;
+        padding-bottom: 5pt;
+        border-bottom: 0.6pt solid var(--lp-color-rule);
+        letter-spacing: -0.02em;
+    }
+
+    h3 {
+        font-size: var(--lp-size-h3) !important;
+        margin-top: 18pt !important;
+        margin-bottom: 7pt !important;
+    }
+
+    h4 {
+        font-size: var(--lp-size-h4) !important;
+        margin-top: 14pt !important;
+        margin-bottom: 6pt !important;
+    }
+
+    h5, h6 {
+        font-size: 10.5pt !important;
+        margin-top: 12pt !important;
+        margin-bottom: 5pt !important;
+    }
+
+    /* ====================================
+       7. Paragraphs
+       ==================================== */
+
+    p {
+        margin-top: 0 !important;
+        margin-bottom: var(--lp-paragraph-gap) !important;
+        orphans: 3;
+        widows: 3;
+    }
+
+    strong, b {
+        font-weight: 700 !important;
+        color: var(--lp-color-ink) !important;
+    }
+
+    em, i {
+        font-style: italic;
+    }
+
+    /* 高亮实际生效规则在第 3 节；这里只补内边距 */
+    mark {
+        padding: 0 2px;
+    }
+
+    /* ====================================
+       8. Lists
+       ==================================== */
+
+    ul, ol {
+        padding-left: var(--lp-list-indent) !important;
+        margin-top: 4pt !important;
+        margin-bottom: 8pt !important;
+    }
+
+    li {
+        padding-left: 0 !important;
+        margin-bottom: var(--lp-list-item-gap) !important;
+        line-height: var(--lp-line-height) !important;
+    }
+
+    li > ul,
+    li > ol {
+        padding-left: var(--lp-list-nested-indent) !important;
+        margin-top: 3pt !important;
+        margin-bottom: 3pt !important;
+    }
+
+    li > p {
+        margin-bottom: 2pt !important;
+    }
+
+    ul ul {
+        list-style-type: circle;
+    }
+
+    ul ul ul {
+        list-style-type: square;
+    }
+
+    .task-list-item {
+        padding-left: 0 !important;
+        list-style: none !important;
+    }
+
+    .task-list-item-checkbox {
+        margin-right: 5px;
+        vertical-align: middle;
+        accent-color: var(--lp-color-accent);
+    }
+
+    /* ====================================
+       9. Blockquotes
+       ==================================== */
+
+    .print .markdown-preview-view.markdown-rendered blockquote {
+        margin: 12pt 0 !important;
+        padding: 3pt 0 3pt 12pt !important;
+
+        border-left: 2pt solid var(--lp-color-accent) !important;
+
+        color: var(--lp-color-secondary) !important;
+        background: transparent !important;
+
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+    }
+
+    .print .markdown-preview-view.markdown-rendered blockquote p {
+        color: var(--lp-color-secondary) !important;
+        margin-bottom: 5pt !important;
+    }
+
+    blockquote > :last-child {
+        margin-bottom: 0 !important;
+    }
+
+    /* ====================================
+       10. Callouts
+       ==================================== */
+
+    .callout {
+        margin: 12pt 0 !important;
+        padding: var(--lp-callout-padding) !important;
+
+        border: 0.6pt solid var(--lp-color-rule) !important;
+        border-left: 2.5pt solid var(--lp-color-accent) !important;
+        border-radius: 3px !important;
+
+        background: var(--lp-color-soft) !important;
+
+        /* 短 Callout 保持完整；超长 Callout Chromium 仍会自动拆分 */
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+    }
+
+    .callout-title {
+        font-family: var(--lp-font-heading) !important;
+        font-weight: 650 !important;
+        font-size: 9.5pt !important;
+        color: var(--lp-color-ink) !important;
+        margin-bottom: 5pt !important;
+        break-after: avoid-page;
+    }
+
+    .callout-content {
+        color: var(--lp-color-ink) !important;
+    }
+
+    .callout-content > :last-child {
+        margin-bottom: 0 !important;
+    }
+
+    /* ====================================
+       11. Tables
+       ==================================== */
+
+    /* 表格占满内容区时，右侧 0.5pt 边框正好落在页边距边界上，打印常被裁掉；
+       留出 1pt 让右边框完整落在打印区域内。 */
+    table {
+        width: calc(100% - 1pt) !important;
+        border-collapse: collapse !important;
+        border-spacing: 0 !important;
+
+        margin: 12pt 0 !important;
+        font-size: var(--lp-size-table) !important;
+        line-height: 1.5 !important;
+
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    thead {
+        display: table-header-group;
+        break-after: avoid-page;
+    }
+
+    tfoot {
+        display: table-footer-group;
+    }
+
+    tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* 不要写 text-align:left !important：Obsidian 用 align 属性表达列对齐，
+       作者样式的 !important 会盖掉 align="right"/"center"。 */
+    .print .markdown-preview-view.markdown-rendered th,
+    .print .markdown-preview-view.markdown-rendered td {
+        padding: 6pt 7pt !important;
+        border: 0.5pt solid var(--lp-color-rule) !important;
+        vertical-align: top !important;
+        overflow-wrap: anywhere;
+        color: var(--lp-color-ink) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered th {
+        font-family: var(--lp-font-heading) !important;
+        font-weight: 650 !important;
+        background: var(--lp-color-soft) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered td {
+        background: transparent !important;
+    }
+
+    /* ====================================
+       12. Code
+       ==================================== */
+
+    code, pre {
+        font-family: var(--lp-font-code) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered code {
+        font-size: 0.88em !important;
+        color: var(--lp-color-accent) !important;
+        background: var(--lp-color-soft) !important;
+        padding: 1px 3px !important;
+        border-radius: 2px !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* 代码块占满内容区时右边框会被打印区裁掉，留 1pt 余量。 */
+    .print .markdown-preview-view.markdown-rendered pre {
+        width: calc(100% - 1pt) !important;
+        margin: 10pt 0 !important;
+        padding: var(--lp-code-padding) !important;
+
+        border: 0.5pt solid var(--lp-color-rule) !important;
+        border-radius: 3px !important;
+        background: var(--lp-color-soft) !important;
+
+        font-size: var(--lp-size-code) !important;
+        line-height: 1.55 !important;
+
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere !important;
+        overflow: visible !important;
+
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .print .markdown-preview-view.markdown-rendered pre code {
+        padding: 0 !important;
+        background: transparent !important;
+        color: var(--lp-color-ink) !important;
+        font-size: inherit !important;
+        white-space: inherit !important;
+    }
+
+    /* ====================================
+       13. Images
+       ==================================== */
+
+    img {
+        max-width: 100% !important;
+        max-height: 240mm;
+        height: auto !important;
+        /* 不要写 width:auto：Obsidian 会把 ![alt|500] 解析成 img[width="500"]，
+           这里让该属性生效；max-width 仍保证不超出正文宽度。 */
+        border-radius: 2px;
+
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+    }
+
+    .image-embed,
+    .internal-embed {
+        max-width: 100% !important;
+    }
+
+    /* Obsidian 的 image-embed 是 inline span，给它 text-align 不会居中图片 */
+    .print .markdown-preview-view.markdown-rendered .image-embed {
+        display: block;
+        text-align: center !important;
+        break-inside: avoid-page;
+    }
+
+    .print .markdown-preview-view.markdown-rendered .image-embed img {
+        display: inline-block;
+        margin: 0 auto;
+    }
+
+    /* ====================================
+       14. Links
+       ==================================== */
+
+    a {
+        color: var(--lp-color-accent) !important;
+        text-decoration: underline !important;
+        text-decoration-thickness: 0.5pt !important;
+        text-underline-offset: 2pt !important;
+        text-decoration-color: color-mix(in srgb, var(--lp-color-accent) 55%, transparent) !important;
+        overflow-wrap: anywhere;
+    }
+
+    a.internal-link,
+    a.external-link {
+        color: var(--lp-color-accent) !important;
+    }
+
+    /* Lifein 主题在打印时给外部链接追加 ` [完整 URL]`，长 URL 会换行并挤占正文。
+       PDF 里链接本身可点击，这里隐藏原始 URL，只保留链接文字 + 淡下划线。 */
+    .print .markdown-preview-view.markdown-rendered a.external-link::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    /* ====================================
+       15. Horizontal Rules
+       ==================================== */
+
+    hr {
+        border: none !important;
+        border-top: 0.6pt solid var(--lp-color-rule) !important;
+        margin: 18pt 0 !important;
+    }
+
+    /* ====================================
+       16. Footnotes
+       ==================================== */
+
+    .footnotes {
+        margin-top: 24pt !important;
+        padding-top: 8pt !important;
+
+        border-top: 0.6pt solid var(--lp-color-rule) !important;
+
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        width: 100% !important;
+
+        text-align: left !important;
+
+        font-size: 8.5pt !important;
+        color: var(--lp-color-secondary) !important;
+    }
+
+    /* 理论上所有脚注都在一个 .footnotes 容器里；若导出产生多个，只让第一个
+       画顶部分隔线，后面容器和子项不再重复画，避免「几个脚注几条线」。 */
+    /* Obsidian 渲染脚注时会在 .footnotes 内自动插入一个 <hr>；
+       与上面的 border-top 叠加会变成两条线，这里隐藏它，只保留一条。 */
+    .print .markdown-preview-view.markdown-rendered .footnotes > hr {
+        display: none !important;
+    }
+
+    .footnotes ~ .footnotes {
+        margin-top: 6pt !important;
+        padding-top: 0 !important;
+        border-top: 0 !important;
+    }
+
+    .footnotes ol,
+    .footnotes ul,
+    .footnotes li,
+    .footnotes p {
+        border-top: 0 !important;
+        border-bottom: 0 !important;
+    }
+
+    /* 左对齐：序号与正文同一行、都从内容区左边缘开始；
+       续行也回到左边距，而不是悬挂缩进到序号右侧。 */
+    .footnotes ol,
+    .footnotes ul {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        list-style: none !important;
+        counter-reset: lp-footnote;
+        text-align: left !important;
+    }
+
+    .footnotes li {
+        padding-left: 0 !important;
+        margin-bottom: 4pt !important;
+        text-align: left !important;
+        counter-increment: lp-footnote;
+        break-inside: avoid;
+    }
+
+    .footnotes li::before {
+        content: counter(lp-footnote) ". ";
+        font-variant-numeric: tabular-nums;
+    }
+
+    .footnotes p {
+        display: inline;
+        margin: 0 !important;
+        text-align: left !important;
+    }
+
+    /* 多段脚注仍然另起一段，不粘成一行 */
+    .footnotes p + p {
+        display: block;
+        margin-top: 2pt !important;
+    }
+
+    .footnotes a {
+        color: var(--lp-color-accent) !important;
+    }
+
+    /* ====================================
+       17. Math
+       ==================================== */
+
+    .math,
+    .math-block,
+    mjx-container {
+        color: var(--lp-color-ink) !important;
+    }
+
+    .math-block,
+    mjx-container[display="true"] {
+        margin: 12pt 0 !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-width: 100%;
+    }
+
+    /* ====================================
+       18. Page Breaks
+       ==================================== */
+
+    /* 用法：在笔记里写裸 HTML <div class="page-break"></div> 或 <hr class="page-break">。
+       Obsidian 不支持 Pandoc 的 ::: page-break 围栏语法。
+       行内代码/代码块里写的示例文字不应触发分页：只认真正的 hr/div/p/span 标记，
+       并排除 code/pre 内的同名 class。 */
+    :is(hr, div, p, span).page-break:not(code, pre, code *, pre *),
+    :is(hr, div, p, span).print-page-break:not(code, pre, code *, pre *),
+    :is(hr, div, p, span).page-end:not(code, pre, code *, pre *) {
+        display: block !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        font-size: 0 !important;
+        line-height: 0 !important;
+        break-before: page !important;
+        page-break-before: always !important;
+    }
+
+    /* Obsidian 导出时 <hr> 不会被匿名 div 包裹，是最稳的分页标记；
+       写法：<hr class="page-break">。隐藏掉横线本身。 */
+    hr.page-break:not(code *, pre *),
+    hr.print-page-break:not(code *, pre *),
+    hr.page-end:not(code *, pre *) {
+        break-before: auto !important;
+        page-break-before: auto !important;
+        break-after: page !important;
+        page-break-after: always !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+
+    /* 代码内的同名 class 一律复位，哪怕渲染器把它做成了元素也不分页。 */
+    .print .markdown-preview-view :is(code, pre) :is(.page-break, .print-page-break, .page-end) {
+        display: inline !important;
+        height: auto !important;
+        visibility: visible !important;
+        break-before: auto !important;
+        break-after: auto !important;
+        page-break-before: auto !important;
+        page-break-after: auto !important;
+    }
+
+    /* 导出会把顶层块包进匿名 div；只看直接子标记，避免代码里的示例文本
+       通过后代 :has() 误触发整块分页。真实 div 标记仍是包裹层的直接子元素。 */
+    .print .markdown-preview-view > div:has(> .page-break, > .print-page-break, > .page-end),
+    .print .markdown-preview-view > .page-break:not(hr) {
+        break-before: page !important;
+        page-break-before: always !important;
+    }
+
+    .avoid-break {
+        break-inside: avoid-page !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* export 会把每个顶层块包进匿名 div，h1 + p 之类兄弟选择器永远不匹配；
+       保留上面的 `h1..h6 { break-after: avoid-page }` 已足够。 */
+
+    /* ====================================
+       18b. Heading accents from color scheme
+       放在第 3 节之后，用同等特异度覆盖标题颜色。
+       ==================================== */
+
+    .print .markdown-preview-view.markdown-rendered h1 {
+        border-bottom: 2.5pt solid var(--lp-color-accent) !important;
+        padding-bottom: 9pt !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered h2 {
+        color: var(--lp-color-accent) !important;
+        border-bottom: 0.6pt solid var(--lp-color-rule) !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered h3 {
+        border-bottom: 0.6pt solid var(--lp-color-rule) !important;
+        padding-bottom: 4pt !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered h4 {
+        color: var(--lp-color-secondary) !important;
+    }
+
+    /* 标题前不加符号：列表项中的标题隐藏列表标记，引用块中的标题去掉引用装饰。 */
+    .print .markdown-preview-view.markdown-rendered li:has(> h1, > h2, > h3, > h4, > h5, > h6) {
+        list-style: none !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered li:has(> h1, > h2, > h3, > h4, > h5, > h6)::marker {
+        content: "" !important;
+    }
+
+    .print .markdown-preview-view.markdown-rendered blockquote:has(> h1, > h2, > h3, > h4, > h5, > h6) {
+        border-left: 0 !important;
+        padding-left: 0 !important;
+        margin-left: 0 !important;
+    }
+
+    /* ====================================
+       19. Cleanup
+       ==================================== */
+
+    .print .metadata-container,
+    .print .frontmatter-container,
+    .print .inline-title,
+    .print .mod-header {
+        color: var(--lp-color-secondary) !important;
+    }
+
+    .markdown-rendered .internal-embed.is-loaded {
+        max-width: 100% !important;
+    }
+
+    .markdown-rendered .el-p {
+        max-width: 100% !important;
+    }
+
+    .no-print,
+    .print-hide {
+        display: none !important;
+    }
+}
