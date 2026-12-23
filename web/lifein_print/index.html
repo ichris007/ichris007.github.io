@@ -157,22 +157,33 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 650; color: var(--site-accent);
 }
 
-/* ============ 二维码弹窗（交流群 / 支持作者） ============ */
-.qr-dialog {
-  position: fixed; margin: auto; text-align: center; width: min(420px, 92vw); max-height: 90vh; overflow: auto;
-  padding: 1.75rem 1.5rem 1.5rem; border: 1px solid var(--site-rule); border-radius: 18px;
-  background: var(--site-surface); color: var(--site-ink); box-shadow: 0 24px 80px rgba(0,0,0,.35);
+/* ============ 二维码弹窗（对齐 Lifein Theme 参考页） ============ */
+.toc .toc-qr, .site-footer .foot-qr {
+  font: inherit; font-size: 13.5px; color: var(--site-secondary); background: transparent;
+  border: 0; cursor: pointer; padding: 2px 0; border-bottom: 2px solid transparent;
+  transition: .18s; text-decoration: none;
 }
-.qr-dialog::backdrop { background: rgba(24,20,16,.65); backdrop-filter: blur(3px); }
-.qr-dialog h2 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.toc .toc-qr:hover { color: var(--site-accent); border-bottom-color: var(--site-accent); }
+.site-footer .foot-qr { font-size: 12.5px; color: var(--site-muted); border-bottom: 0; }
+.site-footer .foot-qr:hover { color: var(--site-accent); }
+.qr-dialog {
+  position: fixed; inset: 0; margin: auto; text-align: center;
+  width: min(420px, 92vw); max-height: 90vh; overflow: auto;
+  padding: 1.75rem 1.5rem 1.5rem; border: 1px solid var(--site-rule); border-radius: 18px;
+  background: var(--site-surface); color: var(--site-ink); box-shadow: 0 24px 80px rgba(0,0,0,.45);
+}
+.qr-dialog::backdrop { background: rgba(12,10,22,.7); backdrop-filter: blur(3px); }
+.qr-dialog h2 { margin: 0 0 .4rem; font-size: 1.3rem; }
 .qr-dialog p { margin: 0 0 1rem; font-size: .85rem; color: var(--site-muted); }
 .qr-dialog__img { display: block; width: 250px; height: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
 .qr-dialog__fallback { font-size: 12px; color: var(--site-accent); margin-top: 10px; }
 .qr-dialog__close {
   position: absolute; top: .7rem; right: .9rem; font: inherit; font-size: .8rem; line-height: 1;
   cursor: pointer; color: var(--site-muted); background: transparent; border: 0; padding: .25rem .4rem;
+  text-decoration: none;
 }
 .qr-dialog__close:hover { color: var(--site-accent); }
+@media(max-width:480px){ .qr-dialog { padding: 1.5rem 1.1rem 1.25rem; } .qr-dialog__img { width: 230px; } }
 
 /* ============ Sections ============ */
 section.block { padding: 76px 0; border-bottom: 1px solid var(--site-rule); }
@@ -974,10 +985,10 @@ body:has(#pal-monochrome:checked) .palette-card[for="pal-monochrome"]::after { c
 
 /* ============ 纯 HTML/CSS 交互增强（无 JS 也可用） ============ */
 .qr-dialog { display: none; z-index: 100; }
-.qr-dialog:target { display: block; }
+.qr-dialog[open], .qr-dialog:target { display: block; }
 body:has(.qr-dialog:target)::after {
   content: ""; position: fixed; inset: 0; z-index: 99;
-  background: rgba(24,20,16,.65); backdrop-filter: blur(3px);
+  background: rgba(12,10,22,.7); backdrop-filter: blur(3px);
 }
 .qr-dialog__close { text-decoration: none; }
 .code-expand-cb { display: none; }
@@ -1076,8 +1087,8 @@ body:has(#view-sim:checked) .sim-view { display: block; }
     <ol>
       <li><a href="#features">功能特性</a></li><li><a href="#palettes">配色方案</a></li><li><a href="#preview">效果预览</a></li><li><a href="#settings">自定义项</a></li><li><a href="#install">安装使用</a></li><li><a href="#source">获取源码</a></li>
       <li><a href="https://lifein.vip/lifein_theme/index.html" target="_blank" rel="noopener">Lifein Theme</a></li>
-      <li><a class="toc-qr" href="#dialog-community">交流群</a></li>
-      <li><a class="toc-qr" href="#dialog-donate">支持作者</a></li>
+      <li><a class="toc-qr" data-qr="dialog-community" href="#dialog-community">交流群</a></li>
+      <li><a class="toc-qr" data-qr="dialog-donate" href="#dialog-donate">支持作者</a></li>
       <li class="toc-util"><span class="lang-switch"><a href="index.html">中文</a><a href="index-en.html">EN</a></span></li>
       <li class="toc-util"><a class="toc-site" href="https://lifein.vip/" target="_blank" rel="noopener">lifein.vip ↗</a></li>
     </ol>
@@ -3285,27 +3296,27 @@ A second footnote checks the numbering order of multiple footnotes.<sup class="f
       </div>
     </div>
     <div class="footer-col"><h4>资源</h4><a href="https://lifein.vip/lifein_theme/index.html" target="_blank" rel="noopener">配合 Lifein theme 使用更好</a><a href="#preview">中英文效果预览</a><a href="#source">获取 CSS 源码</a></div>
-    <div class="footer-col"><h4>社区</h4><a href="#dialog-community">交流群</a><a href="#dialog-donate">支持作者</a><a href="https://lifein.vip/" target="_blank" rel="noopener">访问 lifein.vip</a></div>
+    <div class="footer-col"><h4>社区</h4><a class="foot-qr" data-qr="dialog-community" href="#dialog-community">交流群</a><a class="foot-qr" data-qr="dialog-donate" href="#dialog-donate">支持作者</a><a href="https://lifein.vip/" target="_blank" rel="noopener">访问 lifein.vip</a></div>
   </div>
   <div class="footer-bottom">
     <div class="wrap"><span>© 2026 Lifein · https://lifein.vip/</span><span class="footer-lang"><a href="index.html">中文</a><a href="index-en.html">EN</a></span></div>
   </div>
 </footer>
 
-<div id="dialog-community" class="qr-dialog" aria-labelledby="dialog-community-title">
-  <a class="qr-dialog__close" href="#">关闭</a>
+<dialog id="dialog-community" class="qr-dialog" aria-labelledby="dialog-community-title">
+  <a class="qr-dialog__close" href="#_" data-close-qr aria-label="关闭">关闭</a>
   <h2 id="dialog-community-title">加入交流群</h2>
   <p>扫码加入交流群，一起交流 Obsidian 与效率工具</p>
-  <img class="qr-dialog__img" loading="lazy" src="https://lifein.vip/assets/wechat-qr.webp" alt="QR code">
+  <img class="qr-dialog__img" loading="lazy" src="assets/wechat-qr.webp" alt="交流群二维码" width="820" height="961">
   <div class="qr-dialog__fallback">若图片未显示，请访问 https://lifein.vip/ 获取二维码</div>
-</div>
-<div id="dialog-donate" class="qr-dialog" aria-labelledby="dialog-donate-title">
-  <a class="qr-dialog__close" href="#">关闭</a>
+</dialog>
+<dialog id="dialog-donate" class="qr-dialog" aria-labelledby="dialog-donate-title">
+  <a class="qr-dialog__close" href="#_" data-close-qr aria-label="关闭">关闭</a>
   <h2 id="dialog-donate-title">支持作者</h2>
   <p>如果这个项目帮到了你，可以扫码请作者喝杯咖啡</p>
-  <img class="qr-dialog__img" loading="lazy" src="https://lifein.vip/assets/wechat_donate.webp" alt="QR code">
+  <img class="qr-dialog__img" loading="lazy" src="assets/wechat_donate.webp" alt="支持作者二维码" width="937" height="937">
   <div class="qr-dialog__fallback">若图片未显示，请访问 https://lifein.vip/ 获取二维码</div>
-</div>
+</dialog>
 
 <template id="src-zh"><h1>PDF Layout Test</h1>
 <blockquote><p><strong>测试目的</strong></p>
@@ -5747,6 +5758,31 @@ body[class*="lp-palette-"] .style-settings-container .setting-item:has(option[va
       });
     });
   }
+  /* 二维码弹窗（对齐 Lifein Theme 参考页） */
+  document.querySelectorAll('[data-qr]').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      var dlg = document.getElementById(btn.getAttribute('data-qr'));
+      if (dlg && typeof dlg.showModal === 'function') {
+        ev.preventDefault();
+        if (!dlg.open) dlg.showModal();
+      }
+    });
+  });
+  document.querySelectorAll('.qr-dialog').forEach(function (dlg) {
+    var closeBtn = dlg.querySelector('[data-close-qr]');
+    if (closeBtn) closeBtn.addEventListener('click', function (ev) {
+      if (dlg.open) {
+        ev.preventDefault();
+        dlg.close();
+        if (location.hash === '#' + dlg.id) history.replaceState(null, '', location.pathname + location.search);
+      }
+    });
+    dlg.addEventListener('click', function (e) {
+      if (e.target !== dlg) return;
+      var r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    });
+  });
   var printBtn = document.getElementById('printBtn');
   if (printBtn) printBtn.addEventListener('click', function () {
     var checked = document.querySelector('input[name="doclang"]:checked');
