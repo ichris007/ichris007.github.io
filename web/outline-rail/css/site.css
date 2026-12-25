@@ -704,3 +704,61 @@ dialog.qr-dialog::backdrop { background: rgba(17, 24, 39, .6); backdrop-filter: 
     display: grid; place-items: center; transition: background .2s ease;
 }
 .lightbox__close:hover { background: rgba(255, 255, 255, .24); }
+
+/* ---------- 18. Reviews & community credits ---------- */
+.review-grid { display: grid; gap: 1.5rem; }
+@media (min-width: 768px) { .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.review-card {
+    margin: 0; padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    background: var(--c-surface-soft); backdrop-filter: blur(12px);
+    border: 1px solid var(--c-border-soft); border-radius: var(--radius-lg);
+    transition: border-color .2s ease, transform .2s ease;
+}
+.review-card:hover { border-color: var(--c-brand-line); transform: translateY(-2px); }
+.review-card__quote { font-size: 2rem; line-height: 1; color: var(--c-brand); opacity: .55; }
+.review-card__body { margin: 0; font-size: .9375rem; color: var(--c-text); line-height: 1.75; flex: 1; }
+.review-card__foot { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.review-card__tag {
+    font-size: .75rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px;
+    background: var(--c-brand-soft); color: var(--c-brand); border: 1px solid var(--c-brand-line);
+}
+.review-card__by {
+    display: flex; align-items: center; gap: .7rem; width: 100%;
+    padding-top: .9rem; border-top: 1px solid var(--c-border);
+}
+.review-card__avatar {
+    width: 2rem; height: 2rem; border-radius: 999px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--c-brand-soft); color: var(--c-brand);
+    border: 1px solid var(--c-brand-line); font-size: .75rem; font-weight: 700;
+}
+.review-card__by strong { display: block; font-size: .875rem; color: var(--c-text-strong); }
+.review-card__by small { display: block; font-size: .75rem; color: var(--c-faint); }
+.quote-strip--reviews { font-size: 1rem; }
+.quote-strip--reviews a { color: var(--c-brand); font-weight: 600; }
+.quote-strip--reviews a:hover { text-decoration: underline; }
+
+/* 来自社区的功能建议 */
+.credit-ideas__title { font-size: 1.0625rem; font-weight: 700; margin-bottom: 1rem; }
+.credit-ideas__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.credit-ideas__item {
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    padding: 1rem 1.25rem; border-radius: var(--radius);
+    background: var(--c-surface-soft); backdrop-filter: blur(12px);
+    border: 1px solid var(--c-border-soft); transition: border-color .2s ease;
+}
+.credit-ideas__item:hover { border-color: var(--c-brand-line); }
+.credit-ideas__ver {
+    flex-shrink: 0; font-size: .75rem; font-weight: 700; letter-spacing: .02em;
+    padding: .2rem .6rem; border-radius: 999px;
+    background: var(--c-brand-soft); color: var(--c-brand); border: 1px solid var(--c-brand-line);
+}
+.credit-ideas__main { flex: 1 1 16rem; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.credit-ideas__main strong { font-size: .9375rem; color: var(--c-text-strong); font-weight: 600; }
+.credit-ideas__main span { font-size: .8125rem; color: var(--c-muted); }
+.credit-ideas__link { flex-shrink: 0; font-size: .8125rem; font-weight: 600; color: var(--c-brand); white-space: nowrap; }
+.credit-ideas__link:hover { text-decoration: underline; }
+
+/* 固定顶栏下的锚点定位 */
+.section[id] { scroll-margin-top: 4rem; }

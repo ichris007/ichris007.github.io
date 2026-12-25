@@ -49,8 +49,8 @@
   "applicationCategory": "ProductivityApplication",
   "applicationSubCategory": "Obsidian Plugin",
   "operatingSystem": "Windows, macOS, Linux, Android, iOS",
-  "version": "0.2.0",
-  "description": "Obsidian 侧边大纲导航插件。一列短横线贴在当前编辑区边缘，悬停展开为可搜索、可折叠的大纲；提供缩放展开与波浪预览两种视觉，并支持整章复制、剪切与删除。",
+  "version": "0.3.0",
+  "description": "Obsidian 侧边大纲导航插件。一列短横线贴在当前编辑区边缘，悬停展开为可搜索、可折叠的大纲；提供缩放展开与波浪预览两种视觉，支持整章复制、剪切与删除，以及绑定快捷键的全键盘导航。",
   "url": "https://lifein.vip/web/outline-rail/",
   "downloadUrl": "https://github.com/ichris007/outline-rail/releases",
   "softwareRequirements": "Obsidian 1.4.0 或更高版本",
@@ -65,6 +65,7 @@
     "波浪预览：Dock 式高斯波浪 + 章节预览卡，停住后滑出面板",
     "大纲面板：搜索、单条/全部折叠、当前章节跟随、点击跳转",
     "章节操作：右键标题复制、剪切或删除整章",
+    "全键盘导航：绑定快捷键「打开大纲并聚焦搜索框」，↑/↓ 选择、Enter 跳转、Esc 关闭",
     "可定制：层级、字号、级别标签、缩进竖线、折叠箭头、左右位置",
     "普通与固定两种显示模式，导轨可平时隐藏",
     "界面中英双语，默认跟随系统"
@@ -95,6 +96,11 @@
       "@type": "Question",
       "name": "如何复制或删除整个章节？",
       "acceptedAnswer": { "@type": "Answer", "text": "先在设置里打开「章节操作」开关（默认关），然后在大纲面板的标题上右键，选择复制章节、剪切章节或删除章节。范围从该标题延伸到下一个同级或更高级标题之前，包含所有子章节与正文；复制内容含标题本身。删除通过编辑器完成，可用 Ctrl/Cmd+Z 撤销，默认会先弹出确认框。" }
+    },
+    {
+      "@type": "Question",
+      "name": "不用鼠标也能跳转到标题吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "可以（0.3.0 新增）：在「设置 → 快捷键」中给「打开大纲并聚焦搜索框」命令绑定一个键位。按下后大纲打开、清空上次搜索并把光标放进搜索框；输入关键词筛选，↑/↓ 选择命中项，Enter 跳转，Esc 清空搜索或关闭面板并返回编辑器。" }
     },
     {
       "@type": "Question",
@@ -162,6 +168,7 @@
             <a href="#outline" data-zh="大纲能力" data-en="Outline">大纲能力</a>
             <a href="#sections" data-zh="章节操作" data-en="Section Actions">章节操作</a>
             <a href="#custom" data-zh="可定制" data-en="Customize">可定制</a>
+            <a href="#reviews" data-zh="网友评价" data-en="Reviews">网友评价</a>
             <a href="#install" data-zh="安装指南" data-en="Install">安装指南</a>
             <button type="button" class="nav-qr" data-qr="dialog-community" data-zh="交流群" data-en="Community">交流群</button>
             <button type="button" class="nav-qr" data-qr="dialog-donate" data-zh="支持作者" data-en="Support">支持作者</button>
@@ -198,16 +205,16 @@
             <span class="text-gradient" data-zh="触手可及。" data-en="right at the edge.">触手可及。</span>
         </h1>
 
-        <p class="hero__lead" data-zh="编辑区边缘的一列细短横线，需要时展开成完整大纲。鼠标划过激起波浪与章节预览卡，停住即滑出面板；点击标题跳转，右键标题还能复制、剪切或删除整章。两套视觉、中英双语，全部在本地完成。" data-en="A slim column of ticks at the edge of your editor opens into a full outline when you need it. Slide along the rail for a dock-style wave and section cards, pause to reveal the panel, click a heading to jump — or right-click it to copy, cut, or delete the whole section. Two visual styles, bilingual UI, all local.">编辑区边缘的一列细短横线，需要时展开成完整大纲。鼠标划过激起波浪与章节预览卡，停住即滑出面板；点击标题跳转，右键标题还能复制、剪切或删除整章。两套视觉、中英双语，全部在本地完成。</p>
+        <p class="hero__lead" data-zh="编辑区边缘的一列细短横线，需要时展开成完整大纲。鼠标划过激起波浪与章节预览卡，停住即滑出面板；点击标题跳转，也可绑定快捷键全程键盘导航，右键标题还能复制、剪切或删除整章。两套视觉、中英双语，全部在本地完成。" data-en="A slim column of ticks at the edge of your editor opens into a full outline when you need it. Slide along the rail for a dock-style wave and section cards, pause to reveal the panel, click a heading to jump, or bind a hotkey for keyboard-only navigation — plus right-click to copy, cut, or delete a whole section. Two visual styles, bilingual UI, all local.">编辑区边缘的一列细短横线，需要时展开成完整大纲。鼠标划过激起波浪与章节预览卡，停住即滑出面板；点击标题跳转，也可绑定快捷键全程键盘导航，右键标题还能复制、剪切或删除整章。两套视觉、中英双语，全部在本地完成。</p>
 
         <div class="hero__meta">
-            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="最新版本" data-en="Latest version">最新版本</span><strong class="hero__meta-value" id="meta-version">0.2.0</strong></span>
+            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="最新版本" data-en="Latest version">最新版本</span><strong class="hero__meta-value" id="meta-version">0.3.0</strong></span>
             <span class="hero__meta-sep" aria-hidden="true"></span>
             <span class="hero__meta-item"><span class="hero__meta-label" data-zh="插件市场" data-en="Community plugins">插件市场</span><strong class="hero__meta-value hero__meta-value--ok" data-zh="已上架" data-en="Listed">已上架</strong></span>
             <span class="hero__meta-sep" aria-hidden="true"></span>
             <span class="hero__meta-item"><span class="hero__meta-label" data-zh="软件协议" data-en="License">软件协议</span><strong class="hero__meta-value">MIT</strong></span>
             <span class="hero__meta-sep" aria-hidden="true"></span>
-            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="下载次数" data-en="Downloads">下载次数</span><strong class="hero__meta-value" id="meta-downloads">34</strong></span>
+            <span class="hero__meta-item"><span class="hero__meta-label" data-zh="下载次数" data-en="Downloads">下载次数</span><strong class="hero__meta-value" id="meta-downloads">82</strong></span>
         </div>
 
         <div class="btn-row">
@@ -352,6 +359,7 @@
                 <h3 class="feat__title mb-4" data-zh="找得到" data-en="Find it">找得到</h3>
                 <ul class="list-dash">
                     <li data-zh="搜索框按空格分词，全部命中，命中处高亮" data-en="Multi-word search, all terms must match, with highlights">搜索框按空格分词，全部命中，命中处高亮</li>
+                    <li data-zh="绑定快捷键「打开大纲并聚焦搜索框」，全程键盘跳转" data-en="Bind a hotkey to open the outline with the search box focused">绑定快捷键「打开大纲并聚焦搜索框」，全程键盘跳转</li>
                     <li data-zh="搜索时保留上下文行，层级关系不断" data-en="Context rows stay visible so hierarchy survives">搜索时保留上下文行，层级关系不断</li>
                     <li data-zh="H1–H6 级别标签、缩进竖线，结构一眼看清" data-en="H1–H6 tags and indent guides make structure clear">H1–H6 级别标签、缩进竖线，结构一眼看清</li>
                 </ul>
@@ -482,7 +490,7 @@
             </div>
             <div class="glass-card feat feat--amber">
                 <div class="feat__num">05</div>
-                <div><h3 class="feat__title" data-zh="键盘友好" data-en="Keyboard friendly">键盘友好</h3><p class="feat__desc" data-zh="搜索框可直接输入过滤，方向键与回车完成选择与跳转。" data-en="Type to filter in the search box, then use arrow keys and Enter.">搜索框可直接输入过滤，方向键与回车完成选择与跳转。</p></div>
+                <div><h3 class="feat__title" data-zh="键盘友好" data-en="Keyboard friendly">键盘友好</h3><p class="feat__desc" data-zh="在「设置 → 快捷键」绑定「打开大纲并聚焦搜索框」命令，输入关键词后 ↑/↓ 选择、Enter 跳转、Esc 关闭，全程无需鼠标。" data-en="Bind &quot;Open outline and focus search&quot; in Settings → Hotkeys, then type to filter, ↑/↓ to choose, Enter to jump, and Esc to close — no mouse needed.">在「设置 → 快捷键」绑定「打开大纲并聚焦搜索框」命令，输入关键词后 ↑/↓ 选择、Enter 跳转、Esc 关闭，全程无需鼠标。</p></div>
             </div>
             <div class="glass-card feat feat--rose">
                 <div class="feat__num">06</div>
@@ -492,10 +500,73 @@
     </div>
 </section>
 
-<!-- ============ 07 安装 ============ -->
-<section id="install" class="section section-t">
+<!-- ============ 07 网友评价 ============ -->
+<!-- 真实评价：节选自 Reddit r/ObsidianMD 帖子 https://www.reddit.com/r/ObsidianMD/comments/1ypuxow/i_made_an_obsidian_outline_plugin_to_make_the/ -->
+<!-- 英文版为评论原话，中文版为译文；新增评价请沿用此结构，并保留来源与原文核对（title）。 -->
+<section id="reviews" class="section section-t">
+    <div class="wrap-n">
+        <div class="eyebrow">07 / COMMUNITY VOICES</div>
+        <h2 class="h2" data-zh="用过的人怎么说" data-en="What people say">用过的人怎么说</h2>
+        <p class="lead mb-8" data-zh="以下评论节选自 Reddit r/ObsidianMD 的讨论帖。英文版为评论原话，中文版为译文。" data-en="Real comments from a discussion on r/ObsidianMD. The English page shows the original wording; the Chinese page shows translations.">以下评论节选自 Reddit r/ObsidianMD 的讨论帖。英文版为评论原话，中文版为译文。</p>
+
+        <div class="quote-strip quote-strip--reviews mb-8">
+            <span data-zh="来自 r/ObsidianMD 的真实反馈" data-en="Real feedback from r/ObsidianMD">来自 r/ObsidianMD 的真实反馈</span>
+            <a href="https://www.reddit.com/r/ObsidianMD/comments/1ypuxow/i_made_an_obsidian_outline_plugin_to_make_the/" target="_blank" rel="noopener" data-zh="查看原帖 ↗" data-en="View original thread ↗">查看原帖 ↗</a>
+        </div>
+
+        <div class="review-grid">
+            <figure class="review-card">
+                <span class="review-card__quote" aria-hidden="true">“</span>
+                <blockquote class="review-card__body" title="this sounds perfect for my giant notes, might actually keep me from getting lost in them" data-zh="听起来特别适合我的超长笔记，也许真能让我不再在里面迷路。" data-en="this sounds perfect for my giant notes, might actually keep me from getting lost in them">听起来特别适合我的超长笔记，也许真能让我不再在里面迷路。</blockquote>
+                <figcaption class="review-card__foot">
+                    <span class="review-card__tag" data-zh="长笔记导航" data-en="Long notes">长笔记导航</span>
+                    <span class="review-card__by">
+                        <span class="review-card__avatar" aria-hidden="true">S</span>
+                        <span>
+                            <strong>u/squishytreat18</strong>
+                            <small data-zh="Reddit · 译自英文原评" data-en="Reddit · r/ObsidianMD">Reddit · 译自英文原评</small>
+                        </span>
+                    </span>
+                </figcaption>
+            </figure>
+
+            <figure class="review-card">
+                <span class="review-card__quote" aria-hidden="true">“</span>
+                <blockquote class="review-card__body" title="Huge thanks for the implement! I will certainly try this out Thanks again cause i have been looking for this a long time!" data-zh="非常感谢你把它做出来！我一定会试试，找这个功能找了好久，真的太感谢了！" data-en="Huge thanks for the implement! I will certainly try this out Thanks again cause i have been looking for this a long time!">非常感谢你把它做出来！我一定会试试，找这个功能找了好久，真的太感谢了！</blockquote>
+                <figcaption class="review-card__foot">
+                    <span class="review-card__tag" data-zh="期待已久" data-en="Long awaited">期待已久</span>
+                    <span class="review-card__by">
+                        <span class="review-card__avatar" aria-hidden="true">C</span>
+                        <span>
+                            <strong>u/ClimateWise2966</strong>
+                            <small data-zh="Reddit · 译自英文原评" data-en="Reddit · r/ObsidianMD">Reddit · 译自英文原评</small>
+                        </span>
+                    </span>
+                </figcaption>
+            </figure>
+
+            <figure class="review-card">
+                <span class="review-card__quote" aria-hidden="true">“</span>
+                <blockquote class="review-card__body" title="The rail is a nice way to keep the outline close without giving up writing space." data-zh="这条导轨很好用，大纲就近在手边，又不用牺牲写作空间。" data-en="The rail is a nice way to keep the outline close without giving up writing space.">这条导轨很好用，大纲就近在手边，又不用牺牲写作空间。</blockquote>
+                <figcaption class="review-card__foot">
+                    <span class="review-card__tag" data-zh="不占写作空间" data-en="No space lost">不占写作空间</span>
+                    <span class="review-card__by">
+                        <span class="review-card__avatar" aria-hidden="true">S</span>
+                        <span>
+                            <strong>u/Silver_7354</strong>
+                            <small data-zh="Reddit · 译自英文原评" data-en="Reddit · r/ObsidianMD">Reddit · 译自英文原评</small>
+                        </span>
+                    </span>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 08 安装 ============ -->
+<section id="install" class="section section-t-alt">
     <div class="wrap">
-        <div class="eyebrow">07 / INSTALL</div>
+        <div class="eyebrow">08 / INSTALL</div>
         <h2 class="h2" data-zh="安装指南" data-en="Install Guide">安装指南</h2>
         <p class="lead mb-8" data-zh="Outline Rail 已上架 Obsidian 社区插件中心，推荐直接在 Obsidian 内搜索安装；也可从 GitHub 手动安装。" data-en="Outline Rail is on the Obsidian Community Plugins directory — the recommended route is to search and install it inside Obsidian. Manual installation from GitHub is also available.">Outline Rail 已上架 Obsidian 社区插件中心，推荐直接在 Obsidian 内搜索安装；也可从 GitHub 手动安装。</p>
 
@@ -550,10 +621,10 @@
     </div>
 </section>
 
-<!-- ============ 08 隐私与兼容 ============ -->
-<section id="privacy" class="section section-t-alt">
+<!-- ============ 09 隐私与兼容 ============ -->
+<section id="privacy" class="section section-t">
     <div class="wrap-n">
-        <div class="eyebrow">08 / PRIVACY &amp; COMPATIBILITY</div>
+        <div class="eyebrow">09 / PRIVACY &amp; COMPATIBILITY</div>
         <h2 class="h2" data-zh="隐私与兼容性" data-en="Privacy &amp; compatibility">隐私与兼容性</h2>
         <div class="grid-2">
             <div class="glass-card">
@@ -579,7 +650,7 @@
 </section>
 
 <!-- ============ 关于作者 ============ -->
-<section id="author" class="section section-t">
+<section id="author" class="section section-t-alt">
     <div class="wrap-n">
         <div class="author-card">
             <div class="author__avatar">Lifein</div>
@@ -600,11 +671,33 @@
 </section>
 
 <!-- ============ 致谢 ============ -->
-<section id="credits" class="section section-t-alt">
+<section id="credits" class="section section-t">
     <div class="wrap-n">
         <div class="eyebrow">ACKNOWLEDGEMENTS</div>
         <h2 class="h2" data-zh="致谢" data-en="Acknowledgements">致谢</h2>
         <p class="lead" data-zh="波浪导轨与章节预览卡的交互，借鉴了 gogoga-outline（github.com/jackweigogoga/gogoga-outline）与 WorkBuddy「对话列表的悬停预览卡片」。在此表示感谢——本项目所有代码均为独立编写。" data-en="The wave rail and section preview card were inspired by gogoga-outline (github.com/jackweigogoga/gogoga-outline) and WorkBuddy's conversation-list hover preview cards. Thanks to both — all code in this project is independently written.">波浪导轨与章节预览卡的交互，借鉴了 gogoga-outline（github.com/jackweigogoga/gogoga-outline）与 WorkBuddy「对话列表的悬停预览卡片」。在此表示感谢——本项目所有代码均为独立编写。</p>
+
+        <div class="credit-ideas mt-8">
+            <h3 class="credit-ideas__title" data-zh="来自社区的功能建议" data-en="Feature ideas from the community">来自社区的功能建议</h3>
+            <ul class="credit-ideas__list">
+                <li class="credit-ideas__item">
+                    <span class="credit-ideas__ver">v0.2.0</span>
+                    <span class="credit-ideas__main">
+                        <strong data-zh="章节操作（复制 / 剪切 / 删除章节）" data-en="Section actions (copy / cut / delete a section)">章节操作（复制 / 剪切 / 删除章节）</strong>
+                        <span data-zh="由 u/ClimateWise2966 在 Reddit 建议" data-en="Suggested by u/ClimateWise2966 on Reddit">由 u/ClimateWise2966 在 Reddit 建议</span>
+                    </span>
+                    <a class="credit-ideas__link" href="https://github.com/ichris007/outline-rail/releases/tag/0.2.0" target="_blank" rel="noopener" data-zh="Release ↗" data-en="Release ↗">Release ↗</a>
+                </li>
+                <li class="credit-ideas__item">
+                    <span class="credit-ideas__ver">v0.3.0</span>
+                    <span class="credit-ideas__main">
+                        <strong data-zh="全键盘导航：打开大纲并聚焦搜索框" data-en="Keyboard-first outline command: open and focus search">全键盘导航：打开大纲并聚焦搜索框</strong>
+                        <span data-zh="由 u/Silver_7354 在 Reddit 建议" data-en="Suggested by u/Silver_7354 on Reddit">由 u/Silver_7354 在 Reddit 建议</span>
+                    </span>
+                    <a class="credit-ideas__link" href="https://github.com/ichris007/outline-rail/releases/tag/0.3.0" target="_blank" rel="noopener" data-zh="Release ↗" data-en="Release ↗">Release ↗</a>
+                </li>
+            </ul>
+        </div>
     </div>
 </section>
 
