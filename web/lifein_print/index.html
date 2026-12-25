@@ -1062,6 +1062,46 @@ body:has(#view-sim:checked) .sim-view { display: block; }
 .toast-icon { color: #96D6A6; font-size: 15px; line-height: 1; }
 .toast.warn .toast-icon { color: #F2C078; }
 
+/* ============ 网友评价（参考 outline-rail 的社区声音卡片） ============ */
+.review-strip {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 18px; margin-bottom: 24px; border: 1px solid var(--site-rule); border-radius: 8px;
+  background: var(--site-surface); font-size: 13px; color: var(--site-secondary);
+}
+.review-strip a { color: var(--site-accent); font-weight: 650; text-decoration: none; }
+.review-strip a:hover { text-decoration: underline; }
+.review-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.review-card {
+  margin: 0; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px;
+  background: var(--site-surface); border: 1px solid var(--site-rule); border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(37, 37, 37, .04);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.review-card:hover { border-color: var(--site-accent); transform: translateY(-2px); }
+.review-card--featured { grid-column: 1 / -1; }
+.review-card__quote { font-family: var(--font-body); font-size: 34px; line-height: .8; color: var(--site-accent); opacity: .5; }
+.review-card__body { margin: 0; font-size: 14px; color: var(--site-ink); line-height: 1.85; flex: 1; }
+.review-card--featured .review-card__body { font-size: 14.5px; max-width: 82ch; }
+.review-card__foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 14px; border-top: 1px solid var(--site-rule);
+}
+.review-card__tag {
+  font-size: 11.5px; font-weight: 650; padding: 3px 10px; border-radius: 999px;
+  background: var(--site-accent-soft); color: var(--site-accent);
+  border: 1px solid color-mix(in srgb, var(--site-accent) 25%, transparent);
+}
+.review-card__by { display: flex; align-items: center; gap: 10px; }
+.review-card__avatar {
+  width: 30px; height: 30px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--site-accent-soft); color: var(--site-accent); font-size: 12px; font-weight: 700;
+}
+.review-card__by strong { display: block; font-size: 12.5px; color: var(--site-ink); }
+.review-card__by small { display: block; font-size: 11px; color: var(--site-muted); }
+@media print { .review-section { display: none !important; } }
+
 /* ============ 单页中英双语切换（纯 CSS，无需 JS） ============ */
 .lang-radio { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .lang-shell { display: none; }
@@ -1128,7 +1168,7 @@ body:has(#pal-monochrome:checked) .palette-card[for="pal-monochrome"]::after { c
 <nav class="toc" aria-label="页面导航">
   <div class="wrap">
     <ol>
-      <li><a href="#features">功能特性</a></li><li><a href="#palettes">配色方案</a></li><li><a href="#preview">效果预览</a></li><li><a href="#settings">自定义项</a></li><li><a href="#install">安装使用</a></li><li><a href="#source">获取源码</a></li>
+      <li><a href="#features">功能特性</a></li><li><a href="#palettes">配色方案</a></li><li><a href="#preview">效果预览</a></li><li><a href="#settings">自定义项</a></li><li><a href="#reviews">网友评价</a></li><li><a href="#install">安装使用</a></li><li><a href="#source">获取源码</a></li>
       <li><a href="https://lifein.vip/lifein_theme/index.html" target="_blank" rel="noopener">Lifein Theme</a></li>
       <li><a class="toc-qr" data-qr="dialog-community" href="#dialog-community">交流群</a></li>
       <li><a class="toc-qr" data-qr="dialog-donate" href="#dialog-donate">支持作者</a></li>
@@ -2060,9 +2100,80 @@ A second footnote checks the numbering order of multiple footnotes.<sup class="f
   </div>
 </section>
 
+<section class="block review-section" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 / COMMUNITY VOICES</div>
+      <h2>用过的人怎么说</h2>
+      <p>以下评论节选自 Reddit r/ObsidianMD 的讨论帖。中文版为译文，悬停卡片可查看英文原评；英文版为评论原话。</p>
+    </div>
+    <div class="review-strip">
+      <span>来自 r/ObsidianMD 的真实反馈</span>
+      <a href="https://www.reddit.com/r/ObsidianMD/comments/1ys0c41/i_built_a_printfocused_css_snippet_for_obsidians/" target="_blank" rel="noopener">查看原帖 ↗</a>
+    </div>
+    <div class="review-grid">
+        <figure class="review-card">
+          <span class="review-card__quote" aria-hidden="true">“</span>
+          <blockquote class="review-card__body" title="Looks great 👍">看起来很棒 👍</blockquote>
+          <figcaption class="review-card__foot">
+            <span class="review-card__tag">简短好评</span>
+            <span class="review-card__by">
+              <span class="review-card__avatar" aria-hidden="true">O</span>
+              <span><strong>u/OrionJamesMitchell</strong><small>Reddit · r/ObsidianMD</small></span>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <span class="review-card__quote" aria-hidden="true">“</span>
+          <blockquote class="review-card__body" title="This is excellent. I've made a snippet for this too, but nowhere near as extensive. Thanks for sharing.">非常棒。我自己也写过一个类似的片段，但远没有这么全面。感谢分享。</blockquote>
+          <figcaption class="review-card__foot">
+            <span class="review-card__tag">功能全面</span>
+            <span class="review-card__by">
+              <span class="review-card__avatar" aria-hidden="true">E</span>
+              <span><strong>u/etherealtim</strong><small>Reddit · r/ObsidianMD</small></span>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <span class="review-card__quote" aria-hidden="true">“</span>
+          <blockquote class="review-card__body" title="I've built 3–4 of my own plugins, all with Style Settings integration... and until this moment, it has never occurred to me that I could add the syntax to regular old snippets. Thanks for that!">我自己写过三四个插件，都接了 Style Settings……可直到这一刻，我才想到原来普通 CSS 片段里也能加这套语法。多谢点醒！</blockquote>
+          <figcaption class="review-card__foot">
+            <span class="review-card__tag">Style Settings 灵感</span>
+            <span class="review-card__by">
+              <span class="review-card__avatar" aria-hidden="true">D</span>
+              <span><strong>u/der-bingle</strong><small>Reddit · r/ObsidianMD</small></span>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <span class="review-card__quote" aria-hidden="true">“</span>
+          <blockquote class="review-card__body" title="Native PDF export always cuts my callouts and tables in the weirdest places, so seeing proper pagination + repeating table headers without needing another export plugin is awesome. Gonna test the Swiss theme on some long-form notes later—thanks for putting this together!">Obsidian 原生 PDF 导出老是在最奇怪的地方把 callout 和表格切开，所以不用额外装导出插件就能有像样的分页和重复表头，真的太赞了。之后拿长文试试 Swiss 配色——感谢整理分享！</blockquote>
+          <figcaption class="review-card__foot">
+            <span class="review-card__tag">分页与重复表头</span>
+            <span class="review-card__by">
+              <span class="review-card__avatar" aria-hidden="true">O</span>
+              <span><strong>u/Own_Distribution9058</strong><small>Reddit · r/ObsidianMD</small></span>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="review-card review-card--featured">
+          <span class="review-card__quote" aria-hidden="true">“</span>
+          <blockquote class="review-card__body" title="This is excellent work! The typography, layout, and attention to detail almost remind me of a No Starch Press book. I particularly like how you've handled tables, code blocks, and pagination. The integration with Style Settings is a nice touch for those of us who don't want to spend hours tinkering with CSS. You've made Obsidian's native PDF export look like a professional publishing tool. Thanks for sharing this with the community.">这作品太出色了！字体排版、版式和细节讲究得几乎让我想起 No Starch Press 出版的书。<br><br>我尤其喜欢你对表格、代码块和分页的处理。对不想花几小时折腾 CSS 的人来说，接入 Style Settings 是非常贴心的一笔。<br><br>你把 Obsidian 原生 PDF 导出做成了专业出版工具的水准。感谢分享给社区。</blockquote>
+          <figcaption class="review-card__foot">
+            <span class="review-card__tag">出版级排版</span>
+            <span class="review-card__by">
+              <span class="review-card__avatar" aria-hidden="true">L</span>
+              <span><strong>u/LanternSquid</strong><small>Reddit · r/ObsidianMD</small></span>
+            </span>
+          </figcaption>
+        </figure>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="install">
   <div class="wrap">
-    <div class="sec-head"><div class="sec-num">05 / HOW TO USE</div><h2>三步启用</h2><p>不需要构建工具，也不需要改动主题文件。把代码片段放进库目录，打开开关即可。</p></div>
+    <div class="sec-head"><div class="sec-num">06 / HOW TO USE</div><h2>三步启用</h2><p>不需要构建工具，也不需要改动主题文件。把代码片段放进库目录，打开开关即可。</p></div>
     <div class="steps"><div class="step"><div class="step-num">1</div><h3>放入代码片段</h3><p>将 <code>lifein-print.css</code> 复制到 Obsidian 库的 <code>.obsidian/snippets/</code> 目录下。</p></div><div class="step"><div class="step-num">2</div><h3>启用片段</h3><p>打开「设置 → 外观 → CSS 代码片段」，找到 <code>Lifein 打印样式</code>，打开开关。</p></div><div class="step"><div class="step-num">3</div><h3>导出 PDF</h3><p>在笔记右上角菜单选择「导出为 PDF」。想调字号或配色，可安装 <code>Style Settings</code> 插件做可视化设置。</p></div></div>
     <div class="tip-box"><strong>手动分页怎么写？</strong> 在笔记中单独一行写 <code>&lt;hr class="page-break"&gt;</code>（Obsidian 导出时 <code>&lt;hr&gt;</code> 不会被匿名 div 包裹，是最稳的分页标记）。<strong>临时隐藏某段内容？</strong> 用 <code>.no-print</code> 或 <code>.print-hide</code> 类。<strong>不影响阅读视图：</strong> 所有排版与着色规则均限定在 <code>@media print</code>，不会改变日常的 ==高亮== 与 Callout 显示。</div>
     <div class="compat-note" style="margin-top:16px">
@@ -2075,7 +2186,7 @@ A second footnote checks the numbering order of multiple footnotes.<sup class="f
 
 <section class="block" id="source">
   <div class="wrap">
-    <div class="sec-head"><div class="sec-num">06 / SOURCE CODE</div><h2>完整 CSS 源码</h2><p>直接复制或下载 <code>lifein-print.css</code>。文件顶部包含 Style Settings 声明，正文按 19 个功能节组织，便于按需微调。</p></div>
+    <div class="sec-head"><div class="sec-num">07 / SOURCE CODE</div><h2>完整 CSS 源码</h2><p>直接复制或下载 <code>lifein-print.css</code>。文件顶部包含 Style Settings 声明，正文按 19 个功能节组织，便于按需微调。</p></div>
     <div class="code-shell">
       <div class="code-toolbar">
         <div class="code-filename"><span class="dot"></span>lifein-print.css <small>1,231 lines · 37 KB</small></div>
@@ -3392,7 +3503,7 @@ A second footnote checks the numbering order of multiple footnotes.<sup class="f
 <nav class="toc" aria-label="Page navigation">
   <div class="wrap">
     <ol>
-      <li><a href="#en-features">Features</a></li><li><a href="#en-palettes">Palettes</a></li><li><a href="#en-preview">Live Preview</a></li><li><a href="#en-settings">Customization</a></li><li><a href="#en-install">How to Use</a></li><li><a href="#en-source">Source Code</a></li>
+      <li><a href="#en-features">Features</a></li><li><a href="#en-palettes">Palettes</a></li><li><a href="#en-preview">Live Preview</a></li><li><a href="#en-settings">Customization</a></li><li><a href="#en-reviews">Reviews</a></li><li><a href="#en-install">How to Use</a></li><li><a href="#en-source">Source Code</a></li>
       <li><a href="https://lifein.vip/lifein_theme/index.html" target="_blank" rel="noopener">Lifein Theme</a></li>
       <li><a class="toc-qr" data-qr="en-dialog-community" href="#en-dialog-community">Community</a></li>
       <li><a class="toc-qr" data-qr="en-dialog-donate" href="#en-dialog-donate">Support</a></li>
@@ -4324,9 +4435,80 @@ A second footnote checks the numbering order of multiple footnotes.<sup class="f
   </div>
 </section>
 
+<section class="block review-section" id="en-reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 / COMMUNITY VOICES</div>
+      <h2>What people say</h2>
+      <p>Real comments from a discussion on r/ObsidianMD. The English page shows the original wording; the Chinese page shows translations.</p>
+    </div>
+    <div class="review-strip">
+      <span>Real feedback from r/ObsidianMD</span>
+      <a href="https://www.reddit.com/r/ObsidianMD/comments/1ys0c41/i_built_a_printfocused_css_snippet_for_obsidians/" target="_blank" rel="noopener">View original thread ↗</a>
+    </div>
+    <div class="review-grid">
+        <figure class="review-card">
+          <span class="review-card__quote" aria-hidden="true">“</span>
+          <blockquote class="review-card__body" title="看起来很棒 👍">Looks great 👍</blockquote>
+          <figcaption class="review-card__foot">
+            <span class="review-card__tag">Quick praise</span>
+            <span class="review-card__by">
+              <span class="review-card__avatar" aria-hidden="true">O</span>
+              <span><strong>u/OrionJamesMitchell</strong><small>Reddit · r/ObsidianMD</small></span>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <span class="review-card__quote" aria-hidden="true">“</span>
+          <blockquote class="review-card__body" title="非常棒。我自己也写过一个类似的片段，但远没有这么全面。感谢分享。">This is excellent. I've made a snippet for this too, but nowhere near as extensive. Thanks for sharing.</blockquote>
+          <figcaption class="review-card__foot">
+            <span class="review-card__tag">Comprehensive</span>
+            <span class="review-card__by">
+              <span class="review-card__avatar" aria-hidden="true">E</span>
+              <span><strong>u/etherealtim</strong><small>Reddit · r/ObsidianMD</small></span>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <span class="review-card__quote" aria-hidden="true">“</span>
+          <blockquote class="review-card__body" title="我自己写过三四个插件，都接了 Style Settings……可直到这一刻，我才想到原来普通 CSS 片段里也能加这套语法。多谢点醒！">I've built 3–4 of my own plugins, all with Style Settings integration... and until this moment, it has never occurred to me that I could add the syntax to regular old snippets. Thanks for that!</blockquote>
+          <figcaption class="review-card__foot">
+            <span class="review-card__tag">Style Settings idea</span>
+            <span class="review-card__by">
+              <span class="review-card__avatar" aria-hidden="true">D</span>
+              <span><strong>u/der-bingle</strong><small>Reddit · r/ObsidianMD</small></span>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <span class="review-card__quote" aria-hidden="true">“</span>
+          <blockquote class="review-card__body" title="Obsidian 原生 PDF 导出老是在最奇怪的地方把 callout 和表格切开，所以不用额外装导出插件就能有像样的分页和重复表头，真的太赞了。之后拿长文试试 Swiss 配色——感谢整理分享！">Native PDF export always cuts my callouts and tables in the weirdest places, so seeing proper pagination + repeating table headers without needing another export plugin is awesome. Gonna test the Swiss theme on some long-form notes later—thanks for putting this together!</blockquote>
+          <figcaption class="review-card__foot">
+            <span class="review-card__tag">Pagination & headers</span>
+            <span class="review-card__by">
+              <span class="review-card__avatar" aria-hidden="true">O</span>
+              <span><strong>u/Own_Distribution9058</strong><small>Reddit · r/ObsidianMD</small></span>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="review-card review-card--featured">
+          <span class="review-card__quote" aria-hidden="true">“</span>
+          <blockquote class="review-card__body" title="这作品太出色了！字体排版、版式和细节讲究得几乎让我想起 No Starch Press 出版的书。 我尤其喜欢你对表格、代码块和分页的处理。对不想花几小时折腾 CSS 的人来说，接入 Style Settings 是非常贴心的一笔。 你把 Obsidian 原生 PDF 导出做成了专业出版工具的水准。感谢分享给社区。">This is excellent work! The typography, layout, and attention to detail almost remind me of a No Starch Press book.<br><br>I particularly like how you've handled tables, code blocks, and pagination. The integration with Style Settings is a nice touch for those of us who don't want to spend hours tinkering with CSS.<br><br>You've made Obsidian's native PDF export look like a professional publishing tool. Thanks for sharing this with the community.</blockquote>
+          <figcaption class="review-card__foot">
+            <span class="review-card__tag">Editorial quality</span>
+            <span class="review-card__by">
+              <span class="review-card__avatar" aria-hidden="true">L</span>
+              <span><strong>u/LanternSquid</strong><small>Reddit · r/ObsidianMD</small></span>
+            </span>
+          </figcaption>
+        </figure>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="en-install">
   <div class="wrap">
-    <div class="sec-head"><div class="sec-num">05 / HOW TO USE</div><h2>Three steps to get started</h2><p>No build tools and no theme edits. Drop the snippet into your vault and flip the switch.</p></div>
+    <div class="sec-head"><div class="sec-num">06 / HOW TO USE</div><h2>Three steps to get started</h2><p>No build tools and no theme edits. Drop the snippet into your vault and flip the switch.</p></div>
     <div class="steps"><div class="step"><div class="step-num">1</div><h3>Add the snippet</h3><p>Copy <code>lifein-print.css</code> into your vault's <code>.obsidian/snippets/</code> folder.</p></div><div class="step"><div class="step-num">2</div><h3>Enable it</h3><p>Open <em>Settings → Appearance → CSS snippets</em>, find <code>Lifein Print</code> and turn it on.</p></div><div class="step"><div class="step-num">3</div><h3>Export to PDF</h3><p>Choose "Export as PDF" from the note's menu. For visual tweaks, install the <code>Style Settings</code> plugin.</p></div></div>
     <div class="tip-box"><strong>Need a manual page break?</strong> Put <code>&lt;hr class="page-break"&gt;</code> on its own line (during export Obsidian does not wrap <code>&lt;hr&gt;</code> in an anonymous div, making it the most reliable marker). <strong>Hide a block temporarily?</strong> Use <code>.no-print</code> or <code>.print-hide</code>. <strong>Your reading view is unaffected:</strong> every layout and color rule is scoped to <code>@media print</code>.</div>
     <div class="compat-note" style="margin-top:16px">
@@ -4339,7 +4521,7 @@ A second footnote checks the numbering order of multiple footnotes.<sup class="f
 
 <section class="block" id="en-source">
   <div class="wrap">
-    <div class="sec-head"><div class="sec-num">06 / SOURCE CODE</div><h2>Complete CSS source</h2><p>Copy or download <code>lifein-print.css</code> directly. The header holds the Style Settings manifest and the body is organized into 19 numbered sections for easy tweaking.</p></div>
+    <div class="sec-head"><div class="sec-num">07 / SOURCE CODE</div><h2>Complete CSS source</h2><p>Copy or download <code>lifein-print.css</code> directly. The header holds the Style Settings manifest and the body is organized into 19 numbered sections for easy tweaking.</p></div>
     <div class="code-shell">
       <div class="code-toolbar">
         <div class="code-filename"><span class="dot"></span>lifein-print.css <small>1,231 lines · 37 KB</small></div>
